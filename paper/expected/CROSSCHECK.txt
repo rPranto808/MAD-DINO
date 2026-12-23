@@ -1,0 +1,55 @@
+[PASS] direct means = seen/unseen statistics: MADGNet Kvasir
+[PASS] direct means = seen/unseen statistics: W1 Kvasir
+[PASS] direct means = seen/unseen statistics: W3- Kvasir
+[PASS] direct means = seen/unseen statistics: MADGNet BUSI
+[PASS] direct means = seen/unseen statistics: W1 BUSI
+[PASS] direct means = seen/unseen statistics: W3- BUSI
+[PASS] direct means = seen/unseen statistics: MADGNet CVC-300
+[PASS] direct means = seen/unseen statistics: W1 CVC-300
+[PASS] direct means = seen/unseen statistics: W3- CVC-300
+[PASS] direct means = seen/unseen statistics: MADGNet CVC-ColonDB
+[PASS] direct means = seen/unseen statistics: W1 CVC-ColonDB
+[PASS] direct means = seen/unseen statistics: W3- CVC-ColonDB
+[PASS] direct means = seen/unseen statistics: MADGNet ETIS
+[PASS] direct means = seen/unseen statistics: W1 ETIS
+[PASS] direct means = seen/unseen statistics: W3- ETIS
+[PASS] direct means = seen/unseen statistics: MADGNet CVC-ClinicDB-dev
+[PASS] direct means = seen/unseen statistics: W1 CVC-ClinicDB-dev
+[PASS] direct means = seen/unseen statistics: W3- CVC-ClinicDB-dev
+[PASS] direct means = seen/unseen statistics: MADGNet STU
+[PASS] direct means = seen/unseen statistics: W1 STU
+[PASS] direct means = seen/unseen statistics: W3- STU
+[PASS] direct DSC / IoU / HD95 means of nnU-Net, MADGNet, MAD-DINO on 9 sets = W8 Part B analysis (81 values)
+[PASS] direct held-out metrics = recorded locked-set summary: MADGNet PolypGen
+[PASS] direct held-out metrics = recorded locked-set summary: MADGNet BUS-BRA
+[PASS] direct held-out metrics = recorded locked-set summary: W1 PolypGen
+[PASS] direct held-out metrics = recorded locked-set summary: W1 BUS-BRA
+[PASS] direct held-out metrics = recorded locked-set summary: MAD-DINO PolypGen
+[PASS] direct held-out metrics = recorded locked-set summary: MAD-DINO BUS-BRA
+[PASS] held-out per-run deltas consistent with direct per-run means: PolypGen
+[PASS] held-out per-run deltas consistent with direct per-run means: BUS-BRA
+[PASS] per-set MAD-DINO - MADGNet with this bootstrap = seen/unseen statistics: Kvasir
+[PASS] per-set MAD-DINO - MADGNet with this bootstrap = seen/unseen statistics: BUSI
+[PASS] per-set MAD-DINO - MADGNet with this bootstrap = seen/unseen statistics: CVC-300
+[PASS] per-set MAD-DINO - MADGNet with this bootstrap = seen/unseen statistics: CVC-ColonDB
+[PASS] per-set MAD-DINO - MADGNet with this bootstrap = seen/unseen statistics: ETIS
+[PASS] per-set MAD-DINO - MADGNet with this bootstrap = seen/unseen statistics: CVC-ClinicDB-dev
+[PASS] per-set MAD-DINO - MADGNet with this bootstrap = seen/unseen statistics: STU
+[PASS] skin per-run means average to the rule means: ISIC2018
+[PASS] skin per-run means average to the rule means: PH2
+[PASS] fundus per-run means average to the rule means: REFUGEval
+[PASS] fundus per-run means average to the rule means: DrishtiGS
+[PASS] fundus per-run means average to the rule means: RIMONEDL
+[PASS] W1 means of W7 and W8 Part A identical
+[PASS] MAD-DINO means of W7 = direct means
+[PASS] ablation_extra.json computed without problems
+[PASS] ablation LIN: per-run seven-set means average to the recorded mean
+[PASS] ablation LLIN: per-run seven-set means average to the recorded mean
+[PASS] ablation W1: per-run seven-set means average to the recorded mean
+[PASS] ablation R4: per-run seven-set means average to the recorded mean
+[PASS] ablation W3-: per-run seven-set means average to the recorded mean
+[PASS] ablation R16: per-run seven-set means average to the recorded mean
+[PASS] ablation QKV: per-run seven-set means average to the recorded mean
+[PASS] ablation FT: per-run seven-set means average to the recorded mean
+
+53 / 53 cross-checks passed

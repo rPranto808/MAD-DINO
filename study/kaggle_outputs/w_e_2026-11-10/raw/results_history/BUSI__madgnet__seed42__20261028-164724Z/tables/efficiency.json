@@ -1,0 +1,15 @@
+{
+ "model_variant": "madgnet",
+ "model_name": "madgnet",
+ "gpu": "Tesla T4",
+ "input_size": 352,
+ "params_M": 33.366372,
+ "trainable_M": 33.366372,
+ "inference_params_M": 33.366372,
+ "note": "WBU/DSU/MixStyle are training-only: identical inference cost to their host",
+ "GFLOPs_inference": 42.910398016,
+ "latency_ms_median": 106.3258020003559,
+ "latency_ms_p90": 107.37585229799151,
+ "peak_infer_mem_MB": 938.73095703125,
+ "latency_protocol": "batch 1, AMP, 20 warm-up + 100 timed runs"
+}

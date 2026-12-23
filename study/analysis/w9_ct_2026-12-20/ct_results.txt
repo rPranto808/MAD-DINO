@@ -1,0 +1,17 @@
+W9 Part CT (records 2026-12-18 b, 2026-12-20 b) | engine w3_compare 49f14daf32d53251 | 10000 draws, default_rng(20261218) | integrity PASS
+MAD-DINO - MADGNet, DSC / IoU x 100, paired by seed and unit; 95% percentile interval
+
+C2-MosMed DSC          [CT-P1 (secondary)] delta +3.17 [-0.10, +7.25]  p 0.0584  MAD-DINO 45.41 vs MADGNet 42.24  per seed +0.81 +2.73 -0.93 +2.99 +10.26  -> no reliable difference  (728 images, 50 units)
+C2-MosMed IoU          [descriptive] delta +2.86 [+0.10, +6.08]  p 0.0408  MAD-DINO 33.82 vs MADGNet 30.96  per seed +0.47 +2.97 -0.67 +3.21 +8.33  -> MAD-DINO better  (728 images, 50 units)
+C2-overlap DSC         [descriptive] delta +5.42 [+0.01, +13.70]  p 0.0492  MAD-DINO 66.21 vs MADGNet 60.79  per seed +2.73 +2.22 +0.91 +0.75 +20.49  -> MAD-DINO better  (1806 images, 19 units)
+COVID19-test DSC       [descriptive] delta +1.79 [-0.41, +4.49]  p 0.1378  MAD-DINO 81.73 vs MADGNet 79.94  per seed -0.02 +6.78 -0.13 +2.13 +0.20  -> no reliable difference  (191 images, 4 units)
+
+C2-MosMed     MADGNet  per seed DSC 45.09 41.63 46.06 42.56 35.87 | empty predictions 246 | DSC<0.1 837 (over 5 runs)
+C2-MosMed     MAD-DINO per seed DSC 45.90 44.36 45.13 45.54 46.12 | empty predictions 549 | DSC<0.1 792 (over 5 runs)
+C2-overlap    MADGNet  per seed DSC 65.27 62.03 64.71 65.27 46.69 | empty predictions 202 | DSC<0.1 967 (over 5 runs)
+C2-overlap    MAD-DINO per seed DSC 68.00 64.24 65.62 66.02 67.18 | empty predictions 163 | DSC<0.1 689 (over 5 runs)
+COVID19-test  MADGNet  per seed DSC 81.77 74.77 81.73 79.93 81.52 | empty predictions 0 | DSC<0.1 4 (over 5 runs)
+COVID19-test  MAD-DINO per seed DSC 81.75 81.55 81.59 82.06 81.72 | empty predictions 0 | DSC<0.1 5 (over 5 runs)
+
+training: MADGNet  hours 2.63 1.07 1.54 1.80 2.68 | best epoch 61 13 28 37 63
+training: MAD-DINO hours 0.76 0.52 0.63 0.64 0.52 | best epoch 41 21 31 30 22

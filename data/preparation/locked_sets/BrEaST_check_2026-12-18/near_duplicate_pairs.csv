@@ -1,0 +1,4 @@
+id,reference_set,reference_id,hamming,thumb_corr,exact_pixel
+case186,BUSI,malignant (6),6,0.8729,False
+case186,BUS-BRA,bus_0889-r,6,0.8592,False
+case186,BUSI,malignant (82),8,0.9044,False

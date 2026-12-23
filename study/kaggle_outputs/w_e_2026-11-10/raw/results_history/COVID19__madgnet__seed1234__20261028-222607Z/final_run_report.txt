@@ -1,0 +1,124 @@
+==============================================================================================================
+FINAL RUN REPORT - COVID19__madgnet__seed1234__20261028-222607Z
+==============================================================================================================
+[A] EXPERIMENT IDENTITY
+  run ID            : COVID19__madgnet__seed1234__20261028-222607Z
+  started / reported: 2026-10-28 22:26:02Z / 2026-10-28 23:40:39Z
+  code / protocol   : wavdisnet-v6-pilot (2026-10-16; v5.2 code paths unchanged, additions in "v6" blocks) | pipeline SHA-256 efdfb4bc09aa8326 | MADGNet 4f62578dcadd | Experiment Plan §5 + amendment 2026-10-05
+  dataset (source)  : COVID19 (radiology) | DATA_PATH /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/COVID19_Preprocessed
+  model             : madgnet -> madgnet (reference baseline (official MADGNet model)) | perturbation none
+  seed              : 1234
+  GPU               : Tesla T4 (physical GPU 1, cuda:0) | torch 2.11.0+cu128 | CUDA 12.8
+  checkpoint        : /kaggle/working/results_v5/COVID19__madgnet__seed1234__20261028-222607Z/best_model.pth (epoch 13)
+
+[B] DATASET
+  train / val / test: 894 / 192 / 191
+  split verification: 33/33 checks PASS (split files = Phase-1 SHA-256, no missing / duplicate ids, no overlap, every image has a mask, grouping unit disjoint)
+  near-duplicates   : train vs val/test (aHash <= 4/256, informational): none
+  limitation        : Patient-level split: 19 CT volumes (11 / 4 / 4).
+  limitation        : Trained for 100 epochs (protocol cap); MADGNet used 200 epochs for radiology.
+  unseen validated  : COVID19_2 (2534 images)
+
+[C] TRAINING
+  status            : complete | epochs run 33 / 100
+  best epoch        : 13 | val DSC 0.7601 | val IoU 0.6240 | val loss 4.2698 (recomputed DSC 0.7601)
+  stopping          : early stopping after epoch 33 (patience 20, not before epoch 30)
+  optimiser / LR    : Adam, lr 0.0001 -> 1e-06 cosine (per epoch), weight decay 0.0 | LR at best epoch 9.65e-05, last epoch 7.70e-05
+  batch             : physical 8 x accumulation 2 = effective 16 (BatchNorm batch 8)
+  input             : 352 px, multi-scale [256, 352, 448], augmentation h/v flip 0.5/0.5, rotation +-5.0 deg
+  loss / AMP        : MADGNet Eq. 10 (E-SDM, 4 stages) | AMP True
+  time              : 1.07 h = train 0.98 h + validation 0.08 h + checkpoints 0.5 min | mean 117 s / epoch | process wall 1.24 h
+  GPU memory        : check 40.2% at 448 px | training peak 6.6 GB of 14.56 GB
+  learning curve    :  epoch  train_loss  val_loss  val_DSC  val_IoU        LR
+                           1      9.8571    8.3385   0.0652   0.0350  1.00e-04
+                           3      7.4323    7.2723   0.0763   0.0416  9.99e-05
+                           6      6.1299    6.0233   0.3739   0.2558  9.94e-05
+                           9      5.2219    5.1866   0.6576   0.5098  9.84e-05
+                          12      4.4673    4.5433   0.7447   0.6066  9.71e-05
+                          13      4.2697    4.2698   0.7601   0.6240  9.65e-05  <- best
+                          15      3.9024    4.0887   0.7280   0.5942  9.53e-05
+                          18      3.4544    3.9529   0.7242   0.5922  9.31e-05
+                          21      3.0748    3.5725   0.7435   0.6133  9.05e-05
+                          24      2.7899    3.2741   0.7378   0.6041  8.76e-05
+                          27      2.5773    3.4001   0.6957   0.5654  8.44e-05
+                          30      2.3800    3.1797   0.6997   0.5660  8.08e-05
+                          33      2.2104    2.8380   0.7515   0.6194  7.70e-05
+
+[D] SOURCE TEST: COVID19 (seen), n = 191
+  metric                 mean       SD   median     n
+  DSC                  0.7477   0.0875   0.7618   191
+  IoU                  0.6037   0.0963   0.6153   191
+  WeightedF-Measure    0.7128   0.0992   0.7308   191
+  S-Measure            0.7698   0.0744   0.7689   191
+  E-Measure            0.9265   0.0627   0.9375   191
+  MAE                  0.0075   0.0071   0.0058   191
+  HD95                32.2238  46.1851   8.4853   191
+  Precision            0.6688   0.1179   0.6695   191
+  Recall               0.8831   0.1392   0.9309   191
+  inference 8.9 s (46.5 ms / image, batch 8, AMP)
+
+[E] UNSEEN TEST (source modality radiology): COVID19_2
+  -- COVID19_2 (n = 2534) /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_UNSEEN/Covid19_LungCT
+     metric                 mean       SD   median     n
+     DSC                  0.5617   0.2696   0.6557  2534
+     IoU                  0.4340   0.2350   0.4877  2534
+     WeightedF-Measure    0.5249   0.2671   0.6075  2534
+     S-Measure            0.6938   0.1258   0.7087  2534
+     E-Measure            0.8358   0.2003   0.9327  2534
+     MAE                  0.0094   0.0121   0.0061  2534
+     HD95                90.8832  79.9658  71.6504  2532
+     Precision            0.5179   0.2654   0.5924  2534
+     Recall               0.6865   0.3156   0.8096  2532
+     (HD95 undefined for 2 image(s): exactly one of prediction / mask empty)
+     limitation: No patient / volume / case ids exist: evaluation is slice-level and slices of one patient are NOT independent observations.
+     limitation: Image 2504 is absent (its mask exists in the raw data); mask 46 is empty.
+  mean over these unseen sets: DSC 0.5617 | IoU 0.4340 (1 set(s); 7-set macro: see the cross-run analysis)
+  ranking by DSC    : COVID19_2 0.5617
+  source vs unseen  : source DSC 0.7477 -> unseen mean 0.5617 (gap +0.1861)
+
+[F] ROBUSTNESS (seen test, definition v2; gaussian_noise_per_channel = v1 diagnostic, not a result)
+  severity                         0       1       2       3
+  corruption                                                
+  clean                       0.7477     NaN     NaN     NaN
+  contrast                       NaN  0.7310  0.7163  0.6757
+  gamma                          NaN  0.6161  0.6719  0.4270
+  gaussian_blur                  NaN  0.6830  0.5489  0.4757
+  gaussian_noise                 NaN  0.7090  0.5318  0.2376
+  gaussian_noise_per_channel     NaN  0.5201  0.0000  0.0000
+  suspicious        : 
+    - gaussian_noise severity 3: DSC 0.2376 (clean 0.7477), empty predictions 0%, mean predicted foreground 5%
+
+[G] EFFICIENCY
+  parameters 33.37 M | 42.9 GFLOPs at 352 px | latency 115.0 ms (p90 122.4) | peak inference memory 911 MB | WBU/DSU/MixStyle are training-only: identical inference cost to their host
+
+[V6-M] MECHANISM DIAGNOSTICS (descriptive)
+  COVID19                      agreement DSC(f(x), f(T(x))) 0.8783 | DSC clean 0.7477 -> perturbed 0.7013 (drop +0.0464)
+  COVID19_2                    agreement DSC(f(x), f(T(x))) 0.7422 | DSC clean 0.5224 -> perturbed 0.4915 (drop +0.0309)
+
+[H] FILES
+  results directory : /kaggle/working/results_v5/COVID19__madgnet__seed1234__20261028-222607Z
+  checkpoints       : /kaggle/working/results_v5/COVID19__madgnet__seed1234__20261028-222607Z/best_model.pth ; /kaggle/working/results_v5/COVID19__madgnet__seed1234__20261028-222607Z/final_model.pth
+
+[I] WARNINGS / ISSUES: 
+  - SUSPICIOUS robustness (madgnet seed 1234): gaussian_noise severity 3: DSC 0.2376 (clean 0.7477), empty predictions 0%, mean predicted foreground 5%
+----------------------------------------------------------------------------------------------------
+[1] Environment setup ........................ PASS
+[2] Configuration ............................ PASS
+[3] Reference code (MADGNet) ................. PASS
+[4] Dataset validation ....................... PASS
+[5] Dataset loading and statistics ........... PASS
+[6] Model construction ....................... PASS
+[7] GPU / memory check ....................... PASS
+[8] Training ................................. DONE
+[9] Best checkpoint .......................... SAVED
+[10] Test evaluation ......................... PASS
+[10b] Unseen evaluation ...................... PASS
+[10c] v6 mechanism diagnostics ............... PASS
+[11] Robustness .............................. PASS
+[12] Band statistics ......................... PASS
+[13] Efficiency .............................. PASS
+[14] Figures ................................. PASS
+[15] Timing .................................. PASS
+[16] Statistical analysis .................... SKIPPED
+[17] Results summary ......................... PASS
+====================================================================================================

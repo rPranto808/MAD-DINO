@@ -1,0 +1,79 @@
+W8 Part B analysis (records 2026-11-28 b Part B, 2026-11-30 f, 2026-12-02 a); DESCRIPTIVE, selects nothing
+nnU-Net v2 (2d, default nnUNetPlans) trained for 100 epochs (10 % of the default 1,000) because of Kaggle T4 limits; 100 epochs = about 5x (Kvasir) / 7.7x (BUSI) the pipeline's maximum number of training images; the full schedule might score higher. MAD-DINO stays the final model whatever this shows.
+
+mean DSC (x 100) over 5 runs     Kvasir    CVC-300 CVC-ColonD       ETIS CVC-Clinic       BUSI        STU  macro7  PolypGen   BUS-BRA
+   nnU-Net v2 (2d, 100 epochs)         88.44      83.48      72.71      53.45      70.97      74.01      47.39   70.06     58.47     75.61
+   MADGNet                             91.01      84.60      73.81      70.27      83.10      73.77      84.03   80.09     77.43     69.85
+   MAD-DINO                            93.99      85.75      76.46      78.10      87.80      76.52      86.64   83.61     82.94     80.90
+
+mean IoU (x 100) over 5 runs     Kvasir    CVC-300 CVC-ColonD       ETIS CVC-Clinic       BUSI        STU  macro7  PolypGen   BUS-BRA
+   nnU-Net v2 (2d, 100 epochs)         82.24      74.33      63.90      44.22      61.17      65.96      38.32   61.45     47.59     65.83
+   MADGNet                             85.46      75.39      64.79      61.41      74.85      64.19      74.11   71.46     69.51     58.51
+   MAD-DINO                            89.58      78.74      68.90      70.16      80.76      68.30      77.52   76.28     75.86     71.76
+
+mean HD95 (px at 352, empty predictions excluded) over 5 runs     Kvasir    CVC-300 CVC-ColonD       ETIS CVC-Clinic       BUSI        STU  macro7  PolypGen   BUS-BRA
+   nnU-Net v2 (2d, 100 epochs)         26.60      21.41      50.09     123.47      60.48      41.84      80.75   57.80    139.99     35.76
+   MADGNet                             26.34      21.73      48.19      47.95      35.57      48.22      30.31   36.90     47.04     48.33
+   MAD-DINO                            18.28      23.47      31.35      34.00      28.45      42.07      20.78   28.34     35.38     25.55
+
+empty predictions (images, summed over 5 runs): nnU-Net v2 (2d, 100 epochs): Kvasir 2, CVC-ColonDB 57, ETIS 40, CVC-ClinicDB-dev 23, BUSI 5, STU 32, PolypGen 8, BUS-BRA 97; MADGNet: CVC-ColonDB 39, ETIS 52, CVC-ClinicDB-dev 31, BUSI 2, PolypGen 93, BUS-BRA 30; MAD-DINO: CVC-ColonDB 91, ETIS 23, CVC-ClinicDB-dev 3, BUSI 2, PolypGen 41, BUS-BRA 156
+
+nnU-Net - MADGNet, DSC x 100: delta [95 % CI] (runs > 0 of 5) label
+   Kvasir             -2.57 [ -5.78,  +0.23] (0/5)  no reliable difference
+   CVC-300            -1.12 [ -3.35,  +0.89] (1/5)  no reliable difference
+   CVC-ColonDB        -1.10 [ -3.42,  +1.14] (2/5)  no reliable difference
+   ETIS              -16.83 [-20.91, -12.77] (0/5)  lower
+   CVC-ClinicDB-dev  -12.13 [-17.40,  -7.55] (0/5)  lower
+   BUSI               +0.24 [ -3.00,  +3.38] (3/5)  no reliable difference
+   STU               -36.64 [-57.96, -17.34] (0/5)  lower
+   MACRO (7 sets)    -10.02 [-13.44,  -6.90]  p 0.0000  -> lower
+   PolypGen          -18.96 [-20.66, -17.48] (0/5)  lower   (exposed set)
+   BUS-BRA            +5.77 [ +3.74,  +7.60] (5/5)  higher   (exposed set)
+nnU-Net - MADGNet, IoU x 100: delta [95 % CI] (runs > 0 of 5) label
+   Kvasir             -3.22 [ -6.55,  -0.24] (0/5)  lower
+   CVC-300            -1.06 [ -3.45,  +1.38] (2/5)  no reliable difference
+   CVC-ColonDB        -0.89 [ -3.07,  +1.28] (2/5)  no reliable difference
+   ETIS              -17.19 [-21.13, -13.24] (0/5)  lower
+   CVC-ClinicDB-dev  -13.68 [-18.91,  -9.01] (0/5)  lower
+   BUSI               +1.76 [ -1.15,  +4.58] (5/5)  no reliable difference
+   STU               -35.79 [-55.18, -18.12] (0/5)  lower
+   MACRO (7 sets)    -10.01 [-13.15,  -7.14]  p 0.0000  -> lower
+   PolypGen          -21.92 [-23.84, -20.30] (0/5)  lower   (exposed set)
+   BUS-BRA            +7.32 [ +5.38,  +9.10] (5/5)  higher   (exposed set)
+nnU-Net - MADGNet, HD95 (px, point only; lower is better): Kvasir +0.26, CVC-300 -0.32, CVC-ColonDB +1.90, ETIS +75.52, CVC-ClinicDB-dev +24.92, BUSI -6.38, STU +50.43, PolypGen +92.95, BUS-BRA -12.58
+
+MAD-DINO - nnU-Net, DSC x 100: delta [95 % CI] (runs > 0 of 5) label
+   Kvasir             +5.56 [ +2.74,  +8.97] (5/5)  higher
+   CVC-300            +2.27 [ -1.37,  +5.82] (4/5)  no reliable difference
+   CVC-ColonDB        +3.75 [ +1.03,  +6.40] (5/5)  higher
+   ETIS              +24.66 [+20.45, +28.74] (5/5)  higher
+   CVC-ClinicDB-dev  +16.82 [+11.88, +22.52] (5/5)  higher
+   BUSI               +2.51 [ -0.57,  +5.55] (5/5)  no reliable difference
+   STU               +39.25 [+21.96, +58.90] (5/5)  higher
+   MACRO (7 sets)    +13.55 [+10.70, +16.70]  p 0.0000  -> higher
+   PolypGen          +24.46 [+22.84, +26.18] (5/5)  higher   (exposed set)
+   BUS-BRA            +5.29 [ +4.12,  +6.46] (5/5)  higher   (exposed set)
+MAD-DINO - nnU-Net, IoU x 100: delta [95 % CI] (runs > 0 of 5) label
+   Kvasir             +7.35 [ +4.08, +11.03] (5/5)  higher
+   CVC-300            +4.40 [ +0.78,  +8.21] (5/5)  higher
+   CVC-ColonDB        +5.00 [ +2.36,  +7.44] (5/5)  higher
+   ETIS              +25.95 [+21.85, +29.84] (5/5)  higher
+   CVC-ClinicDB-dev  +19.59 [+14.20, +25.58] (5/5)  higher
+   BUSI               +2.35 [ -0.40,  +5.13] (5/5)  no reliable difference
+   STU               +39.20 [+24.30, +56.31] (5/5)  higher
+   MACRO (7 sets)    +14.83 [+12.24, +17.68]  p 0.0000  -> higher
+   PolypGen          +28.28 [+26.59, +30.02] (5/5)  higher   (exposed set)
+   BUS-BRA            +5.93 [ +4.77,  +7.09] (5/5)  higher   (exposed set)
+MAD-DINO - nnU-Net, HD95 (px, point only; lower is better): Kvasir -8.31, CVC-300 +2.06, CVC-ColonDB -18.74, ETIS -89.46, CVC-ClinicDB-dev -32.03, BUSI +0.23, STU -59.96, PolypGen -104.61, BUS-BRA -10.20
+
+PolypGen and BUS-BRA had already been used for the confirmatory tests of P3 and W-E; the nnU-Net figures are a comparison on exposed sets, not an independent validation.
+
+cost:
+   nnU-Net Kvasir: 46.33 M parameters (all trained) [I, from plans]; training 4.38 h mean (4.17, 4.40, 4.53, 4.29, 4.54), 100 epochs, T4; prediction wall time per image (incl. start-up, mirroring, export): Kvasir 0.78 s, CVC-300 0.98 s, CVC-ColonDB 0.45 s, ETIS 1.59 s, CVC-ClinicDB-dev 0.39 s, PolypGen 1.77 s
+   nnU-Net BUSI  : 46.33 M parameters (all trained) [I, from plans]; training 4.33 h mean (4.17, 4.34, 4.41, 4.78, 3.96), 100 epochs, T4; prediction wall time per image (incl. start-up, mirroring, export): BUSI 0.69 s, STU 1.20 s, BUS-BRA 0.35 s
+   MADGNet  Kvasir: 33.37 M parameters (33.366 M trainable); training 1.17 h mean, 43.6 epochs; model-only latency 107.69 ms/image
+   MADGNet  BUSI  : 33.37 M parameters (33.366 M trainable); training 0.84 h mean, 78.0 epochs; model-only latency 110.24 ms/image
+   MAD-DINO Kvasir: 88.84 M parameters (2.257 M trainable); training 0.45 h mean, 43.8 epochs; model-only latency 27.87 ms/image
+   MAD-DINO BUSI  : 88.84 M parameters (2.257 M trainable); training 0.36 h mean, 87.4 epochs; model-only latency 27.58 ms/image
+
+problems: none

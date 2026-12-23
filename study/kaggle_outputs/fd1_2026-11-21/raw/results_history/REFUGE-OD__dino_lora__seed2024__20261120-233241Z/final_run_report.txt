@@ -1,0 +1,152 @@
+==============================================================================================================
+FINAL RUN REPORT - REFUGE-OD__dino_lora__seed2024__20261120-233241Z
+==============================================================================================================
+[A] EXPERIMENT IDENTITY
+  run ID            : REFUGE-OD__dino_lora__seed2024__20261120-233241Z
+  started / reported: 2026-11-20 23:32:40Z / 2026-11-20 23:50:43Z
+  code / protocol   : wavdisnet-v6-pilot (2026-10-16; v5.2 code paths unchanged, additions in "v6" blocks) | pipeline SHA-256 1efee822cb2061c2 | MADGNet 4f62578dcadd | Experiment Plan §5 + amendment 2026-10-05
+  dataset (source)  : REFUGE-OD (fundus) | DATA_PATH /kaggle/input/datasets/<kaggle-user>/wavdisnet-w6-fundus/WavDisNet_W6_fundus/REFUGE_OD
+  model             : dino_lora -> dino_lora (v6 W3 C2-: W1 + LoRA (query and value of all 12 blocks, rank 8), pretrained weights frozen) | perturbation none
+  seed              : 2024
+  GPU               : Tesla T4 (physical GPU 0, cuda:0) | torch 2.11.0+cu130 | CUDA 13.0
+  checkpoint        : /kaggle/working/results_v5/REFUGE-OD__dino_lora__seed2024__20261120-233241Z/best_model.pth (epoch 50)
+
+[B] DATASET
+  train / val / test: 256 / 64 / 80
+  split verification: 31/31 checks PASS (split files = Phase-1 SHA-256, no missing / duplicate ids, no overlap, every image has a mask)
+  near-duplicates   : train vs val/test (aHash <= 4/256, informational): {'test': 12, 'val': 7}
+  limitation        : REFUGE `train` (400; Zeiss Visucam 500 [I]), split 256 / 64 / 80 stratified by glaucoma label (default_rng(20261120)); crop = 0.4 x FOV width around the disc centroid + a fixed per-image shift of up to 0.15 x side (records b1 / b2), 512 px.
+  limitation        : Task OD: optic disc (disc incl. cup)
+  unseen validated  : REFUGEval-OD (400 images)
+  unseen validated  : DrishtiGS-OD (101 images)
+  unseen validated  : RIMONEDL-OD (485 images)
+
+[C] TRAINING
+  status            : complete | epochs run 70 / 100
+  best epoch        : 50 | val DSC 0.9623 | val IoU 0.9278 | val loss 0.3041 (recomputed DSC 0.9623)
+  stopping          : early stopping after epoch 70 (patience 20, not before epoch 30)
+  optimiser / LR    : Adam, lr 0.0001 -> 1e-06 cosine (per epoch), weight decay 0.0 | LR at best epoch 5.21e-05, last epoch 2.27e-05
+  batch             : physical 8 x accumulation 2 = effective 16 (BatchNorm batch 8)
+  input             : 352 px, multi-scale [256, 352, 448], augmentation h/v flip 0.5/0.5, rotation +-5.0 deg
+  loss / AMP        : MADGNet region term as released (official MFMSNet.structure_loss: mean BCE + weighted IoU) on the final map | AMP True
+  time              : 0.25 h = train 0.23 h + validation 0.02 h + checkpoints 0.1 min | mean 13 s / epoch | process wall 0.30 h
+  GPU memory        : check 25.6% at 448 px | training peak 4.2 GB of 14.56 GB
+  learning curve    :  epoch  train_loss  val_loss  val_DSC  val_IoU        LR
+                           1      1.1674    0.9850   0.9086   0.8388  1.00e-04
+                           7      0.7375    0.7215   0.9452   0.8968  9.91e-05
+                          14      0.5912    0.5781   0.9556   0.9154  9.59e-05
+                          21      0.4903    0.4854   0.9558   0.9161  9.05e-05
+                          28      0.4135    0.4101   0.9605   0.9246  8.32e-05
+                          35      0.3504    0.3661   0.9572   0.9186  7.43e-05
+                          42      0.3106    0.3316   0.9596   0.9229  6.43e-05
+                          49      0.2791    0.3100   0.9549   0.9145  5.36e-05
+                          50      0.2750    0.3041   0.9623   0.9278  5.21e-05  <- best
+                          56      0.2509    0.2902   0.9615   0.9266  4.28e-05
+                          63      0.2374    0.2746   0.9621   0.9276  3.23e-05
+                          70      0.2252    0.2695   0.9610   0.9255  2.27e-05
+
+[D] SOURCE TEST: REFUGE-OD (seen), n = 80
+  metric                 mean       SD   median     n
+  DSC                  0.9622   0.0151   0.9649    80
+  IoU                  0.9275   0.0277   0.9322    80
+  WeightedF-Measure    0.9619   0.0189   0.9673    80
+  S-Measure            0.9255   0.0125   0.9277    80
+  E-Measure            0.9922   0.0040   0.9936    80
+  MAE                  0.0078   0.0033   0.0069    80
+  HD95                 4.9990   1.8421   5.0000    80
+  Precision            0.9617   0.0300   0.9659    80
+  Recall               0.9639   0.0265   0.9683    80
+  inference 1.3 s (15.9 ms / image, batch 8, AMP)
+
+[E] UNSEEN TEST (source modality fundus): REFUGEval-OD, DrishtiGS-OD, RIMONEDL-OD
+  -- REFUGEval-OD (n = 400) /kaggle/input/datasets/<kaggle-user>/wavdisnet-w6-fundus/WavDisNet_W6_fundus/REFUGEval_OD
+     metric                 mean       SD   median     n
+     DSC                  0.9399   0.0382   0.9491   400
+     IoU                  0.8889   0.0626   0.9032   400
+     WeightedF-Measure    0.9235   0.0556   0.9375   400
+     S-Measure            0.9151   0.0237   0.9210   400
+     E-Measure            0.9821   0.0203   0.9878   400
+     MAE                  0.0116   0.0071   0.0100   400
+     HD95                 7.2758   4.6275   6.0828   400
+     Precision            0.8955   0.0665   0.9100   400
+     Recall               0.9926   0.0129   0.9978   400
+     limitation: REFUGE `val` set (400 images, 1940 x 1940, camera not documented here); target of the REFUGE source.
+  -- DrishtiGS-OD (n = 101) /kaggle/input/datasets/<kaggle-user>/wavdisnet-w6-fundus/WavDisNet_W6_fundus/DrishtiGS_OD
+     metric                 mean       SD   median     n
+     DSC                  0.9729   0.0120   0.9759   101
+     IoU                  0.9474   0.0224   0.9529   101
+     WeightedF-Measure    0.9722   0.0153   0.9766   101
+     S-Measure            0.8972   0.0189   0.8996   101
+     E-Measure            0.9909   0.0047   0.9922   101
+     MAE                  0.0093   0.0043   0.0080   101
+     HD95                 5.0403   2.2655   4.4721   101
+     Precision            0.9702   0.0234   0.9769   101
+     Recall               0.9762   0.0205   0.9804   101
+     limitation: Drishti-GS1 training + test (101 images, India); soft maps of 4 experts, foreground = >= 2 experts.
+  -- RIMONEDL-OD (n = 485) /kaggle/input/datasets/<kaggle-user>/wavdisnet-w6-fundus/WavDisNet_W6_fundus/RIMONEDL_OD
+     metric                 mean       SD   median     n
+     DSC                  0.7441   0.2145   0.8133   485
+     IoU                  0.6338   0.2451   0.6853   485
+     WeightedF-Measure    0.7473   0.2102   0.8175   485
+     S-Measure            0.6105   0.1430   0.6390   485
+     E-Measure            0.7687   0.1956   0.8405   485
+     MAE                  0.1542   0.1068   0.1319   485
+     HD95                59.8646  31.6346  59.8859   482
+     Precision            0.9705   0.0363   0.9859   482
+     Recall               0.6531   0.2598   0.7049   485
+     (HD95 undefined for 3 image(s): exactly one of prediction / mask empty)
+     limitation: RIM-ONE DL (485 images, 3 Spanish hospitals); reference segmentations as provided.
+  mean over these unseen sets: DSC 0.8856 | IoU 0.8234 (3 set(s); 7-set macro: see the cross-run analysis)
+  ranking by DSC    : DrishtiGS-OD 0.9729 > REFUGEval-OD 0.9399 > RIMONEDL-OD 0.7441
+  source vs unseen  : source DSC 0.9622 -> unseen mean 0.8856 (gap +0.0765)
+
+[F] ROBUSTNESS (seen test, definition v2; gaussian_noise_per_channel = v1 diagnostic, not a result)
+  severity                         0       1       2       3
+  corruption                                                
+  clean                       0.9622     NaN     NaN     NaN
+  contrast                       NaN  0.9619  0.9617  0.9604
+  gamma                          NaN  0.9610  0.9601  0.9564
+  gaussian_blur                  NaN  0.9622  0.9626  0.9606
+  gaussian_noise                 NaN  0.9606  0.9578  0.9551
+  gaussian_noise_per_channel     NaN  0.9606  0.9578  0.9551
+  suspicious        : none
+
+[G] EFFICIENCY
+  parameters 88.84 M | 129.7 GFLOPs at 352 px | latency 27.5 ms (p90 29.1) | peak inference memory 574 MB | WBU/DSU/MixStyle are training-only: identical inference cost to their host
+
+[V6] PILOT ARM
+  components        : BandGate False | consistency False | perturbation None
+  code              : wavdisnet-v6-pilot (2026-10-16; v5.2 code paths unchanged, additions in "v6" blocks) | v5 reference SHA-256 8cb5922f7a2cae21
+
+[V6-M] MECHANISM DIAGNOSTICS (descriptive)
+  REFUGE-OD                    agreement DSC(f(x), f(T(x))) 0.9915 | DSC clean 0.9622 -> perturbed 0.9615 (drop +0.0007)
+  REFUGEval-OD                 agreement DSC(f(x), f(T(x))) 0.9834 | DSC clean 0.9426 -> perturbed 0.9333 (drop +0.0092)
+  DrishtiGS-OD                 agreement DSC(f(x), f(T(x))) 0.9924 | DSC clean 0.9729 -> perturbed 0.9718 (drop +0.0010)
+  RIMONEDL-OD                  agreement DSC(f(x), f(T(x))) 0.9463 | DSC clean 0.7391 -> perturbed 0.7419 (drop -0.0028)
+
+[H] FILES
+  results directory : /kaggle/working/results_v5/REFUGE-OD__dino_lora__seed2024__20261120-233241Z
+  checkpoints       : /kaggle/working/results_v5/REFUGE-OD__dino_lora__seed2024__20261120-233241Z/best_model.pth ; /kaggle/working/results_v5/REFUGE-OD__dino_lora__seed2024__20261120-233241Z/final_model.pth
+
+[I] WARNINGS / ISSUES: none
+----------------------------------------------------------------------------------------------------
+[1] Environment setup ........................ PASS
+[2] Configuration ............................ PASS
+[3] Reference code (MADGNet) ................. PASS
+[4] Dataset validation ....................... PASS
+[5] Dataset loading and statistics ........... PASS
+[6] Model construction ....................... PASS
+[7] GPU / memory check ....................... PASS
+[8] Training ................................. DONE
+[9] Best checkpoint .......................... SAVED
+[10] Test evaluation ......................... PASS
+[10b] Unseen evaluation ...................... PASS
+[10c] v6 mechanism diagnostics ............... PASS
+[11] Robustness .............................. PASS
+[12] Band statistics ......................... PASS
+[13] Efficiency .............................. PASS
+[14] Figures ................................. PASS
+[15] Timing .................................. PASS
+[16] Statistical analysis .................... SKIPPED
+[17] Results summary ......................... PASS
+====================================================================================================

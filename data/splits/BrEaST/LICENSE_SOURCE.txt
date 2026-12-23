@@ -1,0 +1,1 @@
+BrEaST-Lesions_USG, The Cancer Imaging Archive, https://doi.org/10.7937/9WKK-Q141 (version 1, files of 2023-12-15). Licence: CC BY 4.0 (TCIA collection page, Data Access table); TCIA Data Usage Policy applies. Cite: Pawlowska A. et al., Curated benchmark dataset for ultrasound based breast lesion analysis, Scientific Data 11:148 (2024), https://doi.org/10.1038/s41597-024-02984-z.

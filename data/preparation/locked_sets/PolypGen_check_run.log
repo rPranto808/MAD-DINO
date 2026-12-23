@@ -1,0 +1,256 @@
+PolypGen: 1537 records | manifest 24942 files, 0 mismatched
+reference Kvasir: folder not found, 1000 cached hashes used
+reference CVC-ClinicDB: folder not found, 612 cached hashes used
+reference COVID19: folder not found, 1277 cached hashes used
+reference BUSI: folder not found, 647 cached hashes used
+reference DSB2018: folder not found, 670 cached hashes used
+reference ISIC2018: folder not found, 2594 cached hashes used
+reference PH2: folder not found, 200 cached hashes used
+reference COVID19_2: folder not found, 2534 cached hashes used
+reference STU: folder not found, 42 cached hashes used
+reference MoNuSeg2018: folder not found, 82 cached hashes used
+reference CVC-300: folder not found, 60 cached hashes used
+reference CVC-ColonDB: folder not found, 380 cached hashes used
+reference ETIS: folder not found, 196 cached hashes used
+{
+ "set": "PolypGen",
+ "raw_root": "C:/WavDisNet_locked/raw/PolypGen/extracted",
+ "created_utc": "2026-11-01T20:14:54Z",
+ "records": 1537,
+ "units": 1537,
+ "groups": {
+  "C1": 256,
+  "C2": 301,
+  "C3": 457,
+  "C4": 227,
+  "C5": 208,
+  "C6": 88
+ },
+ "manifest": {
+  "file": "E:\\Projects\\WavDisNet\\Thesis\\analysis\\locked_sets\\PolypGen_sha256_2026-11-02.txt",
+  "files": 24942,
+  "mismatched": []
+ },
+ "correspondence": {
+  "readable_images": 1537,
+  "readable_masks": 1536,
+  "size_mismatch": 0,
+  "bbox_iou_median": 0.9591101380859531,
+  "bbox_iou_lt05": 1,
+  "bbox_iou_lt09": 124,
+  "bbox_format_confirmed": true
+ },
+ "annotation": {
+  "binary_masks": 125,
+  "nonbinary_masks": 1411,
+  "max_nonbinary_frac": 0.014520640432098766,
+  "empty_masks": 125,
+  "components_hist": {
+   "0": 125,
+   "1": 1169,
+   "2": 165,
+   "3": 44,
+   "4": 11,
+   "5": 9,
+   "6": 4,
+   "7": 3,
+   "8": 2,
+   "9": 1,
+   "10": 1,
+   "11": 1,
+   "14": 1
+  },
+  "fg_frac_median": 0.045389869723840376,
+  "fg_frac_min": 0.0,
+  "fg_frac_max": 0.7401446759259259
+ },
+ "images": {
+  "modes": {
+   "RGB": 1537
+  },
+  "rgb_but_grey": 0,
+  "width_range": [
+   384,
+   1920
+  ],
+  "height_range": [
+   288,
+   1080
+  ]
+ },
+ "preprocessing": "grey (L) replicated to 3 channels; 352 x 352 bilinear; mask 352 bilinear, >= 128 (pipeline _prep); several lesions = one mask image (merged by construction)",
+ "near_duplicates": {
+  "rule": "E5: pixel-identical or Hamming <= 4 (16x16 aHash at 352 px)",
+  "per_reference_set": {
+   "Kvasir": {
+    "n_reference": 1000,
+    "min_hamming": 10,
+    "max_thumb_corr": 0.9184,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-ClinicDB": {
+    "n_reference": 612,
+    "min_hamming": 8,
+    "max_thumb_corr": 0.9554,
+    "hamming_le4": 0,
+    "hamming_le8": 6,
+    "hamming_le12_corr095": 1
+   },
+   "COVID19": {
+    "n_reference": 1277,
+    "min_hamming": 12,
+    "max_thumb_corr": 0.8677,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "BUSI": {
+    "n_reference": 647,
+    "min_hamming": 22,
+    "max_thumb_corr": 0.8526,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "DSB2018": {
+    "n_reference": 670,
+    "min_hamming": 18,
+    "max_thumb_corr": 0.7999,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "ISIC2018": {
+    "n_reference": 2594,
+    "min_hamming": 16,
+    "max_thumb_corr": 0.9014,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "PH2": {
+    "n_reference": 200,
+    "min_hamming": 24,
+    "max_thumb_corr": 0.8326,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "COVID19_2": {
+    "n_reference": 2534,
+    "min_hamming": 20,
+    "max_thumb_corr": 0.891,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "STU": {
+    "n_reference": 42,
+    "min_hamming": 32,
+    "max_thumb_corr": 0.704,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "MoNuSeg2018": {
+    "n_reference": 82,
+    "min_hamming": 56,
+    "max_thumb_corr": 0.5456,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-300": {
+    "n_reference": 60,
+    "min_hamming": 22,
+    "max_thumb_corr": 0.8778,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-ColonDB": {
+    "n_reference": 380,
+    "min_hamming": 10,
+    "max_thumb_corr": 0.9209,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "ETIS": {
+    "n_reference": 196,
+    "min_hamming": 12,
+    "max_thumb_corr": 0.9386,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   }
+  },
+  "excluded_E5": 0,
+  "reference_images": 10294
+ },
+ "within_set_identical": {
+  "groups": 2,
+  "cross_unit_groups": 2,
+  "examples": [
+   {
+    "ids": [
+     "C5__EndoCV2021_C5_50000140",
+     "C5__EndoCV2021_C5_50000141"
+    ],
+    "units": [
+     "C5__EndoCV2021_C5_50000140",
+     "C5__EndoCV2021_C5_50000141"
+    ]
+   },
+   {
+    "ids": [
+     "C5__EndoCV2021_C5_50000284",
+     "C5__EndoCV2021_C5_50000285"
+    ],
+    "units": [
+     "C5__EndoCV2021_C5_50000284",
+     "C5__EndoCV2021_C5_50000285"
+    ]
+   }
+  ]
+ },
+ "exclusions": {
+  "total": 128,
+  "by_rule": {
+   "E1": 0,
+   "E2": 1,
+   "E3": 125,
+   "E4": 1,
+   "E5": 0,
+   "E6": 1,
+   "G": 0
+  },
+  "group_rule": {
+   "reference_set": "Kvasir",
+   "rule": "centre excluded entirely: it contains a near-duplicate of a Kvasir image (2026-10-25 draft, section 3)",
+   "near_duplicates": [],
+   "groups_excluded": []
+  }
+ },
+ "kept": {
+  "images": 1409,
+  "units": 1409,
+  "by_group": {
+   "C1": 251,
+   "C2": 269,
+   "C3": 455,
+   "C4": 146,
+   "C5": 205,
+   "C6": 83
+  }
+ },
+ "seconds": 112.4,
+ "prepared": {
+  "folder": "C:/WavDisNet_locked/prepared/PolypGen_locked",
+  "test_txt_sha256": "5d4e392a04c486693a3691197f6de583de64f74eb763bdb02187e2f9cd695854",
+  "units_csv_sha256": "19b3766016a0a2124d5ed2b916fe89797932942fc5c0db57761f1ffefe367671",
+  "files": 2821
+ }
+}

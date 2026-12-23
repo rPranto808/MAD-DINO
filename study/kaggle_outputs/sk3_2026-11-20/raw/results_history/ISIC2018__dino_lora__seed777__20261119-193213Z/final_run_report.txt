@@ -1,0 +1,122 @@
+==============================================================================================================
+FINAL RUN REPORT - ISIC2018__dino_lora__seed777__20261119-193213Z
+==============================================================================================================
+[A] EXPERIMENT IDENTITY
+  run ID            : ISIC2018__dino_lora__seed777__20261119-193213Z
+  started / reported: 2026-11-19 19:32:10Z / 2026-11-19 20:33:42Z
+  code / protocol   : wavdisnet-v6-pilot (2026-10-16; v5.2 code paths unchanged, additions in "v6" blocks) | pipeline SHA-256 8e403ebc63054da7 | MADGNet 4f62578dcadd | Experiment Plan §5 + amendment 2026-10-05
+  dataset (source)  : ISIC2018 (dermoscopy) | DATA_PATH /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/ISIC2018_madgnet
+  model             : dino_lora -> dino_lora (v6 W3 C2-: W1 + LoRA (query and value of all 12 blocks, rank 8), pretrained weights frozen) | perturbation none
+  seed              : 777
+  GPU               : Tesla T4 (physical GPU 0, cuda:0) | torch 2.11.0+cu130 | CUDA 13.0
+  checkpoint        : /kaggle/working/results_v5/ISIC2018__dino_lora__seed777__20261119-193213Z/best_model.pth (epoch 13)
+
+[B] DATASET
+  train / val / test: 1868 / 465 / 261
+  split verification: 31/31 checks PASS (split files = Phase-1 SHA-256, no missing / duplicate ids, no overlap, every image has a mask)
+  near-duplicates   : train vs val/test (aHash <= 4/256, informational): {'val': 2}
+  limitation        : Phase-1 audit: 2 val and 1 test image are near-duplicates of train/val images (not changed; no lesion metadata).
+  unseen validated  : PH2 (200 images)
+
+[C] TRAINING
+  status            : complete | epochs run 33 / 100
+  best epoch        : 13 | val DSC 0.9097 | val IoU 0.8465 | val loss 0.3602 (recomputed DSC 0.9097)
+  stopping          : early stopping after epoch 33 (patience 20, not before epoch 30)
+  optimiser / LR    : Adam, lr 0.0001 -> 1e-06 cosine (per epoch), weight decay 0.0 | LR at best epoch 9.65e-05, last epoch 7.70e-05
+  batch             : physical 8 x accumulation 2 = effective 16 (BatchNorm batch 8)
+  input             : 352 px, multi-scale [256, 352, 448], augmentation h/v flip 0.5/0.5, rotation +-5.0 deg
+  loss / AMP        : MADGNet region term as released (official MFMSNet.structure_loss: mean BCE + weighted IoU) on the final map | AMP True
+  time              : 0.91 h = train 0.84 h + validation 0.08 h + checkpoints 0.0 min | mean 100 s / epoch | process wall 1.03 h
+  GPU memory        : check 25.6% at 448 px | training peak 4.2 GB of 14.56 GB
+  learning curve    :  epoch  train_loss  val_loss  val_DSC  val_IoU        LR
+                           1      0.8227    0.6709   0.8732   0.7909  1.00e-04
+                           3      0.5578    0.5174   0.8999   0.8319  9.99e-05
+                           6      0.4146    0.4280   0.8889   0.8133  9.94e-05
+                           9      0.3560    0.3836   0.9036   0.8392  9.84e-05
+                          12      0.3301    0.3942   0.8979   0.8293  9.71e-05
+                          13      0.3226    0.3602   0.9097   0.8465  9.65e-05  <- best
+                          15      0.3076    0.3762   0.9027   0.8349  9.53e-05
+                          18      0.2926    0.3747   0.9043   0.8388  9.31e-05
+                          21      0.2816    0.3682   0.9064   0.8426  9.05e-05
+                          24      0.2751    0.3842   0.9005   0.8338  8.76e-05
+                          27      0.2716    0.3715   0.9047   0.8386  8.44e-05
+                          30      0.2539    0.3825   0.9015   0.8341  8.08e-05
+                          33      0.2502    0.3726   0.9049   0.8398  7.70e-05
+
+[D] SOURCE TEST: ISIC2018 (seen), n = 261
+  metric                 mean       SD   median     n
+  DSC                  0.9157   0.0906   0.9443   261
+  IoU                  0.8547   0.1249   0.8945   261
+  WeightedF-Measure    0.9087   0.1012   0.9436   261
+  S-Measure            0.8271   0.1245   0.8576   261
+  E-Measure            0.9485   0.0878   0.9751   261
+  MAE                  0.0318   0.0463   0.0174   261
+  HD95                15.6874  18.7635   9.0964   261
+  Precision            0.9347   0.0915   0.9679   261
+  Recall               0.9168   0.1233   0.9614   261
+  inference 4.3 s (16.6 ms / image, batch 8, AMP)
+
+[E] UNSEEN TEST (source modality dermoscopy): PH2
+  -- PH2 (n = 200) /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_UNSEEN/PH2
+     metric                 mean       SD   median     n
+     DSC                  0.9260   0.0613   0.9481   200
+     IoU                  0.8677   0.0972   0.9014   200
+     WeightedF-Measure    0.9007   0.0855   0.9287   200
+     S-Measure            0.7755   0.1483   0.8086   200
+     E-Measure            0.9313   0.1013   0.9652   200
+     MAE                  0.0477   0.0595   0.0270   200
+     HD95                16.4617  16.3076  10.9753   200
+     Precision            0.8827   0.0961   0.9118   200
+     Recall               0.9842   0.0552   0.9979   200
+  mean over these unseen sets: DSC 0.9260 | IoU 0.8677 (1 set(s); 7-set macro: see the cross-run analysis)
+  ranking by DSC    : PH2 0.9260
+  source vs unseen  : source DSC 0.9157 -> unseen mean 0.9260 (gap -0.0103)
+
+[F] ROBUSTNESS (seen test, definition v2; gaussian_noise_per_channel = v1 diagnostic, not a result)
+  severity                         0       1       2       3
+  corruption                                                
+  clean                       0.9157     NaN     NaN     NaN
+  contrast                       NaN  0.9144  0.9114  0.9039
+  gamma                          NaN  0.9127  0.9134  0.9097
+  gaussian_blur                  NaN  0.9151  0.9138  0.9098
+  gaussian_noise                 NaN  0.9102  0.9069  0.9011
+  gaussian_noise_per_channel     NaN  0.9102  0.9069  0.9011
+  suspicious        : none
+
+[G] EFFICIENCY
+  parameters 88.84 M | 129.7 GFLOPs at 352 px | latency 28.4 ms (p90 29.5) | peak inference memory 573 MB | WBU/DSU/MixStyle are training-only: identical inference cost to their host
+
+[V6] PILOT ARM
+  components        : BandGate False | consistency False | perturbation None
+  code              : wavdisnet-v6-pilot (2026-10-16; v5.2 code paths unchanged, additions in "v6" blocks) | v5 reference SHA-256 8cb5922f7a2cae21
+
+[V6-M] MECHANISM DIAGNOSTICS (descriptive)
+  ISIC2018                     agreement DSC(f(x), f(T(x))) 0.9856 | DSC clean 0.9157 -> perturbed 0.9127 (drop +0.0030)
+  PH2                          agreement DSC(f(x), f(T(x))) 0.9910 | DSC clean 0.9260 -> perturbed 0.9266 (drop -0.0006)
+
+[H] FILES
+  results directory : /kaggle/working/results_v5/ISIC2018__dino_lora__seed777__20261119-193213Z
+  checkpoints       : /kaggle/working/results_v5/ISIC2018__dino_lora__seed777__20261119-193213Z/best_model.pth ; /kaggle/working/results_v5/ISIC2018__dino_lora__seed777__20261119-193213Z/final_model.pth
+
+[I] WARNINGS / ISSUES: none
+----------------------------------------------------------------------------------------------------
+[1] Environment setup ........................ PASS
+[2] Configuration ............................ PASS
+[3] Reference code (MADGNet) ................. PASS
+[4] Dataset validation ....................... PASS
+[5] Dataset loading and statistics ........... PASS
+[6] Model construction ....................... PASS
+[7] GPU / memory check ....................... PASS
+[8] Training ................................. DONE
+[9] Best checkpoint .......................... SAVED
+[10] Test evaluation ......................... PASS
+[10b] Unseen evaluation ...................... PASS
+[10c] v6 mechanism diagnostics ............... PASS
+[11] Robustness .............................. PASS
+[12] Band statistics ......................... PASS
+[13] Efficiency .............................. PASS
+[14] Figures ................................. PASS
+[15] Timing .................................. PASS
+[16] Statistical analysis .................... SKIPPED
+[17] Results summary ......................... PASS
+====================================================================================================

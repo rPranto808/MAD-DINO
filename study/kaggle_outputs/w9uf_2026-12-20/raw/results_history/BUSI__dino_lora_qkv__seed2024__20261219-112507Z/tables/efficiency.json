@@ -1,0 +1,15 @@
+{
+ "model_variant": "dino_lora_qkv",
+ "model_name": "dino_lora_qkv",
+ "gpu": "Tesla T4",
+ "input_size": 352,
+ "params_M": 88.985249,
+ "trainable_M": 2.404769,
+ "inference_params_M": 88.985249,
+ "note": "WBU/DSU/MixStyle are training-only: identical inference cost to their host",
+ "GFLOPs_inference": 129.91919104,
+ "latency_ms_median": 29.29332449912181,
+ "latency_ms_p90": 30.58035310023115,
+ "peak_infer_mem_MB": 557.27001953125,
+ "latency_protocol": "batch 1, AMP, 20 warm-up + 100 timed runs"
+}

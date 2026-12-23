@@ -1,0 +1,11 @@
+# written by reproduce.py
+out/
+paper/build/recomputed/
+paper/build/numbers.json
+paper/build/ecdf_stats.json
+paper/build/CROSSCHECK.txt
+paper/tables/
+paper/figures/
+REPRODUCTION_REPORT.txt
+__pycache__/
+*.pyc

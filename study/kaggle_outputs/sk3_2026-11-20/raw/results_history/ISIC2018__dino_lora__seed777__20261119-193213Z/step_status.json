@@ -1,0 +1,100 @@
+{
+ "steps": {
+  "1": {
+   "name": "Environment setup",
+   "status": "PASS",
+   "detail": "device cuda:0"
+  },
+  "2": {
+   "name": "Configuration",
+   "status": "PASS",
+   "detail": "MODE = train"
+  },
+  "3": {
+   "name": "Reference code (MADGNet)",
+   "status": "PASS",
+   "detail": "commit 4f62578dcadd"
+  },
+  "4": {
+   "name": "Dataset validation",
+   "status": "PASS",
+   "detail": "ISIC2018: {'train': 1868, 'val': 465, 'test': 261} + unseen ['PH2']"
+  },
+  "5": {
+   "name": "Dataset loading and statistics",
+   "status": "PASS",
+   "detail": "2594 images cached in 225.7 s"
+  },
+  "6": {
+   "name": "Model construction",
+   "status": "PASS",
+   "detail": "dino_lora, 88.84 M parameters"
+  },
+  "7": {
+   "name": "GPU / memory check",
+   "status": "PASS",
+   "detail": "batch 8 x 2 = 16, peak 25.6%"
+  },
+  "8": {
+   "name": "Training",
+   "status": "DONE",
+   "detail": "33 epochs, best val DSC 0.9097 @ 13"
+  },
+  "9": {
+   "name": "Best checkpoint",
+   "status": "SAVED",
+   "detail": "best_model.pth, epoch 13"
+  },
+  "10": {
+   "name": "Test evaluation",
+   "status": "PASS",
+   "detail": "DSC 0.9157, IoU 0.8547"
+  },
+  "10b": {
+   "name": "Unseen evaluation",
+   "status": "PASS",
+   "detail": "1 unseen set(s), mean DSC 0.9260"
+  },
+  "10c": {
+   "name": "v6 mechanism diagnostics",
+   "status": "PASS",
+   "detail": "2 set(s)"
+  },
+  "11": {
+   "name": "Robustness",
+   "status": "PASS",
+   "detail": "1 model(s), 16 conditions, 0 suspicious, 74 s"
+  },
+  "12": {
+   "name": "Band statistics",
+   "status": "PASS",
+   "detail": "261 images per model, 24 s"
+  },
+  "13": {
+   "name": "Efficiency",
+   "status": "PASS",
+   "detail": "28.4 ms / image"
+  },
+  "14": {
+   "name": "Figures",
+   "status": "PASS",
+   "detail": "learning_curves.pdf, learning_curves.png, qualitative_best_median_worst.pdf, qualitative_best_median_worst.png, robustne"
+  },
+  "15": {
+   "name": "Timing",
+   "status": "PASS",
+   "detail": "notebook 61.5 min"
+  },
+  "16": {
+   "name": "Statistical analysis",
+   "status": "SKIPPED",
+   "detail": "train mode (run MODE = \"analyze\" after the runs are finished)"
+  },
+  "17": {
+   "name": "Results summary",
+   "status": "PASS",
+   "detail": "final_run_report.txt, run_summary.json, step_status.json"
+  }
+ },
+ "warnings": []
+}

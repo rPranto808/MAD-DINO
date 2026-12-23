@@ -1,0 +1,40 @@
+{
+ "reference": {
+  "Kvasir": 94.1903,
+  "CVC-300": 86.0842,
+  "CVC-ColonDB": 76.4933,
+  "ETIS": 78.5957,
+  "CVC-ClinicDB-dev": 87.7668
+ },
+ "tolerance": 1.0,
+ "run": "Kvasir__dino_lora_r__seed42__20261128-140058Z",
+ "sets": {
+  "Kvasir": {
+   "dsc": 94.2137,
+   "n": 100,
+   "diff": 0.0234
+  },
+  "CVC-300": {
+   "dsc": 86.0446,
+   "n": 60,
+   "diff": -0.0396
+  },
+  "CVC-ColonDB": {
+   "dsc": 76.5295,
+   "n": 380,
+   "diff": 0.0362
+  },
+  "ETIS": {
+   "dsc": 78.6989,
+   "n": 196,
+   "diff": 0.1032
+  },
+  "CVC-ClinicDB-dev": {
+   "dsc": 87.7663,
+   "n": 612,
+   "diff": -0.0005
+  }
+ },
+ "passed": true,
+ "macro_diff": 0.0245
+}

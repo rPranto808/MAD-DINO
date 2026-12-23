@@ -1,0 +1,246 @@
+BUSUCLM: 264 records | manifest 1367 files, 0 mismatched
+reference Kvasir: folder not found, 1000 cached hashes used
+reference CVC-ClinicDB: folder not found, 612 cached hashes used
+reference COVID19: folder not found, 1277 cached hashes used
+reference BUSI: folder not found, 647 cached hashes used
+reference DSB2018: folder not found, 670 cached hashes used
+reference ISIC2018: folder not found, 2594 cached hashes used
+reference PH2: folder not found, 200 cached hashes used
+reference COVID19_2: folder not found, 2534 cached hashes used
+reference STU: folder not found, 42 cached hashes used
+reference MoNuSeg2018: folder not found, 82 cached hashes used
+reference CVC-300: folder not found, 60 cached hashes used
+reference CVC-ColonDB: folder not found, 380 cached hashes used
+reference ETIS: folder not found, 196 cached hashes used
+{
+ "set": "BUSUCLM",
+ "raw_root": "D:/WavDisNet_locked_w9/raw/BUS-UCLM_zip/extracted/BUS-UCLM Breast ultrasound lesion segmentation dataset",
+ "created_utc": "2026-12-18T07:48:03Z",
+ "records": 264,
+ "units": 36,
+ "groups": {
+  "Benign": 174,
+  "Malignant": 90
+ },
+ "manifest": {
+  "file": "D:\\WavDisNet_locked_w9\\raw\\BUSUCLM_sha256_2026-12-18.txt",
+  "files": 1367,
+  "mismatched": []
+ },
+ "correspondence": {
+  "readable_images": 264,
+  "readable_masks": 264,
+  "size_mismatch": 4,
+  "bbox_iou_median": null,
+  "bbox_iou_lt05": 0,
+  "bbox_iou_lt09": 0,
+  "bbox_format_confirmed": false
+ },
+ "annotation": {
+  "binary_masks": 264,
+  "nonbinary_masks": 0,
+  "max_nonbinary_frac": 0.0,
+  "empty_masks": 0,
+  "components_hist": {
+   "1": 248,
+   "2": 15,
+   "3": 1
+  },
+  "fg_frac_median": 0.049622544030103945,
+  "fg_frac_min": 0.0016135375219764967,
+  "fg_frac_max": 0.3799697726782024
+ },
+ "images": {
+  "modes": {
+   "RGB": 260,
+   "RGBA": 4
+  },
+  "rgb_but_grey": 0,
+  "width_range": [
+   787,
+   856
+  ],
+  "height_range": [
+   468,
+   606
+  ]
+ },
+ "preprocessing": "grey (L) replicated to 3 channels; 352 x 352 bilinear; mask 352 bilinear, >= 128 (pipeline _prep); several lesions = one mask image (merged by construction)",
+ "near_duplicates": {
+  "rule": "E5: pixel-identical or Hamming <= 4 (16x16 aHash at 352 px)",
+  "per_reference_set": {
+   "Kvasir": {
+    "n_reference": 1000,
+    "min_hamming": 34,
+    "max_thumb_corr": 0.6948,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-ClinicDB": {
+    "n_reference": 612,
+    "min_hamming": 40,
+    "max_thumb_corr": 0.6241,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "COVID19": {
+    "n_reference": 1277,
+    "min_hamming": 46,
+    "max_thumb_corr": 0.5736,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "BUSI": {
+    "n_reference": 647,
+    "min_hamming": 20,
+    "max_thumb_corr": 0.8226,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "DSB2018": {
+    "n_reference": 670,
+    "min_hamming": 26,
+    "max_thumb_corr": 0.591,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "ISIC2018": {
+    "n_reference": 2594,
+    "min_hamming": 30,
+    "max_thumb_corr": 0.7642,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "PH2": {
+    "n_reference": 200,
+    "min_hamming": 44,
+    "max_thumb_corr": 0.7533,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "COVID19_2": {
+    "n_reference": 2534,
+    "min_hamming": 42,
+    "max_thumb_corr": 0.6125,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "STU": {
+    "n_reference": 42,
+    "min_hamming": 38,
+    "max_thumb_corr": 0.6914,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "MoNuSeg2018": {
+    "n_reference": 82,
+    "min_hamming": 66,
+    "max_thumb_corr": 0.5878,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-300": {
+    "n_reference": 60,
+    "min_hamming": 58,
+    "max_thumb_corr": 0.634,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-ColonDB": {
+    "n_reference": 380,
+    "min_hamming": 46,
+    "max_thumb_corr": 0.6936,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "ETIS": {
+    "n_reference": 196,
+    "min_hamming": 36,
+    "max_thumb_corr": 0.6392,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "BUS-BRA": {
+    "n_reference": 1874,
+    "min_hamming": 22,
+    "max_thumb_corr": 0.7656,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   }
+  },
+  "excluded_E5": 0,
+  "reference_images": 12168
+ },
+ "adapter_notes": {
+  "images": 683,
+  "labels": {
+   "Benign": 174,
+   "Normal": 419,
+   "Malignant": 90
+  },
+  "not_records_normal": 419,
+  "doppler_lesion": 36,
+  "marks_lesion": 144,
+  "combined_lesion": 1,
+  "mask_colour_mismatch": [],
+  "blue_or_other_pixels": []
+ },
+ "within_set_identical": {
+  "groups": 1,
+  "cross_unit_groups": 1,
+  "examples": [
+   {
+    "ids": [
+     "CHCO_000",
+     "CHVI_005"
+    ],
+    "units": [
+     "CHCO",
+     "CHVI"
+    ]
+   }
+  ]
+ },
+ "exclusions": {
+  "total": 4,
+  "by_rule": {
+   "E1": 0,
+   "E2": 4,
+   "E3": 0,
+   "E4": 0,
+   "E5": 0,
+   "E6": 0,
+   "G": 0
+  },
+  "group_rule": null
+ },
+ "kept": {
+  "images": 260,
+  "units": 35,
+  "by_group": {
+   "Benign": 170,
+   "Malignant": 90
+  }
+ },
+ "seconds": 14.4,
+ "prepared": {
+  "folder": "D:/WavDisNet_locked_w9/prepared/BUSUCLM_locked",
+  "test_txt_sha256": "a7820f365b28fd8adac61771196f261594e28b95b1712d950d44244a352cb214",
+  "units_csv_sha256": "920bdea250c59a8a2363caf6a5e5e546a5f5ab3aed4c280ebb107a2e6caef1f4",
+  "files": 523
+ }
+}

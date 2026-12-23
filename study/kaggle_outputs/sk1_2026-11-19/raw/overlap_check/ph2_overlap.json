@@ -1,0 +1,55 @@
+{
+ "record": "Thesis/WavDisNet_Pilot_Plan.md, record 2026-11-18 (a)",
+ "rule": {
+  "hamming_max": 4,
+  "thumb_corr_min": 0.95,
+  "orientations": 8,
+  "isic_splits": [
+   "train",
+   "val"
+  ]
+ },
+ "list_sha256": {
+  "train": "887c85fb7bfb88a9656d9ba4c36bdd1071ba4495a704c3e179e7bf795f03697e",
+  "val": "b6a53cbafe89e7fe3a9f87107d176762631f31161158e1617ad82291a3fc94d3",
+  "PH2": "5b82313913b7ae13dcc1282698bfc5f72dc1c1971c03ec7924be8e82d431918b"
+ },
+ "n_isic": 2333,
+ "n_ph2": 200,
+ "pairs": [],
+ "excluded_ph2": [],
+ "min_hamming_overall": 10,
+ "ph2_min_hamming_le_8": 0,
+ "closest_5": [
+  {
+   "ph2_id": "IMD091",
+   "min_hamming": 10,
+   "isic_id": "ISIC_0014742",
+   "orientation": 2
+  },
+  {
+   "ph2_id": "IMD437",
+   "min_hamming": 16,
+   "isic_id": "ISIC_0000146",
+   "orientation": 0
+  },
+  {
+   "ph2_id": "IMD015",
+   "min_hamming": 18,
+   "isic_id": "ISIC_0000101",
+   "orientation": 4
+  },
+  {
+   "ph2_id": "IMD032",
+   "min_hamming": 18,
+   "isic_id": "ISIC_0000234",
+   "orientation": 0
+  },
+  {
+   "ph2_id": "IMD039",
+   "min_hamming": 18,
+   "isic_id": "ISIC_0000332",
+   "orientation": 0
+  }
+ ]
+}

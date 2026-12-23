@@ -1,0 +1,285 @@
+BrEaST: 252 records | manifest 524 files, 0 mismatched
+reference Kvasir: folder not found, 1000 cached hashes used
+reference CVC-ClinicDB: folder not found, 612 cached hashes used
+reference COVID19: folder not found, 1277 cached hashes used
+reference BUSI: folder not found, 647 cached hashes used
+reference DSB2018: folder not found, 670 cached hashes used
+reference ISIC2018: folder not found, 2594 cached hashes used
+reference PH2: folder not found, 200 cached hashes used
+reference COVID19_2: folder not found, 2534 cached hashes used
+reference STU: folder not found, 42 cached hashes used
+reference MoNuSeg2018: folder not found, 82 cached hashes used
+reference CVC-300: folder not found, 60 cached hashes used
+reference CVC-ColonDB: folder not found, 380 cached hashes used
+reference ETIS: folder not found, 196 cached hashes used
+{
+ "set": "BrEaST",
+ "raw_root": "D:/WavDisNet_locked_w9/raw/BrEaST",
+ "created_utc": "2026-12-18T07:32:25Z",
+ "records": 252,
+ "units": 252,
+ "groups": {
+  "benign": 154,
+  "malignant": 98
+ },
+ "manifest": {
+  "file": "D:/WavDisNet_locked_w9/raw\\BrEaST_sha256_2026-12-18.txt",
+  "files": 524,
+  "mismatched": []
+ },
+ "correspondence": {
+  "readable_images": 252,
+  "readable_masks": 252,
+  "size_mismatch": 0,
+  "bbox_iou_median": null,
+  "bbox_iou_lt05": 0,
+  "bbox_iou_lt09": 0,
+  "bbox_format_confirmed": false
+ },
+ "annotation": {
+  "binary_masks": 252,
+  "nonbinary_masks": 0,
+  "max_nonbinary_frac": 0.0,
+  "empty_masks": 0,
+  "components_hist": {
+   "1": 246,
+   "2": 3,
+   "3": 3
+  },
+  "fg_frac_median": 0.050157164075020196,
+  "fg_frac_min": 0.005816967113977999,
+  "fg_frac_max": 0.5668398268398268
+ },
+ "images": {
+  "modes": {
+   "RGB": 252
+  },
+  "rgb_but_grey": 91,
+  "width_range": [
+   363,
+   1024
+  ],
+  "height_range": [
+   289,
+   618
+  ]
+ },
+ "preprocessing": "grey (L) replicated to 3 channels; 352 x 352 bilinear; mask 352 bilinear, >= 128 (pipeline _prep); several lesions = one mask image (merged by construction)",
+ "near_duplicates": {
+  "rule": "E5: pixel-identical or Hamming <= 4 (16x16 aHash at 352 px)",
+  "per_reference_set": {
+   "Kvasir": {
+    "n_reference": 1000,
+    "min_hamming": 34,
+    "max_thumb_corr": 0.77,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-ClinicDB": {
+    "n_reference": 612,
+    "min_hamming": 34,
+    "max_thumb_corr": 0.8104,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "COVID19": {
+    "n_reference": 1277,
+    "min_hamming": 42,
+    "max_thumb_corr": 0.6926,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "BUSI": {
+    "n_reference": 647,
+    "min_hamming": 6,
+    "max_thumb_corr": 0.9135,
+    "hamming_le4": 0,
+    "hamming_le8": 2,
+    "hamming_le12_corr095": 0
+   },
+   "DSB2018": {
+    "n_reference": 670,
+    "min_hamming": 20,
+    "max_thumb_corr": 0.6508,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "ISIC2018": {
+    "n_reference": 2594,
+    "min_hamming": 20,
+    "max_thumb_corr": 0.8194,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "PH2": {
+    "n_reference": 200,
+    "min_hamming": 42,
+    "max_thumb_corr": 0.7552,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "COVID19_2": {
+    "n_reference": 2534,
+    "min_hamming": 36,
+    "max_thumb_corr": 0.7641,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "STU": {
+    "n_reference": 42,
+    "min_hamming": 24,
+    "max_thumb_corr": 0.8552,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "MoNuSeg2018": {
+    "n_reference": 82,
+    "min_hamming": 66,
+    "max_thumb_corr": 0.5452,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-300": {
+    "n_reference": 60,
+    "min_hamming": 44,
+    "max_thumb_corr": 0.6826,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-ColonDB": {
+    "n_reference": 380,
+    "min_hamming": 34,
+    "max_thumb_corr": 0.7784,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "ETIS": {
+    "n_reference": 196,
+    "min_hamming": 36,
+    "max_thumb_corr": 0.7843,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "BUS-BRA": {
+    "n_reference": 1874,
+    "min_hamming": 6,
+    "max_thumb_corr": 0.8959,
+    "hamming_le4": 0,
+    "hamming_le8": 1,
+    "hamming_le12_corr095": 0
+   }
+  },
+  "excluded_E5": 0,
+  "reference_images": 12168
+ },
+ "adapter_notes": {
+  "cases": 256,
+  "classification": {
+   "benign": 154,
+   "malignant": 98,
+   "normal": 4
+  },
+  "not_records_normal": [
+   "case045",
+   "case061",
+   "case209",
+   "case213"
+  ],
+  "other_mask_cases": [
+   "case022",
+   "case036",
+   "case038",
+   "case085",
+   "case092",
+   "case140",
+   "case151"
+  ],
+  "alpha_not_opaque": [
+   "case005",
+   "case011",
+   "case013",
+   "case022",
+   "case055",
+   "case062",
+   "case077",
+   "case094",
+   "case095",
+   "case100",
+   "case101",
+   "case103",
+   "case105",
+   "case106",
+   "case112",
+   "case116",
+   "case119",
+   "case129",
+   "case132",
+   "case142",
+   "case144",
+   "case151",
+   "case167",
+   "case174",
+   "case175",
+   "case207",
+   "case215",
+   "case216",
+   "case225",
+   "case241",
+   "case253"
+  ],
+  "hidden_pixels_under_alpha0": [
+   "case005",
+   "case011",
+   "case077",
+   "case112",
+   "case144",
+   "case215",
+   "case216"
+  ]
+ },
+ "within_set_identical": {
+  "groups": 0,
+  "cross_unit_groups": 0,
+  "examples": []
+ },
+ "exclusions": {
+  "total": 0,
+  "by_rule": {
+   "E1": 0,
+   "E2": 0,
+   "E3": 0,
+   "E4": 0,
+   "E5": 0,
+   "E6": 0,
+   "G": 0
+  },
+  "group_rule": null
+ },
+ "kept": {
+  "images": 252,
+  "units": 252,
+  "by_group": {
+   "benign": 154,
+   "malignant": 98
+  }
+ },
+ "seconds": 41.0,
+ "prepared": {
+  "folder": "D:/WavDisNet_locked_w9/prepared/BrEaST_locked",
+  "test_txt_sha256": "79ee05300d1019f7b23fb3bbe2c5f2175fd0f41e4fe137e360d3d1859723ce29",
+  "units_csv_sha256": "6755e2852e8492abe4bf25f18823421d0bf2f15262cf2b1a0b92b4c4132f8841",
+  "files": 507
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "model_variant": "randconv",
+ "model_name": "madgnet_randconv",
+ "gpu": "Tesla T4",
+ "input_size": 352,
+ "params_M": 33.366372,
+ "trainable_M": 33.366372,
+ "inference_params_M": 33.366372,
+ "note": "RandConv augmentation is training-only: identical inference cost to MADGNet",
+ "GFLOPs_inference": 42.910398016,
+ "latency_ms_median": 110.67903099956311,
+ "latency_ms_p90": 113.93584899933558,
+ "peak_infer_mem_MB": 912.2451171875,
+ "latency_protocol": "batch 1, AMP, 20 warm-up + 100 timed runs"
+}

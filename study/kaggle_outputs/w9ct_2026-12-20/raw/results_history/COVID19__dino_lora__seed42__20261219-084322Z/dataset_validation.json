@@ -1,0 +1,190 @@
+{
+ "data_path": "/kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/COVID19_Preprocessed",
+ "profile_key": "COVID19_Preprocessed",
+ "dataset": "COVID19",
+ "modality": "radiology",
+ "kind": "seen",
+ "split_counts": {
+  "train": 894,
+  "val": 192,
+  "test": 191
+ },
+ "checks": [
+  {
+   "check": "DATA_PATH exists",
+   "result": "PASS",
+   "detail": "/kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/COVID19_Preprocessed"
+  },
+  {
+   "check": "dataset identified from DATA_PATH",
+   "result": "PASS",
+   "detail": "folder 'COVID19_Preprocessed' -> COVID19 (radiology, seen)"
+  },
+  {
+   "check": "dataset can be trained (has train/val/test)",
+   "result": "PASS",
+   "detail": "seen dataset"
+  },
+  {
+   "check": "image directory exists",
+   "result": "PASS",
+   "detail": "/kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/COVID19_Preprocessed/images"
+  },
+  {
+   "check": "mask directory exists",
+   "result": "PASS",
+   "detail": "/kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/COVID19_Preprocessed/masks"
+  },
+  {
+   "check": "no duplicate image ids (same stem, two files)",
+   "result": "PASS",
+   "detail": "1277 images; duplicates: []"
+  },
+  {
+   "check": "no duplicate mask ids",
+   "result": "PASS",
+   "detail": "1277 masks; duplicates: []"
+  },
+  {
+   "check": "every image has a mask (same stem)",
+   "result": "PASS",
+   "detail": "without mask: []"
+  },
+  {
+   "check": "every mask has an image",
+   "result": "PASS",
+   "detail": "masks without image: []"
+  },
+  {
+   "check": "split file splits/train.txt exists",
+   "result": "PASS",
+   "detail": "/kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/COVID19_Preprocessed/splits/train.txt"
+  },
+  {
+   "check": "split file splits/train.txt = Phase-1 verified version (SHA-256)",
+   "result": "PASS",
+   "detail": "9ed0d0c89fb17729... expected 9ed0d0c89fb17729... (FINAL_DATASET_DECISIONS.md)"
+  },
+  {
+   "check": "train: no duplicate ids",
+   "result": "PASS",
+   "detail": "duplicates: []"
+  },
+  {
+   "check": "train: every listed image exists",
+   "result": "PASS",
+   "detail": "missing: []"
+  },
+  {
+   "check": "train: every listed image has a mask",
+   "result": "PASS",
+   "detail": "without mask: []"
+  },
+  {
+   "check": "train: count = 894",
+   "result": "PASS",
+   "detail": "found 894"
+  },
+  {
+   "check": "split file splits/val.txt exists",
+   "result": "PASS",
+   "detail": "/kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/COVID19_Preprocessed/splits/val.txt"
+  },
+  {
+   "check": "split file splits/val.txt = Phase-1 verified version (SHA-256)",
+   "result": "PASS",
+   "detail": "38c153f3c8a1683a... expected 38c153f3c8a1683a... (FINAL_DATASET_DECISIONS.md)"
+  },
+  {
+   "check": "val: no duplicate ids",
+   "result": "PASS",
+   "detail": "duplicates: []"
+  },
+  {
+   "check": "val: every listed image exists",
+   "result": "PASS",
+   "detail": "missing: []"
+  },
+  {
+   "check": "val: every listed image has a mask",
+   "result": "PASS",
+   "detail": "without mask: []"
+  },
+  {
+   "check": "val: count = 192",
+   "result": "PASS",
+   "detail": "found 192"
+  },
+  {
+   "check": "split file splits/test.txt exists",
+   "result": "PASS",
+   "detail": "/kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/COVID19_Preprocessed/splits/test.txt"
+  },
+  {
+   "check": "split file splits/test.txt = Phase-1 verified version (SHA-256)",
+   "result": "PASS",
+   "detail": "56dc58acd4b9ebf6... expected 56dc58acd4b9ebf6... (FINAL_DATASET_DECISIONS.md)"
+  },
+  {
+   "check": "test: no duplicate ids",
+   "result": "PASS",
+   "detail": "duplicates: []"
+  },
+  {
+   "check": "test: every listed image exists",
+   "result": "PASS",
+   "detail": "missing: []"
+  },
+  {
+   "check": "test: every listed image has a mask",
+   "result": "PASS",
+   "detail": "without mask: []"
+  },
+  {
+   "check": "test: count = 191",
+   "result": "PASS",
+   "detail": "found 191"
+  },
+  {
+   "check": "no train/val overlap",
+   "result": "PASS",
+   "detail": "0 shared: []"
+  },
+  {
+   "check": "no train/test overlap",
+   "result": "PASS",
+   "detail": "0 shared: []"
+  },
+  {
+   "check": "no val/test overlap",
+   "result": "PASS",
+   "detail": "0 shared: []"
+  },
+  {
+   "check": "every image belongs to a split",
+   "result": "PASS",
+   "detail": "not in any split: []"
+  },
+  {
+   "check": "patient id parsed from every file name",
+   "result": "PASS",
+   "detail": "unparsed: []"
+  },
+  {
+   "check": "no patient shared between splits",
+   "result": "PASS",
+   "detail": "{'train': 11, 'val': 4, 'test': 4} patients per split; shared {'train&val': 0, 'train&test': 0, 'val&test': 0}"
+  }
+ ],
+ "notes": [
+  "Patient-level split: 19 CT volumes (11 / 4 / 4).",
+  "Trained for 100 epochs (protocol cap); MADGNet used 200 epochs for radiology."
+ ],
+ "unseen_targets": [
+  {
+   "name": "COVID19_2",
+   "path": "/kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_UNSEEN/Covid19_LungCT",
+   "images": 2534
+  }
+ ]
+}

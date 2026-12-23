@@ -1,0 +1,2 @@
+# keep every file byte for byte (the analysis code checks SHA-256 pins)
+* -text

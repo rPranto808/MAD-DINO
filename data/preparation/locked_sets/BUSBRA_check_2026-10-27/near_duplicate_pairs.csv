@@ -1,0 +1,6 @@
+id,reference_set,reference_id,hamming,thumb_corr,exact_pixel
+bus_0743-s,BUSI,benign (111),6,0.8931,False
+bus_0889-r,BUSI,malignant (3),8,0.8622,False
+bus_0889-r,BUSI,malignant (6),8,0.8529,False
+bus_1042-r,BUSI,benign (179),8,0.8217,False
+bus_1042-r,BUSI,benign (146),8,0.7581,False

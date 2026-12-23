@@ -1,0 +1,50 @@
+WavDisNet W3 core: W3 / W3- vs MADGNet and the other locked-set models (W-E rules code; values DSC x 100)
+  MADGNet  PolypGen recorded 5/5 | BUS-BRA recorded 5/5 | development sets recorded 5/5
+  B1       PolypGen recorded 5/5 | BUS-BRA recorded 5/5 | development sets recorded 5/5
+  W1       PolypGen recorded 5/5 | BUS-BRA recorded 5/5 | development sets recorded 5/5
+  W2       PolypGen recorded 5/5 | BUS-BRA recorded 5/5 | development sets recorded 5/5
+  W3       PolypGen recorded 5/5 | BUS-BRA recorded 5/5 | development sets recorded 5/5
+  W3-      PolypGen recorded 5/5 | BUS-BRA recorded 5/5 | development sets recorded 5/5
+Bootstrap: 10000 draws, default_rng(20261108); units PolypGen 1409/1409, BUS-BRA 1063/1874, CVC-ColonDB 380/380, ETIS 196/196, STU 42/42, Kvasir 100/100, BUSI 135/161, CVC-300 60/60, CVC-ClinicDB-dev 29/612
+P1: W3 - MADGNet over PolypGen + BUS-BRA (97.5 % CI)
+    PolypGen          Delta  +5.38 [ +3.85,  +6.92] (97.5 %)  improves   per seed +6.32 +6.05 +4.01 +3.94 +6.57
+    BUS-BRA           Delta +11.85 [ +8.76, +14.16] (97.5 %)  improves   per seed +6.77 +13.70 +12.40 +14.05 +12.33
+    macro over 2: Delta  +8.61 [ +6.86, +10.05] (97.5 %)
+    => P1 CONFIRMED (CONFIRMED needs the macro CI > 0 and both Delta > 0)
+P2: W3 - W3- over PolypGen + BUS-BRA (97.5 % CI)
+    PolypGen          Delta  -0.13 [ -0.95,  +0.60] (97.5 %)  -   per seed +0.25 +0.75 -0.38 -1.30 +0.02
+    BUS-BRA           Delta  +0.80 [ -0.06,  +1.77] (97.5 %)  -   per seed -0.01 +1.43 -0.08 +2.03 +0.60
+    macro over 2: Delta  +0.33 [ -0.28,  +0.94] (97.5 %)
+    => P2 does not hold
+Secondary (Holm over the 4 comparisons; two-sided bootstrap p; "improves" iff Delta > 0 and Holm p < 0.05):
+    W3 - B1    PolypGen  Delta  +5.71 [ +4.21,  +7.62] p 0.0000 Holm 0.0000 -> improves
+    W3 - B1    BUS-BRA   Delta  +7.14 [ +5.39,  +8.87] p 0.0000 Holm 0.0000 -> improves
+    W3 - W2    PolypGen  Delta  +5.71 [ +4.71,  +6.73] p 0.0000 Holm 0.0000 -> improves
+    W3 - W2    BUS-BRA   Delta +12.65 [ +9.74, +15.49] p 0.0000 Holm 0.0000 -> improves
+    W3 - MADGNet IoU PolypGen +5.91 [ +4.42,  +7.36] | BUS-BRA +13.86 [+11.32, +16.02] ; HD95 PolypGen -11.41 px | BUS-BRA -23.76 px
+    W3 - B1      IoU PolypGen +6.56 [ +4.89,  +8.71] | BUS-BRA +9.11 [ +7.02, +11.22] ; HD95 PolypGen -13.13 px | BUS-BRA -15.70 px
+    W3 - W2      IoU PolypGen +6.50 [ +5.41,  +7.61] | BUS-BRA +13.55 [+10.56, +16.40] ; HD95 PolypGen -14.62 px | BUS-BRA -14.03 px
+R3 (reported): W1 - MADGNet (host effect) over U
+    PolypGen          Delta  -0.65 [ -1.89,  +0.55] (95 %)  -   per seed +0.03 -0.37 -2.06 -1.42 +0.57
+    BUS-BRA           Delta  +0.29 [ -1.97,  +2.36] (95 %)  -   per seed -3.33 +1.47 -0.83 +1.84 +2.29
+    CVC-ColonDB       Delta  -4.19 [ -6.46,  -1.94] (95 %)  decrease (CI < 0)   per seed -3.47 -4.88 -4.30 -5.53 -2.78
+    ETIS              Delta  -1.58 [ -5.94,  +2.76] (95 %)  -   per seed -0.11 +0.36 -5.29 -5.54 +2.70
+    STU               Delta  -7.01 [-12.14,  -1.92] (95 %)  decrease (CI < 0)   per seed -2.64 -7.85 -10.96 -8.86 -4.71
+    macro over 5: Delta  -2.63 [ -4.25,  -1.04] (95 %)
+    => R1 label applied: NOT CONFIRMED (macro CI below 0: a significant decrease) (improves on 0 / 5)
+Post hoc (plan record 2026-11-12 e; descriptive, not a pre-declared test): W3- - MADGNet over PolypGen + BUS-BRA (97.5 % CI)
+    PolypGen          Delta  +5.51 [ +4.25,  +6.77] (97.5 %)  improves   per seed +6.07 +5.29 +4.39 +5.24 +6.55
+    BUS-BRA           Delta +11.05 [ +8.41, +13.03] (97.5 %)  improves   per seed +6.78 +12.27 +12.48 +12.02 +11.72
+    macro over 2: Delta  +8.28 [ +6.81,  +9.48] (97.5 %)
+Dataset DSC x 100, mean (SD) over the 5 seeds (descriptive):
+                             MADGNet             B1             W1             W2             W3            W3-
+    PolypGen            77.43 (0.76)   77.10 (1.77)   76.78 (0.34)   77.10 (0.46)   82.81 (0.69)   82.94 (0.17)
+    BUS-BRA             69.85 (2.22)   74.56 (2.10)   70.13 (1.49)   69.05 (2.93)   81.70 (1.10)   80.90 (0.36)
+    CVC-ColonDB         73.81 (1.12)   73.59 (1.29)   69.62 (0.57)   71.42 (0.51)   78.32 (0.46)   76.46 (1.13)
+    ETIS                70.27 (3.07)   71.77 (5.26)   68.69 (0.86)   69.13 (1.60)   78.15 (1.30)   78.10 (0.67)
+    STU                 84.03 (3.77)   86.28 (0.79)   77.03 (0.89)   81.78 (0.58)   87.18 (0.25)   86.64 (0.67)
+    Kvasir              91.01 (0.90)   90.85 (0.36)   89.92 (0.31)   89.97 (0.31)   93.67 (0.38)   93.99 (0.36)
+    BUSI                73.77 (0.52)   75.01 (0.74)   71.64 (0.14)   72.19 (0.11)   77.19 (0.27)   76.52 (0.60)
+    CVC-300             84.60 (0.97)   83.44 (2.00)   83.75 (1.06)   82.68 (1.18)   85.85 (0.51)   85.75 (0.63)
+    CVC-ClinicDB-dev    83.10 (1.35)   83.17 (1.73)   83.89 (0.24)   84.39 (0.77)   87.61 (0.50)   87.80 (0.10)
+Disclosures (fixed in Amendment W3 section 7): this is the second use of the locked sets (the first: P3, 2026-11-03, B1 / MADGNet); W3 was selected on development sets that had already guided decisions; the direction (a foundation-model host) was chosen after the P3 and W-S1 results; W was run before a recorded supervisor approval; LoRA on DINOv2 for polyp segmentation is prior art (PolypDINO).

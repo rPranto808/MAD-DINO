@@ -1,0 +1,111 @@
+W9 analysis (records 2026-12-18 b, c; 2026-12-20 g). DSC x 100. Engine w3_compare.py 49f14daf (unchanged).
+
+PART U units: BrEaST 252 images / 252 units, BUS-UCLM 260 images / 35 units
+mean DSC (IoU) over 5 seeds                             BrEaST              BUS-UCLM
+MADGNet (stored)                               65.89 ( 55.02)       61.55 ( 50.87)
+MAD-DINO (stored)                              71.82 ( 61.18)       71.24 ( 61.01)
+Frozen DINOv2 + MAD-DINO decoder               63.06 ( 51.46)       61.96 ( 50.93)
+Full fine-tuning (W9 Part F)                   75.33 ( 65.01)       75.62 ( 65.65)
+LoRA on q,k,v (W9 Part F)                      71.84 ( 61.02)       71.00 ( 60.62)
+MADGNet + MAD-DINO loss                        63.70 ( 52.45)       59.88 ( 48.81)
+MADGNet decoder on DINOv2 + LoRA               69.32 ( 58.37)       69.61 ( 59.46)
+MADGNet + RandConv                             68.49 ( 57.73)       65.70 ( 55.13)
+SAM ViT-B + LoRA (SAMed-type)                  71.72 ( 61.83)       66.79 ( 56.66)
+
+U-P1 (primary): MAD-DINO - MADGNet, 97.5 % intervals, Holm over the two sets
+   BrEaST     +5.93 [ +2.67,  +9.24]  seeds > 0: 5/5  per seed +8.32 +8.93 +3.74 +5.30 +3.36  p 0.0000  Holm p 0.0000  -> higher
+   BUS-UCLM   +9.69 [ +6.45, +13.28]  seeds > 0: 5/5  per seed +10.77 +8.84 +10.34 +8.49 +9.98  p 0.0000  Holm p 0.0000  -> higher
+   U-P1: CONFIRMED
+   sensitivity (i) without BrEaST case186 / BUS-UCLM CHVI_005: BrEaST  +5.96 [ +2.63,  +9.36] (251 images); BUS-UCLM  +9.65 [ +6.50, +13.16] (259 images)
+   sensitivity (ii) runs not paired: BrEaST  +5.93 [ +3.02,  +8.86] -> higher; BUS-UCLM  +9.69 [ +6.08, +13.75] -> higher
+
+U-S (secondary, 95 %, descriptive)
+   MAD-DINO - W1          BrEaST  +8.77 [ +6.21, +11.32] (5/5) higher | BUS-UCLM  +9.28 [ +5.38, +13.43] (5/5) higher
+   MAD-DINO - FT          BrEaST  -3.50 [ -5.99,  -1.17] (0/5) lower | BUS-UCLM  -4.38 [ -7.35,  -1.55] (0/5) lower
+   MAD-DINO - QKV         BrEaST  -0.01 [ -0.83,  +0.78] (3/5) no reliable difference | BUS-UCLM  +0.24 [ -0.51,  +1.15] (4/5) no reliable difference
+   MAD-DINO - SL          BrEaST  +8.12 [ +5.66, +10.59] (5/5) higher | BUS-UCLM +11.36 [ +7.97, +15.00] (5/5) higher
+   MAD-DINO - MD          BrEaST  +2.50 [ +0.24,  +4.82] (5/5) higher | BUS-UCLM  +1.63 [ -0.92,  +4.17] (5/5) no reliable difference
+   MAD-DINO - RC          BrEaST  +3.33 [ +0.21,  +6.46] (5/5) higher | BUS-UCLM  +5.54 [ +1.42,  +9.88] (4/5) higher
+   MAD-DINO - SAM         BrEaST  +0.10 [ -2.44,  +2.60] (3/5) no reliable difference | BUS-UCLM  +4.45 [ +1.10,  +7.78] (5/5) higher
+   W1 - MADGNet           BrEaST  -2.84 [ -5.95,  +0.43] (1/5) no reliable difference | BUS-UCLM  +0.40 [ -3.57,  +4.48] (3/5) no reliable difference
+   FT - MADGNet           BrEaST  +9.44 [ +7.09, +11.93] (5/5) higher | BUS-UCLM +14.07 [+10.61, +17.90] (5/5) higher
+   QKV - MADGNet          BrEaST  +5.94 [ +3.35,  +8.59] (5/5) higher | BUS-UCLM  +9.45 [ +6.56, +12.42] (5/5) higher
+   SL - MADGNet           BrEaST  -2.19 [ -5.07,  +0.30] (0/5) no reliable difference | BUS-UCLM  -1.68 [ -4.26,  +0.63] (1/5) no reliable difference
+   MD - MADGNet           BrEaST  +3.43 [ +0.81,  +5.97] (5/5) higher | BUS-UCLM  +8.06 [ +4.51, +11.85] (5/5) higher
+   RC - MADGNet           BrEaST  +2.60 [ -0.73,  +5.67] (4/5) no reliable difference | BUS-UCLM  +4.15 [ +0.55,  +8.25] (5/5) higher
+   SAM - MADGNet          BrEaST  +5.83 [ +2.98,  +8.64] (5/5) higher | BUS-UCLM  +5.24 [ +2.04,  +8.72] (5/5) higher
+
+PART B (descriptive, 95 %): mean DSC over 5 seeds
+                                       Kvasir    CVC-300 CVC-ColonD       ETIS CVC-Clinic       BUSI        STU   PolypGen    BUS-BRA     BrEaST   BUS-UCLM
+MADGNet (stored)                        91.01      84.60      73.81      70.27      83.10      73.77      84.03      77.43      69.85      65.89      61.55
+MAD-DINO (stored)                       93.99      85.75      76.46      78.10      87.80      76.52      86.64      82.94      80.90      71.82      71.24
+MADGNet + MAD-DINO loss                 90.33      83.18      70.26      68.26      81.32      72.57      85.53      76.36      63.97      63.70      59.88
+MADGNet decoder on DINOv2 + LoRA        92.90      86.20      72.73      73.22      85.92      72.98      84.12      80.12      77.87      69.32      69.61
+MADGNet + RandConv                      91.07      82.88      72.21      69.47      84.05      74.86      86.40      77.33      74.01      68.49      65.70
+SAM ViT-B + LoRA (SAMed-type)           90.96      84.96      73.31      67.22      84.56      76.86      88.73      74.62      72.73      71.72      66.79
+loss: SL - MADGNet:
+   Kvasir -0.68 CVC-300 -1.42 CVC-ColonD -3.55* ETIS -2.02 CVC-Clinic -1.79 BUSI -1.21 STU +1.50 PolypGen -1.07 BUS-BRA -5.88* BrEaST -2.19 BUS-UCLM -1.68
+   macro development (7)                 -1.31 [ -3.01,  +0.28]  p 0.1074  -> no reliable difference
+   macro exposed (PolypGen, BUS-BRA)     -3.48 [ -5.30,  -1.85]  p 0.0000  -> lower
+   macro untouched (BrEaST, BUS-UCLM)    -1.93 [ -3.79,  -0.33]  p 0.0216  -> lower
+encoder: MD - MADGNet:
+   Kvasir +1.90 CVC-300 +1.60 CVC-ColonD -1.08 ETIS +2.95 CVC-Clinic +2.82* BUSI -0.79 STU +0.08 PolypGen +2.69* BUS-BRA +8.03* BrEaST +3.43* BUS-UCLM +8.06*
+   macro development (7)                 +1.07 [ -0.33,  +2.54]  p 0.1410  -> no reliable difference
+   macro exposed (PolypGen, BUS-BRA)     +5.36 [ +4.21,  +6.50]  p 0.0000  -> higher
+   macro untouched (BrEaST, BUS-UCLM)    +5.74 [ +3.59,  +7.90]  p 0.0000  -> higher
+decoder + loss on DINOv2: MAD-DINO - MD:
+   Kvasir +1.09* CVC-300 -0.45 CVC-ColonD +3.73* ETIS +4.88* CVC-Clinic +1.88* BUSI +3.54* STU +2.52* PolypGen +2.82* BUS-BRA +3.03* BrEaST +2.50* BUS-UCLM +1.63
+   macro development (7)                 +2.45 [ +1.68,  +3.18]  p 0.0000  -> higher
+   macro exposed (PolypGen, BUS-BRA)     +2.92 [ +2.31,  +3.53]  p 0.0000  -> higher
+   macro untouched (BrEaST, BUS-UCLM)    +2.06 [ +0.08,  +4.12]  p 0.0430  -> higher
+RC - MADGNet:
+   Kvasir +0.06 CVC-300 -1.73 CVC-ColonD -1.60 ETIS -0.80 CVC-Clinic +0.95 BUSI +1.09 STU +2.36 PolypGen -0.10 BUS-BRA +4.16* BrEaST +2.60 BUS-UCLM +4.15*
+   macro development (7)                 +0.05 [ -1.72,  +1.81]  p 0.9492  -> no reliable difference
+   macro exposed (PolypGen, BUS-BRA)     +2.03 [ +0.78,  +3.18]  p 0.0012  -> higher
+   macro untouched (BrEaST, BUS-UCLM)    +3.37 [ +0.96,  +5.72]  p 0.0082  -> higher
+SAM - MADGNet:
+   Kvasir -0.05 CVC-300 +0.35 CVC-ColonD -0.50 ETIS -3.05 CVC-Clinic +1.45 BUSI +3.09 STU +4.70* PolypGen -2.81* BUS-BRA +2.89* BrEaST +5.83* BUS-UCLM +5.24*
+   macro development (7)                 +0.86 [ -0.47,  +2.20]  p 0.2100  -> no reliable difference
+   macro exposed (PolypGen, BUS-BRA)     +0.04 [ -1.39,  +1.35]  p 0.9400  -> no reliable difference
+   macro untouched (BrEaST, BUS-UCLM)    +5.53 [ +3.63,  +7.47]  p 0.0000  -> higher
+MAD-DINO - SL:
+   Kvasir +3.67* CVC-300 +2.57 CVC-ColonD +6.20* ETIS +9.85* CVC-Clinic +6.48* BUSI +3.95* STU +1.11 PolypGen +6.58* BUS-BRA +16.94* BrEaST +8.12* BUS-UCLM +11.36*
+   macro development (7)                 +4.83 [ +3.59,  +6.18]  p 0.0000  -> higher
+   macro exposed (PolypGen, BUS-BRA)    +11.76 [+10.50, +12.98]  p 0.0000  -> higher
+   macro untouched (BrEaST, BUS-UCLM)    +9.74 [ +7.52, +12.05]  p 0.0000  -> higher
+MAD-DINO - RC:
+   Kvasir +2.92* CVC-300 +2.87 CVC-ColonD +4.25* ETIS +8.63* CVC-Clinic +3.74* BUSI +1.66 STU +0.25 PolypGen +5.61* BUS-BRA +6.89* BrEaST +3.33* BUS-UCLM +5.54*
+   macro development (7)                 +3.48 [ +1.58,  +5.54]  p 0.0000  -> higher
+   macro exposed (PolypGen, BUS-BRA)     +6.25 [ +4.94,  +7.77]  p 0.0000  -> higher
+   macro untouched (BrEaST, BUS-UCLM)    +4.43 [ +1.53,  +7.34]  p 0.0028  -> higher
+MAD-DINO - SAM:
+   Kvasir +3.04* CVC-300 +0.79 CVC-ColonD +3.14* ETIS +10.89* CVC-Clinic +3.24* BUSI -0.34 STU -2.09* PolypGen +8.32* BUS-BRA +8.17* BrEaST +0.10 BUS-UCLM +4.45*
+   macro development (7)                 +2.67 [ +1.63,  +3.71]  p 0.0000  -> higher
+   macro exposed (PolypGen, BUS-BRA)     +8.24 [ +7.27,  +9.31]  p 0.0000  -> higher
+   macro untouched (BrEaST, BUS-UCLM)    +2.27 [ -0.04,  +4.55]  p 0.0552  -> no reliable difference
+MAD-DINO - MADGNet:
+   Kvasir +2.99* CVC-300 +1.15 CVC-ColonD +2.65* ETIS +7.83* CVC-Clinic +4.69* BUSI +2.75* STU +2.61 PolypGen +5.51* BUS-BRA +11.05* BrEaST +5.93* BUS-UCLM +9.69*
+   macro development (7)                 +3.52 [ +2.32,  +4.73]  p 0.0000  -> higher
+   macro exposed (PolypGen, BUS-BRA)     +8.28 [ +7.01,  +9.38]  p 0.0000  -> higher
+   macro untouched (BrEaST, BUS-UCLM)    +7.81 [ +5.76,  +9.82]  p 0.0000  -> higher
+   (* = 95 % interval excludes 0)
+
+cost (mean over 5 seeds): source | trainable M | params M | train min | epochs | best epoch | peak GB | latency ms | GPU
+   MADGNet (stored)                   Kvasir   33.366    33.37    70.1   43.6   33.6   6.68  107.69 ['Tesla T4']
+   MADGNet (stored)                   BUSI     33.366    33.37    50.4   78.0   58.0   6.65  110.24 ['Tesla T4']
+   MAD-DINO (stored)                  Kvasir    2.257    88.84    27.3   43.8   34.0   4.16   27.87 ['Tesla T4']
+   MAD-DINO (stored)                  BUSI      2.257    88.84    21.5   87.4   70.2   4.16   27.58 ['Tesla T4']
+   Frozen DINOv2 + MAD-DINO decoder   Kvasir    1.962    88.54    16.0   45.4   36.0   1.89   22.97 ['Tesla T4']
+   Frozen DINOv2 + MAD-DINO decoder   BUSI      1.962    88.54    13.1   92.6   80.4   1.89   22.94 ['Tesla T4']
+   Full fine-tuning (W9 Part F)       BUSI     88.543    88.54    14.3   51.2   31.2   6.32   20.13 ['Tesla T4']
+   LoRA on q,k,v (W9 Part F)          BUSI      2.405    88.99    20.8   83.4   63.6   4.35   30.66 ['Tesla T4']
+   MADGNet + MAD-DINO loss            Kvasir   33.366    33.37    63.0   41.4   31.4   6.68  110.28 ['Tesla T4']
+   MADGNet + MAD-DINO loss            BUSI     33.366    33.37    47.6   78.0   58.0   6.67  110.07 ['Tesla T4']
+   MADGNet decoder on DINOv2 + LoRA   Kvasir   11.186    97.77    76.3   36.8   26.8   7.23  122.42 ['Tesla T4']
+   MADGNet decoder on DINOv2 + LoRA   BUSI     11.186    97.77    78.8   94.6   82.8   7.23  121.80 ['Tesla T4']
+   MADGNet + RandConv                 Kvasir   33.366    33.37    69.5   41.8   31.8   6.63  109.94 ['Tesla T4']
+   MADGNet + RandConv                 BUSI     33.366    33.37    56.0   84.2   66.8   6.62  110.17 ['Tesla T4']
+   SAM ViT-B + LoRA (SAMed-type)      Kvasir    4.354    94.03    20.6   33.0   23.0   5.30   64.42 ['Tesla T4']
+   SAM ViT-B + LoRA (SAMed-type)      BUSI      4.354    94.03    16.9   69.2   50.2   5.30   62.88 ['Tesla T4']
+
+problems: none

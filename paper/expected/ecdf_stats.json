@@ -1,0 +1,42 @@
+{
+ "MADGNet / PolypGen": {
+  "n": 7045,
+  "share_below_0_5": 0.1481902058197303,
+  "median": 0.8998002664783618
+ },
+ "nnU-Net / PolypGen": {
+  "n": 7045,
+  "share_below_0_5": 0.3757274662881476,
+  "median": 0.6471699435757574
+ },
+ "Frozen DINOv2 / PolypGen": {
+  "n": 7045,
+  "share_below_0_5": 0.1530163236337828,
+  "median": 0.8961252147752911
+ },
+ "MAD-DINO / PolypGen": {
+  "n": 7045,
+  "share_below_0_5": 0.09879347054648686,
+  "median": 0.9290552587199457
+ },
+ "MADGNet / BUS-BRA": {
+  "n": 9370,
+  "share_below_0_5": 0.18772678762006403,
+  "median": 0.7902727944830737
+ },
+ "nnU-Net / BUS-BRA": {
+  "n": 9370,
+  "share_below_0_5": 0.13105656350053363,
+  "median": 0.8583240233970124
+ },
+ "Frozen DINOv2 / BUS-BRA": {
+  "n": 9370,
+  "share_below_0_5": 0.1927427961579509,
+  "median": 0.8029020619274668
+ },
+ "MAD-DINO / BUS-BRA": {
+  "n": 9370,
+  "share_below_0_5": 0.07790821771611527,
+  "median": 0.885710065495374
+ }
+}

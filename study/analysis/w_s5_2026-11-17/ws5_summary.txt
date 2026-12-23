@@ -1,0 +1,43 @@
+W4 Stage A, descriptive (development / in-domain sets; mean over 5 seeds). Reported only.
+
+[1] Seed-mean DSC x 100 (min .. max over seeds)
+  CVC-ColonDB       W3-  76.46 (75.53 .. 78.36) | LC  76.19 (74.07 .. 78.65) | NG  76.39 (74.98 .. 78.59)
+  ETIS              W3-  78.10 (76.95 .. 78.60) | LC  76.40 (74.21 .. 77.89) | NG  74.70 (70.85 .. 76.01)
+  STU               W3-  86.64 (85.64 .. 87.29) | LC  86.50 (85.70 .. 87.56) | NG  87.04 (86.32 .. 87.57)
+  CVC-ClinicDB-dev  W3-  87.80 (87.73 .. 87.97) | LC  87.27 (86.60 .. 87.80) | NG  87.10 (86.37 .. 87.73)
+  CVC-300           W3-  85.75 (85.00 .. 86.60) | LC  85.50 (84.11 .. 87.07) | NG  84.70 (82.68 .. 86.47)
+  Kvasir            W3-  93.99 (93.61 .. 94.44) | LC  93.39 (93.07 .. 93.89) | NG  93.44 (91.98 .. 94.09)
+  BUSI              W3-  76.52 (75.82 .. 77.44) | LC  76.99 (76.36 .. 77.77) | NG  76.79 (75.84 .. 77.57)
+
+[2] Error modes: recall / precision / empty predictions % / failures (DSC < 0.1) %
+  CVC-ColonDB       W3- 0.794 / 0.840 /  4.8 /  8.9 | LC 0.790 / 0.849 /  5.6 /  8.6 | NG 0.811 / 0.825 /  5.1 /  7.2
+  ETIS              W3- 0.864 / 0.769 /  2.3 /  8.7 | LC 0.847 / 0.770 /  3.9 /  9.6 | NG 0.832 / 0.767 /  6.2 / 12.8
+  CVC-ClinicDB-dev  W3- 0.887 / 0.908 /  0.1 /  0.5 | LC 0.884 / 0.904 /  0.5 /  0.9 | NG 0.894 / 0.889 /  0.2 /  1.0
+  Kvasir            W3- 0.956 / 0.933 /  0.0 /  0.0 | LC 0.956 / 0.925 /  0.0 /  0.2 | NG 0.956 / 0.923 /  0.0 /  0.0
+  STU               W3- 0.923 / 0.841 /  0.0 /  0.0 | LC 0.926 / 0.836 /  0.0 /  0.0 | NG 0.929 / 0.838 /  0.0 /  0.0
+  BUSI              W3- 0.818 / 0.763 /  0.2 /  7.6 | LC 0.818 / 0.770 /  0.6 /  7.7 | NG 0.820 / 0.763 /  0.1 /  8.2
+
+[3] DSC x 100 by lesion-size stratum (share of the 352 px image); failures % in brackets
+  CVC-ColonDB       small <=1.2%   n =  60 | W3-  51.03 [25.7] | LC  48.90 [30.3] | NG  47.15 [30.3]
+  CVC-ColonDB       medium 1.2-5%  n = 167 | W3-  81.34 [ 7.1] | LC  81.96 [ 4.7] | NG  80.95 [ 3.4]
+  CVC-ColonDB       large >5%      n = 153 | W3-  81.10 [ 4.4] | LC  80.58 [ 4.3] | NG  82.88 [ 2.4]
+  ETIS              small <=1.2%   n =  68 | W3-  57.96 [24.7] | LC  54.67 [26.8] | NG  54.27 [30.9]
+  ETIS              medium 1.2-5%  n =  73 | W3-  85.96 [ 0.3] | LC  84.47 [ 0.8] | NG  80.25 [ 5.5]
+  ETIS              large >5%      n =  55 | W3-  92.59 [ 0.0] | LC  92.55 [ 0.0] | NG  92.61 [ 0.0]
+  CVC-ClinicDB-dev  small <=1.2%   n =  20 | W3-  77.32 [ 1.0] | LC  72.32 [ 9.0] | NG  71.57 [10.0]
+  CVC-ClinicDB-dev  medium 1.2-5%  n = 208 | W3-  87.91 [ 1.0] | LC  87.17 [ 1.2] | NG  86.48 [ 1.4]
+  CVC-ClinicDB-dev  large >5%      n = 384 | W3-  88.28 [ 0.2] | LC  88.09 [ 0.4] | NG  88.24 [ 0.4]
+  BUSI              small <=1.2%   n =  24 | W3-  85.45 [ 0.0] | LC  84.87 [ 0.0] | NG  86.63 [ 0.0]
+  BUSI              medium 1.2-5%  n =  51 | W3-  72.45 [11.8] | LC  73.14 [12.2] | NG  72.98 [12.2]
+  BUSI              large >5%      n =  86 | W3-  76.44 [ 7.2] | LC  77.07 [ 7.2] | NG  76.29 [ 8.1]
+
+[4] Cost, from the run files (mean over the 5 runs of a source; T4)
+  Kvasir W3- (5 runs): epochs  43.8 (best  34.0) |  39.1 s / epoch | training 0.48 h | peak training memory 4.2 GB (max 4.3) | latency 27.9 ms | 129.7 GFLOPs
+         config: ['{"decoder_params": 1962401, "enc_scale": 1.0}']
+  Kvasir LC  (5 runs): epochs  34.0 (best  24.0) |  38.6 s / epoch | training 0.37 h | peak training memory 4.2 GB (max 4.3) | latency 34.7 ms | 129.8 GFLOPs
+         config: ['{"decoder_params": 1962401, "enc_scale": 1.0, "local_context": {"definition": "delta = B(A x + Conv_kxk(A x)) * alpha / r on the patch-token grid, in the query and value LoRA paths of all 12 blocks; prefix (class) tokens not mixed", "init": "zero", "kernel": 3']
+  Kvasir NG  (5 runs): epochs  23.2 (best  13.2) |  83.2 s / epoch | training 0.54 h | peak training memory 7.6 GB (max 8.6) | latency 34.8 ms | 314.3 GFLOPs
+         config: ['{"decoder_params": 1962401, "enc_scale": 1.48}']
+  BUSI   W3- (5 runs): epochs  87.4 (best  70.2) |  17.6 s / epoch | training 0.43 h | peak training memory 4.2 GB (max 4.3) | latency 27.6 ms | 129.7 GFLOPs
+  BUSI   LC  (5 runs): epochs  84.6 (best  65.4) |  17.5 s / epoch | training 0.41 h | peak training memory 4.2 GB (max 4.3) | latency 33.7 ms | 129.8 GFLOPs
+  BUSI   NG  (5 runs): epochs  76.2 (best  56.2) |  37.2 s / epoch | training 0.79 h | peak training memory 7.6 GB (max 8.6) | latency 35.1 ms | 314.3 GFLOPs

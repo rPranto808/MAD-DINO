@@ -1,0 +1,2 @@
+id,unit,reason
+bus_0845-s,case0845,E6 dataset box vs mask box IoU 0.37 < 0.5

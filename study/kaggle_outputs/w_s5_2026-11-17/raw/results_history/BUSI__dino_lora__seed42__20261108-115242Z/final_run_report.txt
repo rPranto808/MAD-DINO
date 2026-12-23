@@ -1,0 +1,124 @@
+==============================================================================================================
+FINAL RUN REPORT - BUSI__dino_lora__seed42__20261108-115242Z
+==============================================================================================================
+[A] EXPERIMENT IDENTITY
+  run ID            : BUSI__dino_lora__seed42__20261108-115242Z
+  started / reported: 2026-11-08 11:52:40Z / 2026-11-08 12:17:41Z
+  code / protocol   : wavdisnet-v6-pilot (2026-10-16; v5.2 code paths unchanged, additions in "v6" blocks) | pipeline SHA-256 8e403ebc63054da7 | MADGNet 4f62578dcadd | Experiment Plan §5 + amendment 2026-10-05
+  dataset (source)  : BUSI (ultrasound) | DATA_PATH /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/BUSI_GT_MADG_seen
+  model             : dino_lora -> dino_lora (v6 W3 C2-: W1 + LoRA (query and value of all 12 blocks, rank 8), pretrained weights frozen) | perturbation none
+  seed              : 42
+  GPU               : Tesla T4 (physical GPU 1, cuda:0) | torch 2.11.0+cu130 | CUDA 13.0
+  checkpoint        : /kaggle/working/results_v5/BUSI__dino_lora__seed42__20261108-115242Z/best_model.pth (epoch 60)
+
+[B] DATASET
+  train / val / test: 326 / 160 / 161
+  split verification: 35/35 checks PASS (split files = Phase-1 SHA-256, no missing / duplicate ids, no overlap, every image has a mask, grouping unit disjoint)
+  near-duplicates   : train vs val/test (aHash <= 4/256, informational): none
+  limitation        : Split is NEAR-DUPLICATE-GROUP-DISJOINT, NOT patient-disjoint (BUSI has no patient ids).
+  limitation        : Residual: 5 clear + 1 probable same-lesion pairs across splits are not caught by the grouping rule.
+  limitation        : benign (433) / malignant (145): identical image with two different masks, both in test.
+  unseen validated  : STU (42 images)
+
+[C] TRAINING
+  status            : complete | epochs run 80 / 100
+  best epoch        : 60 | val DSC 0.8061 | val IoU 0.7226 | val loss 0.5320 (recomputed DSC 0.8061)
+  stopping          : early stopping after epoch 80 (patience 20, not before epoch 30)
+  optimiser / LR    : Adam, lr 0.0001 -> 1e-06 cosine (per epoch), weight decay 0.0 | LR at best epoch 3.67e-05, last epoch 1.14e-05
+  batch             : physical 8 x accumulation 2 = effective 16 (BatchNorm batch 8)
+  input             : 352 px, multi-scale [256, 352, 448], augmentation h/v flip 0.5/0.5, rotation +-5.0 deg
+  loss / AMP        : MADGNet region term as released (official MFMSNet.structure_loss: mean BCE + weighted IoU) on the final map | AMP True
+  time              : 0.39 h = train 0.33 h + validation 0.06 h + checkpoints 0.1 min | mean 17 s / epoch | process wall 0.42 h
+  GPU memory        : check 25.6% at 448 px | training peak 3.8 GB of 14.56 GB
+  learning curve    :  epoch  train_loss  val_loss  val_DSC  val_IoU        LR
+                           1      1.3864    1.2268   0.5292   0.3989  1.00e-04
+                           8      0.8935    0.9299   0.7155   0.6085  9.88e-05
+                          16      0.7183    0.7897   0.7551   0.6578  9.46e-05
+                          24      0.6010    0.7079   0.7909   0.6963  8.76e-05
+                          32      0.5173    0.6267   0.7893   0.7025  7.83e-05
+                          40      0.4590    0.5752   0.7899   0.7017  6.73e-05
+                          48      0.4208    0.5623   0.7904   0.7056  5.52e-05
+                          56      0.3877    0.5518   0.7868   0.7043  4.28e-05
+                          60      0.3803    0.5320   0.8061   0.7226  3.67e-05  <- best
+                          64      0.3662    0.5419   0.8026   0.7180  3.08e-05
+                          72      0.3609    0.5376   0.8012   0.7169  2.02e-05
+                          80      0.3490    0.5284   0.8005   0.7168  1.14e-05
+
+[D] SOURCE TEST: BUSI (seen), n = 161
+  metric                 mean       SD   median     n
+  DSC                  0.7662   0.2836   0.8990   161
+  IoU                  0.6858   0.2854   0.8165   161
+  WeightedF-Measure    0.7458   0.2935   0.8890   161
+  S-Measure            0.8074   0.1570   0.8626   161
+  E-Measure            0.8928   0.1666   0.9666   161
+  MAE                  0.0462   0.0619   0.0156   161
+  HD95                40.8236  56.2196  15.0000   161
+  Precision            0.7714   0.2850   0.9011   161
+  Recall               0.8079   0.2883   0.9326   161
+  inference 2.6 s (16.2 ms / image, batch 8, AMP)
+
+[E] UNSEEN TEST (source modality ultrasound): STU
+  -- STU (n = 42) /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_UNSEEN/STU-Hospital-master
+     metric                 mean       SD   median     n
+     DSC                  0.8564   0.1117   0.8918    42
+     IoU                  0.7621   0.1370   0.8047    42
+     WeightedF-Measure    0.8246   0.1296   0.8695    42
+     S-Measure            0.8455   0.0712   0.8526    42
+     E-Measure            0.9353   0.0887   0.9596    42
+     MAE                  0.0301   0.0184   0.0278    42
+     HD95                21.0558  13.0222  17.9512    42
+     Precision            0.8253   0.1415   0.8573    42
+     Recall               0.9265   0.1153   0.9702    42
+     limitation: Images 128 x 128; 36 masks are 400-512 px (same aspect; aligned at 352 px).
+  mean over these unseen sets: DSC 0.8564 | IoU 0.7621 (1 set(s); 7-set macro: see the cross-run analysis)
+  ranking by DSC    : STU 0.8564
+  source vs unseen  : source DSC 0.7662 -> unseen mean 0.8564 (gap -0.0902)
+
+[F] ROBUSTNESS (seen test, definition v2; gaussian_noise_per_channel = v1 diagnostic, not a result)
+  severity                         0       1       2       3
+  corruption                                                
+  clean                       0.7662     NaN     NaN     NaN
+  contrast                       NaN  0.7657  0.7638  0.7559
+  gamma                          NaN  0.7609  0.7592  0.7486
+  gaussian_blur                  NaN  0.7670  0.7620  0.7232
+  gaussian_noise                 NaN  0.7657  0.7669  0.7529
+  gaussian_noise_per_channel     NaN  0.7629  0.7685  0.7660
+  suspicious        : none
+
+[G] EFFICIENCY
+  parameters 88.84 M | 129.7 GFLOPs at 352 px | latency 27.9 ms (p90 29.2) | peak inference memory 556 MB | WBU/DSU/MixStyle are training-only: identical inference cost to their host
+
+[V6] PILOT ARM
+  components        : BandGate False | consistency False | perturbation None
+  code              : wavdisnet-v6-pilot (2026-10-16; v5.2 code paths unchanged, additions in "v6" blocks) | v5 reference SHA-256 8cb5922f7a2cae21
+
+[V6-M] MECHANISM DIAGNOSTICS (descriptive)
+  BUSI                         agreement DSC(f(x), f(T(x))) 0.9122 | DSC clean 0.7662 -> perturbed 0.7596 (drop +0.0065)
+  STU                          agreement DSC(f(x), f(T(x))) 0.9698 | DSC clean 0.8564 -> perturbed 0.8513 (drop +0.0051)
+
+[H] FILES
+  results directory : /kaggle/working/results_v5/BUSI__dino_lora__seed42__20261108-115242Z
+  checkpoints       : /kaggle/working/results_v5/BUSI__dino_lora__seed42__20261108-115242Z/best_model.pth ; /kaggle/working/results_v5/BUSI__dino_lora__seed42__20261108-115242Z/final_model.pth
+
+[I] WARNINGS / ISSUES: none
+----------------------------------------------------------------------------------------------------
+[1] Environment setup ........................ PASS
+[2] Configuration ............................ PASS
+[3] Reference code (MADGNet) ................. PASS
+[4] Dataset validation ....................... PASS
+[5] Dataset loading and statistics ........... PASS
+[6] Model construction ....................... PASS
+[7] GPU / memory check ....................... PASS
+[8] Training ................................. DONE
+[9] Best checkpoint .......................... SAVED
+[10] Test evaluation ......................... PASS
+[10b] Unseen evaluation ...................... PASS
+[10c] v6 mechanism diagnostics ............... PASS
+[11] Robustness .............................. PASS
+[12] Band statistics ......................... PASS
+[13] Efficiency .............................. PASS
+[14] Figures ................................. PASS
+[15] Timing .................................. PASS
+[16] Statistical analysis .................... SKIPPED
+[17] Results summary ......................... PASS
+====================================================================================================

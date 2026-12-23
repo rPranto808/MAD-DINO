@@ -1,0 +1,805 @@
+{
+ "format": "mad-dino-reference/1",
+ "model": "MAD-DINO (code name dino_lora, W3-)",
+ "seed_order": [
+  42,
+  1234,
+  2024,
+  3407,
+  777
+ ],
+ "metric_scale": "fractions in [0, 1] (DSC, IoU); the notebook reports x 100",
+ "pipelines": {
+  "Kvasir": "8e403ebc63054da7",
+  "BUSI": "8e403ebc63054da7",
+  "ISIC2018": "8e403ebc63054da7",
+  "REFUGE-OD": "1efee822cb2061c2",
+  "REFUGE-OC": "1efee822cb2061c2"
+ },
+ "note": "Locked sets (PolypGen, BUS-BRA) were evaluated once per checkpoint in dedicated sessions; PH2 had been used in earlier project stages; see the thesis (Chapter 3) for the evidence status of each result.",
+ "results": {
+  "Kvasir": {
+   "Kvasir": {
+    "role": "seen (in-domain test)",
+    "n_images": 100,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.941903101043831
+     },
+     "1234": {
+      "DSC": 0.9361081382084965
+     },
+     "2024": {
+      "DSC": 0.9406882578443877
+     },
+     "3407": {
+      "DSC": 0.9364514317069252
+     },
+     "777": {
+      "DSC": 0.9444379570361598
+     }
+    },
+    "mean_DSC": 0.93991777716796,
+    "sd_DSC": 0.003588038365960911,
+    "evidence": "Thesis/analysis/w_e_2026-11-10/we_rules.json (table, W3- = MAD-DINO)"
+   },
+   "CVC-300": {
+    "role": "unseen",
+    "n_images": 60,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.860842495167358
+     },
+     "1234": {
+      "DSC": 0.8500438044576575
+     },
+     "2024": {
+      "DSC": 0.865986445152409
+     },
+     "3407": {
+      "DSC": 0.8577594733065906
+     },
+     "777": {
+      "DSC": 0.8528779436856696
+     }
+    },
+    "mean_DSC": 0.857502032353937,
+    "sd_DSC": 0.00632885431084623,
+    "evidence": "Thesis/analysis/w_e_2026-11-10/we_rules.json (table, W3- = MAD-DINO)"
+   },
+   "CVC-ColonDB": {
+    "role": "unseen",
+    "n_images": 380,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.7649330009500074
+     },
+     "1234": {
+      "DSC": 0.7553119487530872
+     },
+     "2024": {
+      "DSC": 0.7835713470429697
+     },
+     "3407": {
+      "DSC": 0.7621405147889004
+     },
+     "777": {
+      "DSC": 0.7568534659729879
+     }
+    },
+    "mean_DSC": 0.7645620555015905,
+    "sd_DSC": 0.011317480420054383,
+    "evidence": "Thesis/analysis/w_e_2026-11-10/we_rules.json (table, W3- = MAD-DINO)"
+   },
+   "ETIS": {
+    "role": "unseen",
+    "n_images": 196,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.7859571801221081
+     },
+     "1234": {
+      "DSC": 0.7806919777733003
+     },
+     "2024": {
+      "DSC": 0.7848714765019282
+     },
+     "3407": {
+      "DSC": 0.7695142596783638
+     },
+     "777": {
+      "DSC": 0.7841208755705693
+     }
+    },
+    "mean_DSC": 0.781031153929254,
+    "sd_DSC": 0.0067326459320731155,
+    "evidence": "Thesis/analysis/w_e_2026-11-10/we_rules.json (table, W3- = MAD-DINO)"
+   },
+   "CVC-ClinicDB-dev": {
+    "role": "development",
+    "n_images": 612,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.8776679747313626
+     },
+     "1234": {
+      "DSC": 0.8797331689634291
+     },
+     "2024": {
+      "DSC": 0.8773297627897995
+     },
+     "3407": {
+      "DSC": 0.8774092373597128
+     },
+     "777": {
+      "DSC": 0.8777426672312894
+     }
+    },
+    "mean_DSC": 0.8779765622151187,
+    "sd_DSC": 0.000996971332957452,
+    "evidence": "Thesis/analysis/w_e_2026-11-10/we_rules.json (table, W3- = MAD-DINO)"
+   },
+   "PolypGen": {
+    "role": "locked",
+    "n_images": 1409,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.829803544697969
+     },
+     "1234": {
+      "DSC": 0.8267442079675281
+     },
+     "2024": {
+      "DSC": 0.8288858186342334
+     },
+     "3407": {
+      "DSC": 0.8304500537669116
+     },
+     "777": {
+      "DSC": 0.8310678314119849
+     }
+    },
+    "mean_DSC": 0.8293902912957254,
+    "sd_DSC": 0.0016855463029398713,
+    "evidence": "Thesis/analysis/w_e_2026-11-10/we_rules.json (table, W3- = MAD-DINO)"
+   }
+  },
+  "BUSI": {
+   "BUSI": {
+    "role": "seen (in-domain test)",
+    "n_images": 161,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.7661757765139058
+     },
+     "1234": {
+      "DSC": 0.7623325659471029
+     },
+     "2024": {
+      "DSC": 0.774360732704156
+     },
+     "3407": {
+      "DSC": 0.7649983758270136
+     },
+     "777": {
+      "DSC": 0.7581682891984788
+     }
+    },
+    "mean_DSC": 0.7652071480381314,
+    "sd_DSC": 0.005970316054467168,
+    "evidence": "Thesis/analysis/w_e_2026-11-10/we_rules.json (table, W3- = MAD-DINO)"
+   },
+   "STU": {
+    "role": "unseen",
+    "n_images": 42,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.8563767884359587
+     },
+     "1234": {
+      "DSC": 0.8662226196372304
+     },
+     "2024": {
+      "DSC": 0.8720683708573279
+     },
+     "3407": {
+      "DSC": 0.8729037918764005
+     },
+     "777": {
+      "DSC": 0.8645320196118624
+     }
+    },
+    "mean_DSC": 0.866420718083756,
+    "sd_DSC": 0.006678569744598399,
+    "evidence": "Thesis/analysis/w_e_2026-11-10/we_rules.json (table, W3- = MAD-DINO)"
+   },
+   "BUS-BRA": {
+    "role": "locked",
+    "n_images": 1874,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.8051405364060108
+     },
+     "1234": {
+      "DSC": 0.8055770533487387
+     },
+     "2024": {
+      "DSC": 0.8109360884035339
+     },
+     "3407": {
+      "DSC": 0.8136759458504654
+     },
+     "777": {
+      "DSC": 0.8097712650699005
+     }
+    },
+    "mean_DSC": 0.8090201778157299,
+    "sd_DSC": 0.003633790892453175,
+    "evidence": "Thesis/analysis/w_e_2026-11-10/we_rules.json (table, W3- = MAD-DINO)"
+   }
+  },
+  "ISIC2018": {
+   "ISIC2018": {
+    "role": "seen (in-domain test)",
+    "n_images": 261,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.9154604321849743,
+      "IoU": 0.8536255531681395
+     },
+     "1234": {
+      "DSC": 0.9130041667824278,
+      "IoU": 0.8510778444827996
+     },
+     "2024": {
+      "DSC": 0.9146929077271662,
+      "IoU": 0.8531458316179829
+     },
+     "3407": {
+      "DSC": 0.9159737245163232,
+      "IoU": 0.8544348766765307
+     },
+     "777": {
+      "DSC": 0.9156520738579778,
+      "IoU": 0.8547185345250823
+     }
+    },
+    "mean_DSC": 0.9149566610137738,
+    "sd_DSC": 0.001188865226242063,
+    "evidence": "Thesis/analysis/w5_skin_2026-11-20/sk_rules_result.json (descriptive, W3-)"
+   },
+   "PH2": {
+    "role": "unseen",
+    "n_images": 200,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.9229393460211948,
+      "IoU": 0.8634809671195209
+     },
+     "1234": {
+      "DSC": 0.9229373480353271,
+      "IoU": 0.8626177675490777
+     },
+     "2024": {
+      "DSC": 0.9257120028414678,
+      "IoU": 0.8671347230333233
+     },
+     "3407": {
+      "DSC": 0.9251348656938678,
+      "IoU": 0.8660458445325568
+     },
+     "777": {
+      "DSC": 0.9259800187925629,
+      "IoU": 0.867690296490826
+     }
+    },
+    "mean_DSC": 0.9245407162768841,
+    "sd_DSC": 0.0014942969828280208,
+    "evidence": "Thesis/analysis/w5_skin_2026-11-20/sk_rules_result.json (descriptive, W3-)"
+   }
+  },
+  "REFUGE-OD": {
+   "REFUGE-OD": {
+    "role": "seen (in-domain test)",
+    "n_images": 80,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.9610494813037337,
+      "IoU": 0.9254749262458478
+     },
+     "1234": {
+      "DSC": 0.9609489726108393,
+      "IoU": 0.9252040997021299
+     },
+     "2024": {
+      "DSC": 0.9621767277843988,
+      "IoU": 0.9275124622124814
+     },
+     "3407": {
+      "DSC": 0.9608911206134614,
+      "IoU": 0.9251367459877062
+     },
+     "777": {
+      "DSC": 0.9597131449644885,
+      "IoU": 0.9229811204479305
+     }
+    },
+    "mean_DSC": 0.9609558894553842,
+    "sd_DSC": 0.0008729064060572006,
+    "evidence": "Thesis/analysis/w6_fundus_2026-11-21/fd_rules_result.json (descriptive, W3-)"
+   },
+   "REFUGEval-OD": {
+    "role": "unseen",
+    "n_images": 396,
+    "convention": "mean over images without the 4 REFUGE-validation images that overlap the training data",
+    "exclude_ids": [
+     "V0187",
+     "V0258",
+     "V0313",
+     "V0353"
+    ],
+    "per_seed": {
+     "42": {
+      "DSC": 0.9382305231709477,
+      "IoU": 0.8862240263198118
+     },
+     "1234": {
+      "DSC": 0.9423276188843228,
+      "IoU": 0.8929648385980594
+     },
+     "2024": {
+      "DSC": 0.9399641200964192,
+      "IoU": 0.8889964946172043
+     },
+     "3407": {
+      "DSC": 0.934783802494913,
+      "IoU": 0.8802857155123476
+     },
+     "777": {
+      "DSC": 0.9371011277123212,
+      "IoU": 0.8837660978769165
+     }
+    },
+    "mean_DSC": 0.9384814384717848,
+    "sd_DSC": 0.002856229011483553,
+    "evidence": "Thesis/analysis/w6_fundus_2026-11-21/fd_rules_result.json (descriptive, W3-)"
+   },
+   "DrishtiGS-OD": {
+    "role": "unseen",
+    "n_images": 101,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.9707237425171585,
+      "IoU": 0.9433578727680415
+     },
+     "1234": {
+      "DSC": 0.9722530421536733,
+      "IoU": 0.9462140626356166
+     },
+     "2024": {
+      "DSC": 0.9728684151426247,
+      "IoU": 0.9474311435215454
+     },
+     "3407": {
+      "DSC": 0.9707034120796113,
+      "IoU": 0.9433275311091502
+     },
+     "777": {
+      "DSC": 0.9716406494393308,
+      "IoU": 0.9451272983924354
+     }
+    },
+    "mean_DSC": 0.9716378522664797,
+    "sd_DSC": 0.0009488844121211508,
+    "evidence": "Thesis/analysis/w6_fundus_2026-11-21/fd_rules_result.json (descriptive, W3-)"
+   },
+   "RIMONEDL-OD": {
+    "role": "unseen",
+    "n_images": 485,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.7450654469656094,
+      "IoU": 0.6477620768519821
+     },
+     "1234": {
+      "DSC": 0.8407115614535186,
+      "IoU": 0.7502259250627752
+     },
+     "2024": {
+      "DSC": 0.7441232024747361,
+      "IoU": 0.633780398877786
+     },
+     "3407": {
+      "DSC": 0.7468736839447858,
+      "IoU": 0.6482263665108505
+     },
+     "777": {
+      "DSC": 0.820912020411766,
+      "IoU": 0.7333326632846334
+     }
+    },
+    "mean_DSC": 0.7795371830500832,
+    "sd_DSC": 0.04733797767760797,
+    "evidence": "Thesis/analysis/w6_fundus_2026-11-21/fd_rules_result.json (descriptive, W3-)"
+   }
+  },
+  "REFUGE-OC": {
+   "REFUGE-OC": {
+    "role": "seen (in-domain test)",
+    "n_images": 80,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.8833779569233533,
+      "IoU": 0.795410305199268
+     },
+     "1234": {
+      "DSC": 0.8837498154457724,
+      "IoU": 0.7960452079691025
+     },
+     "2024": {
+      "DSC": 0.8804580657434429,
+      "IoU": 0.790440965905106
+     },
+     "3407": {
+      "DSC": 0.884878779356011,
+      "IoU": 0.7976351216120708
+     },
+     "777": {
+      "DSC": 0.8858734637261272,
+      "IoU": 0.7993743303881813
+     }
+    },
+    "mean_DSC": 0.8836676162389413,
+    "sd_DSC": 0.0020447831697235673,
+    "evidence": "Thesis/analysis/w6_fundus_2026-11-21/fd_rules_result.json (descriptive, W3-)"
+   },
+   "REFUGEval-OC": {
+    "role": "unseen",
+    "n_images": 396,
+    "convention": "mean over images without the 4 REFUGE-validation images that overlap the training data",
+    "exclude_ids": [
+     "V0187",
+     "V0258",
+     "V0313",
+     "V0353"
+    ],
+    "per_seed": {
+     "42": {
+      "DSC": 0.7373163871670272,
+      "IoU": 0.6050237983393545
+     },
+     "1234": {
+      "DSC": 0.7232702914212077,
+      "IoU": 0.5876527242003562
+     },
+     "2024": {
+      "DSC": 0.7114085642696695,
+      "IoU": 0.5720033029059235
+     },
+     "3407": {
+      "DSC": 0.6901162698590969,
+      "IoU": 0.5495072897683405
+     },
+     "777": {
+      "DSC": 0.7188308004928511,
+      "IoU": 0.5834317392558137
+     }
+    },
+    "mean_DSC": 0.7161884626419704,
+    "sd_DSC": 0.01736469196293136,
+    "evidence": "Thesis/analysis/w6_fundus_2026-11-21/fd_rules_result.json (descriptive, W3-)"
+   },
+   "DrishtiGS-OC": {
+    "role": "unseen",
+    "n_images": 101,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.7542547465499161,
+      "IoU": 0.6150842796197501
+     },
+     "1234": {
+      "DSC": 0.7695042289048074,
+      "IoU": 0.6371612006537676
+     },
+     "2024": {
+      "DSC": 0.8266068194544913,
+      "IoU": 0.7132364237710633
+     },
+     "3407": {
+      "DSC": 0.7625454545308308,
+      "IoU": 0.6279744603896866
+     },
+     "777": {
+      "DSC": 0.799548802882811,
+      "IoU": 0.6760390244264705
+     }
+    },
+    "mean_DSC": 0.7824920104645713,
+    "sd_DSC": 0.030003921313154724,
+    "evidence": "Thesis/analysis/w6_fundus_2026-11-21/fd_rules_result.json (descriptive, W3-)"
+   },
+   "RIMONEDL-OC": {
+    "role": "unseen",
+    "n_images": 485,
+    "convention": "mean over all images",
+    "exclude_ids": [],
+    "per_seed": {
+     "42": {
+      "DSC": 0.5962647590047615,
+      "IoU": 0.4689435329158203
+     },
+     "1234": {
+      "DSC": 0.6539003519515042,
+      "IoU": 0.5254182683449171
+     },
+     "2024": {
+      "DSC": 0.6616069835254309,
+      "IoU": 0.5363902330744501
+     },
+     "3407": {
+      "DSC": 0.5546664285353786,
+      "IoU": 0.4381553710179718
+     },
+     "777": {
+      "DSC": 0.6726319714205267,
+      "IoU": 0.5433967547342842
+     }
+    },
+    "mean_DSC": 0.6278140988875204,
+    "sd_DSC": 0.05044064797967402,
+    "evidence": "Thesis/analysis/w6_fundus_2026-11-21/fd_rules_result.json (descriptive, W3-)"
+   }
+  }
+ },
+ "training": {
+  "BUSI": {
+   "1234": {
+    "best_epoch": 89,
+    "best_val_dsc": 0.8181734085083008,
+    "run_id": "BUSI__dino_lora__seed1234__20261108-121812Z",
+    "max_epochs": 100
+   },
+   "2024": {
+    "best_epoch": 60,
+    "best_val_dsc": 0.8129739761352539,
+    "run_id": "BUSI__dino_lora__seed2024__20261108-123643Z",
+    "max_epochs": 100
+   },
+   "3407": {
+    "best_epoch": 57,
+    "best_val_dsc": 0.8108132481575012,
+    "run_id": "BUSI__dino_lora__seed3407__20261108-124843Z",
+    "max_epochs": 100
+   },
+   "42": {
+    "best_epoch": 60,
+    "best_val_dsc": 0.80613774061203,
+    "run_id": "BUSI__dino_lora__seed42__20261108-115242Z",
+    "max_epochs": 100
+   },
+   "777": {
+    "best_epoch": 85,
+    "best_val_dsc": 0.815617561340332,
+    "run_id": "BUSI__dino_lora__seed777__20261108-130243Z",
+    "max_epochs": 100
+   }
+  },
+  "Kvasir": {
+   "1234": {
+    "best_epoch": 27,
+    "best_val_dsc": 0.9222747683525084,
+    "run_id": "Kvasir__dino_lora__seed1234__20261108-105242Z",
+    "max_epochs": 50
+   },
+   "2024": {
+    "best_epoch": 31,
+    "best_val_dsc": 0.923036813735962,
+    "run_id": "Kvasir__dino_lora__seed2024__20261108-113012Z",
+    "max_epochs": 50
+   },
+   "3407": {
+    "best_epoch": 35,
+    "best_val_dsc": 0.9227856397628784,
+    "run_id": "Kvasir__dino_lora__seed3407__20261108-112012Z",
+    "max_epochs": 50
+   },
+   "42": {
+    "best_epoch": 41,
+    "best_val_dsc": 0.9226754903793336,
+    "run_id": "Kvasir__dino_lora__seed42__20261108-105242Z",
+    "max_epochs": 50
+   },
+   "777": {
+    "best_epoch": 36,
+    "best_val_dsc": 0.9265207052230836,
+    "run_id": "Kvasir__dino_lora__seed777__20261108-120143Z",
+    "max_epochs": 50
+   }
+  },
+  "REFUGE-OC": {
+   "1234": {
+    "best_epoch": 48,
+    "best_val_dsc": 0.8769022822380066,
+    "epochs_run": 68,
+    "run_id": "REFUGE-OC__dino_lora__seed1234__20261120-231041Z",
+    "max_epochs": 100
+   },
+   "2024": {
+    "best_epoch": 27,
+    "best_val_dsc": 0.8754830360412598,
+    "epochs_run": 47,
+    "run_id": "REFUGE-OC__dino_lora__seed2024__20261120-232842Z",
+    "max_epochs": 100
+   },
+   "3407": {
+    "best_epoch": 52,
+    "best_val_dsc": 0.8767764568328857,
+    "epochs_run": 72,
+    "run_id": "REFUGE-OC__dino_lora__seed3407__20261120-234212Z",
+    "max_epochs": 100
+   },
+   "42": {
+    "best_epoch": 55,
+    "best_val_dsc": 0.8795011043548584,
+    "epochs_run": 75,
+    "run_id": "REFUGE-OC__dino_lora__seed42__20261120-225041Z",
+    "max_epochs": 100
+   },
+   "777": {
+    "best_epoch": 69,
+    "best_val_dsc": 0.8770186901092529,
+    "epochs_run": 89,
+    "run_id": "REFUGE-OC__dino_lora__seed777__20261121-000142Z",
+    "max_epochs": 100
+   }
+  },
+  "REFUGE-OD": {
+   "1234": {
+    "best_epoch": 37,
+    "best_val_dsc": 0.9626574516296388,
+    "epochs_run": 57,
+    "run_id": "REFUGE-OD__dino_lora__seed1234__20261120-231711Z",
+    "max_epochs": 100
+   },
+   "2024": {
+    "best_epoch": 50,
+    "best_val_dsc": 0.9622831344604492,
+    "epochs_run": 70,
+    "run_id": "REFUGE-OD__dino_lora__seed2024__20261120-233241Z",
+    "max_epochs": 100
+   },
+   "3407": {
+    "best_epoch": 36,
+    "best_val_dsc": 0.9608608484268188,
+    "epochs_run": 56,
+    "run_id": "REFUGE-OD__dino_lora__seed3407__20261120-235112Z",
+    "max_epochs": 100
+   },
+   "42": {
+    "best_epoch": 73,
+    "best_val_dsc": 0.962499976158142,
+    "epochs_run": 93,
+    "run_id": "REFUGE-OD__dino_lora__seed42__20261120-225341Z",
+    "max_epochs": 100
+   },
+   "777": {
+    "best_epoch": 27,
+    "best_val_dsc": 0.9603229761123656,
+    "epochs_run": 47,
+    "run_id": "REFUGE-OD__dino_lora__seed777__20261121-000642Z",
+    "max_epochs": 100
+   }
+  },
+  "ISIC2018": {
+   "2024": {
+    "best_epoch": 28,
+    "best_val_dsc": 0.9083257913589478,
+    "epochs_run": 48,
+    "run_id": "ISIC2018__dino_lora__seed2024__20261119-121003Z",
+    "max_epochs": 100
+   },
+   "42": {
+    "best_epoch": 28,
+    "best_val_dsc": 0.9098427891731262,
+    "epochs_run": 48,
+    "run_id": "ISIC2018__dino_lora__seed42__20261119-104431Z",
+    "max_epochs": 100
+   },
+   "1234": {
+    "best_epoch": 13,
+    "best_val_dsc": 0.908254325389862,
+    "epochs_run": 33,
+    "run_id": "ISIC2018__dino_lora__seed1234__20261119-182642Z",
+    "max_epochs": 100
+   },
+   "3407": {
+    "best_epoch": 12,
+    "best_val_dsc": 0.9082677960395812,
+    "epochs_run": 32,
+    "run_id": "ISIC2018__dino_lora__seed3407__20261119-182642Z",
+    "max_epochs": 100
+   },
+   "777": {
+    "best_epoch": 13,
+    "best_val_dsc": 0.9096832871437072,
+    "epochs_run": 33,
+    "run_id": "ISIC2018__dino_lora__seed777__20261119-193213Z",
+    "max_epochs": 100
+   }
+  }
+ },
+ "environment": {
+  "BUSI": {
+   "python": "3.13.16",
+   "torch": "2.11.0+cu130",
+   "torchvision": "0.26.0+cu130",
+   "cuda": "13.0",
+   "cudnn": 92700,
+   "gpu": "Tesla T4"
+  },
+  "Kvasir": {
+   "python": "3.13.16",
+   "torch": "2.11.0+cu130",
+   "torchvision": "0.26.0+cu130",
+   "cuda": "13.0",
+   "cudnn": 92700,
+   "gpu": "Tesla T4"
+  },
+  "REFUGE-OC": {
+   "python": "3.13.16",
+   "torch": "2.11.0+cu130",
+   "torchvision": "0.26.0+cu130",
+   "cuda": "13.0",
+   "cudnn": 92700,
+   "gpu": "Tesla T4"
+  },
+  "REFUGE-OD": {
+   "python": "3.13.16",
+   "torch": "2.11.0+cu130",
+   "torchvision": "0.26.0+cu130",
+   "cuda": "13.0",
+   "cudnn": 92700,
+   "gpu": "Tesla T4"
+  },
+  "ISIC2018": {
+   "python": "3.13.16",
+   "torch": "2.11.0+cu130",
+   "torchvision": "0.26.0+cu130",
+   "cuda": "13.0",
+   "cudnn": 92700,
+   "gpu": "Tesla T4"
+  }
+ }
+}

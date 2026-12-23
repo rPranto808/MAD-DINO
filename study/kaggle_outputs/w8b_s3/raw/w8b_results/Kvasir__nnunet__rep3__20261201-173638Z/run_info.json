@@ -1,0 +1,112 @@
+{
+ "model": "nnU-Net v2 (2d)",
+ "session": 3,
+ "repeat": 3,
+ "trainer": "nnUNetTrainer_100epochs",
+ "epochs": 100,
+ "versions": {
+  "nnunetv2": "2.8.1",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "cuda_available": true,
+  "gpus": 2,
+  "numpy": "2.1.3",
+  "dynamic_network_architectures": "0.4.4",
+  "nnunet_python": "/usr/bin/python3",
+  "notebook_python": "/usr/bin/python3",
+  "python": "3.13.16",
+  "pipeline_sha256": "28613db3006e6c4798ef82e0a7e67b66c1c53b0c916f2ca3cb59cfbd81b5cb8e"
+ },
+ "plans": {
+  "patch_size": [
+   640,
+   640
+  ],
+  "batch_size": 8,
+  "spacing": [
+   1.0,
+   1.0
+  ],
+  "normalization": [
+   "ZScoreNormalization",
+   "ZScoreNormalization",
+   "ZScoreNormalization"
+  ],
+  "sha256": "c32ef2106d3e42dc3fea230df89f81f38b4566dbbc07d42c95765c19b997f9e2"
+ },
+ "training": {
+  "exit": 0,
+  "hours": 4.52573471446832
+ },
+ "prediction": {
+  "Kvasir": {
+   "exit": 0,
+   "minutes": 1.3,
+   "npz": 100,
+   "expected": 100
+  },
+  "CVC-300": {
+   "exit": 0,
+   "minutes": 1.0,
+   "npz": 60,
+   "expected": 60
+  },
+  "CVC-ColonDB": {
+   "exit": 0,
+   "minutes": 2.8,
+   "npz": 380,
+   "expected": 380
+  },
+  "ETIS": {
+   "exit": 0,
+   "minutes": 5.2,
+   "npz": 196,
+   "expected": 196
+  },
+  "CVC-ClinicDB-dev": {
+   "exit": 0,
+   "minutes": 3.9,
+   "npz": 612,
+   "expected": 612
+  },
+  "PolypGen": {
+   "exit": 0,
+   "minutes": 42.3,
+   "npz": 1409,
+   "expected": 1409
+  }
+ },
+ "checkpoint": "checkpoint_final (nnU-Net default)",
+ "gpu": 0,
+ "source": "Kvasir",
+ "evaluated": {
+  "Kvasir": {
+   "images": 100,
+   "seconds": 10.3
+  },
+  "CVC-300": {
+   "images": 60,
+   "seconds": 4.3
+  },
+  "CVC-ColonDB": {
+   "images": 380,
+   "seconds": 26.5
+  },
+  "ETIS": {
+   "images": 196,
+   "seconds": 25.5
+  },
+  "CVC-ClinicDB-dev": {
+   "images": 612,
+   "seconds": 37.1
+  },
+  "PolypGen": {
+   "images": 1409,
+   "seconds": 240.2
+  }
+ },
+ "image_size": 352,
+ "resize": "PIL mode F bilinear, native -> 352 x 352, clipped to [0, 1]",
+ "threshold": 0.5,
+ "ground_truth": "pipeline cache (PIL bilinear to 352 px, >= 128)"
+}

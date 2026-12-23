@@ -1,0 +1,1 @@
+BUS-UCLM, Mendeley Data, https://doi.org/10.17632/7fvgj4jsp7.3 (version 3, published 2025-01-27). Licence: CC BY 4.0 (dataset page and public API). Cite: Vallez N. et al., BUS-UCLM: Breast ultrasound lesion segmentation dataset, Mendeley Data v3 (2025), and Physica Medica 134:104993 (2025), https://doi.org/10.1016/j.ejmp.2025.104993.

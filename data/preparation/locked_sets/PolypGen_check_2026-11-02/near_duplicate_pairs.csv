@@ -1,0 +1,8 @@
+id,reference_set,reference_id,hamming,thumb_corr,exact_pixel
+C3__C3_EndoCV2021_0045,CVC-ClinicDB,436,8,0.9295,False
+C3__C3_EndoCV2021_0045,CVC-ClinicDB,435,8,0.9177,False
+C3__C3_EndoCV2021_0045,CVC-ClinicDB,430,8,0.9169,False
+C3__C3_EndoCV2021_0097,CVC-ClinicDB,598,8,0.8623,False
+C3__C3_EndoCV2021_0097,CVC-ClinicDB,592,8,0.8477,False
+C3__C3_EndoCV2021_00498,CVC-ClinicDB,201,8,0.8322,False
+C3__C3_EndoCV2021_0061,CVC-ClinicDB,287,12,0.9554,False

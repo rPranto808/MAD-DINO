@@ -1,0 +1,103 @@
+{
+ "steps": {
+  "1": {
+   "name": "Environment setup",
+   "status": "PASS",
+   "detail": "device cuda:0"
+  },
+  "2": {
+   "name": "Configuration",
+   "status": "PASS",
+   "detail": "MODE = train"
+  },
+  "3": {
+   "name": "Reference code (MADGNet)",
+   "status": "PASS",
+   "detail": "commit 4f62578dcadd"
+  },
+  "4": {
+   "name": "Dataset validation",
+   "status": "PASS",
+   "detail": "ISIC2018: {'train': 1868, 'val': 465, 'test': 261} + unseen ['PH2']"
+  },
+  "5": {
+   "name": "Dataset loading and statistics",
+   "status": "PASS",
+   "detail": "2594 images cached in 451.8 s"
+  },
+  "6": {
+   "name": "Model construction",
+   "status": "PASS",
+   "detail": "madgnet, 33.37 M parameters"
+  },
+  "7": {
+   "name": "GPU / memory check",
+   "status": "PASS",
+   "detail": "batch 8 x 2 = 16, peak 41.3%"
+  },
+  "8": {
+   "name": "Training",
+   "status": "DONE",
+   "detail": "48 epochs, best val DSC 0.9037 @ 28"
+  },
+  "9": {
+   "name": "Best checkpoint",
+   "status": "SAVED",
+   "detail": "best_model.pth, epoch 28"
+  },
+  "10": {
+   "name": "Test evaluation",
+   "status": "PASS",
+   "detail": "DSC 0.9019, IoU 0.8350"
+  },
+  "10b": {
+   "name": "Unseen evaluation",
+   "status": "PASS",
+   "detail": "1 unseen set(s), mean DSC 0.8761"
+  },
+  "10c": {
+   "name": "v6 mechanism diagnostics",
+   "status": "PASS",
+   "detail": "2 set(s)"
+  },
+  "11": {
+   "name": "Robustness",
+   "status": "PASS",
+   "detail": "1 model(s), 16 conditions, 2 suspicious, 186 s"
+  },
+  "12": {
+   "name": "Band statistics",
+   "status": "PASS",
+   "detail": "261 images per model, 29 s"
+  },
+  "13": {
+   "name": "Efficiency",
+   "status": "PASS",
+   "detail": "109.2 ms / image"
+  },
+  "14": {
+   "name": "Figures",
+   "status": "PASS",
+   "detail": "learning_curves.pdf, learning_curves.png, qualitative_best_median_worst.pdf, qualitative_best_median_worst.png, robustne"
+  },
+  "15": {
+   "name": "Timing",
+   "status": "PASS",
+   "detail": "notebook 214.1 min"
+  },
+  "16": {
+   "name": "Statistical analysis",
+   "status": "SKIPPED",
+   "detail": "train mode (run MODE = \"analyze\" after the runs are finished)"
+  },
+  "17": {
+   "name": "Results summary",
+   "status": "PASS",
+   "detail": "final_run_report.txt, run_summary.json, step_status.json"
+  }
+ },
+ "warnings": [
+  "SUSPICIOUS robustness (madgnet seed 3407): gaussian_noise severity 2: DSC 0.0000 (clean 0.9019), empty predictions 100%, mean predicted foreground 0%",
+  "SUSPICIOUS robustness (madgnet seed 3407): gaussian_noise severity 3: DSC 0.0000 (clean 0.9019), empty predictions 100%, mean predicted foreground 0%"
+ ]
+}

@@ -1,0 +1,172 @@
+==============================================================================================================
+FINAL RUN REPORT - Kvasir__dino_lora_hr__seed42__20261116-200504Z
+==============================================================================================================
+[A] EXPERIMENT IDENTITY
+  run ID            : Kvasir__dino_lora_hr__seed42__20261116-200504Z
+  started / reported: 2026-11-16 20:05:01Z / 2026-11-16 20:32:27Z
+  code / protocol   : wavdisnet-v6-pilot (2026-10-16; v5.2 code paths unchanged, additions in "v6" blocks) | pipeline SHA-256 c3c801c1750295d1 | MADGNet 4f62578dcadd | Experiment Plan §5 + amendment 2026-10-05
+  dataset (source)  : Kvasir (colonoscopy) | DATA_PATH /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/Updated_Kvaisr_seg
+  model             : dino_lora_hr -> dino_lora_hr (v6 W4 NG: W3- (LoRA, no B1) with the encoder input at 37/25 of the image size (352 -> 518 px)) | perturbation none
+  seed              : 42
+  GPU               : Tesla T4 (physical GPU 0, cuda:0) | torch 2.11.0+cu130 | CUDA 13.0
+  checkpoint        : /kaggle/working/results_v5/Kvasir__dino_lora_hr__seed42__20261116-200504Z/best_model.pth (epoch 5)
+
+[B] DATASET
+  train / val / test: 800 / 100 / 100
+  split verification: 31/31 checks PASS (split files = Phase-1 SHA-256, no missing / duplicate ids, no overlap, every image has a mask)
+  near-duplicates   : train vs val/test (aHash <= 4/256, informational): {'test': 1, 'val': 1}
+  limitation        : Known sensitivity item: test cju772304yw5t0818vbw8kkjf is a re-encoded copy of train cju76lsehyia10987u54vn8rb (kept by decision); test metrics are also reported without it.
+  limitation        : Kvasir is the colonoscopy SOURCE of the unseen polyp endpoint (CVC-300, CVC-ColonDB, ETIS); MADGNet trained Kvasir + CVC-ClinicDB jointly (deviation, decided 2026-10-05).
+  unseen validated  : CVC-300 (60 images)
+  unseen validated  : CVC-ColonDB (380 images)
+  unseen validated  : ETIS (196 images)
+  unseen validated  : CVC-ClinicDB-dev (612 images)
+
+[C] TRAINING
+  status            : complete | epochs run 15 / 50
+  best epoch        : 5 | val DSC 0.9207 | val IoU 0.8677 | val loss 0.5203 (recomputed DSC 0.9207)
+  stopping          : early stopping after epoch 15 (patience 10, not before epoch 15)
+  optimiser / LR    : Adam, lr 0.0001 -> 1e-06 cosine (per epoch), weight decay 0.0 | LR at best epoch 9.84e-05, last epoch 8.21e-05
+  batch             : physical 8 x accumulation 2 = effective 16 (BatchNorm batch 8)
+  input             : 352 px, multi-scale [256, 352, 448], augmentation h/v flip 0.5/0.5, rotation +-5.0 deg
+  loss / AMP        : MADGNet region term as released (official MFMSNet.structure_loss: mean BCE + weighted IoU) on the final map | AMP True
+  time              : 0.35 h = train 0.34 h + validation 0.01 h + checkpoints 0.0 min | mean 84 s / epoch | process wall 0.46 h
+  GPU memory        : check 44.2% at 448 px | training peak 6.4 GB of 14.56 GB
+  learning curve    :  epoch  train_loss  val_loss  val_DSC  val_IoU        LR
+                           1      1.0133    0.7650   0.8559   0.7713  1.00e-04
+                           2      0.8008    0.7035   0.8713   0.7928  9.99e-05
+                           3      0.7122    0.6301   0.8944   0.8298  9.96e-05
+                           4      0.6428    0.5772   0.9009   0.8401  9.91e-05
+                           5      0.5820    0.5203   0.9207   0.8677  9.84e-05  <- best
+                           6      0.5326    0.4647   0.9161   0.8605  9.76e-05
+                           7      0.4863    0.4542   0.9155   0.8653  9.65e-05
+                           8      0.4540    0.4199   0.9145   0.8635  9.53e-05
+                           9      0.4169    0.4182   0.9200   0.8680  9.39e-05
+                          10      0.3946    0.3996   0.9172   0.8690  9.23e-05
+                          11      0.3655    0.3847   0.9178   0.8699  9.05e-05
+                          12      0.3501    0.3563   0.9170   0.8687  8.86e-05
+                          13      0.3251    0.3727   0.9194   0.8720  8.66e-05
+                          14      0.3115    0.3557   0.9178   0.8702  8.44e-05
+                          15      0.2960    0.3620   0.9177   0.8673  8.21e-05
+
+[D] SOURCE TEST: Kvasir (seen), n = 100
+  metric                 mean       SD   median     n
+  DSC                  0.9198   0.0978   0.9495   100
+  IoU                  0.8632   0.1314   0.9038   100
+  WeightedF-Measure    0.9009   0.1248   0.9447   100
+  S-Measure            0.8710   0.0882   0.9005   100
+  E-Measure            0.9655   0.0636   0.9878   100
+  MAE                  0.0219   0.0298   0.0105   100
+  HD95                25.5210  41.8327   7.1714   100
+  Precision            0.8975   0.1252   0.9391   100
+  Recall               0.9579   0.0870   0.9847   100
+  without known duplicate(s) ['cju772304yw5t0818vbw8kkjf']: n 99 | DSC 0.9194 | IoU 0.8626
+  inference 3.1 s (31.0 ms / image, batch 8, AMP)
+
+[E] UNSEEN TEST (source modality colonoscopy): CVC-300, CVC-ColonDB, ETIS, CVC-ClinicDB-dev
+  -- CVC-300 (n = 60) /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_UNSEEN/cvc-300
+     metric                 mean       SD   median     n
+     DSC                  0.8268   0.2186   0.9138    60
+     IoU                  0.7479   0.2343   0.8413    60
+     WeightedF-Measure    0.7939   0.2425   0.8937    60
+     S-Measure            0.8932   0.0994   0.9313    60
+     E-Measure            0.9258   0.1482   0.9839    60
+     MAE                  0.0165   0.0395   0.0057    60
+     HD95                43.9851  70.5502   7.0000    60
+     Precision            0.7633   0.2352   0.8488    60
+     Recall               0.9370   0.1658   0.9857    60
+     limitation: All 60 images are pixel-identical to CVC-ColonDB ids 149-208: not independent of CVC-ColonDB. One score per dataset; never pool their images.
+  -- CVC-ColonDB (n = 380) /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_UNSEEN/CVC-ColonDB
+     metric                 mean       SD   median     n
+     DSC                  0.7525   0.2744   0.8812   380
+     IoU                  0.6643   0.2815   0.7876   380
+     WeightedF-Measure    0.7302   0.2791   0.8602   380
+     S-Measure            0.8156   0.1634   0.8933   380
+     E-Measure            0.8748   0.2133   0.9790   380
+     MAE                  0.0311   0.0721   0.0092   380
+     HD95                40.0797  58.7830   9.8665   368
+     Precision            0.8017   0.2179   0.8716   368
+     Recall               0.8038   0.2992   0.9620   380
+     (HD95 undefined for 12 image(s): exactly one of prediction / mask empty)
+     limitation: Contains all 60 CVC-300 images (ids 149-208) and groups of identical frames.
+  -- ETIS (n = 196) /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_UNSEEN/ETIS-LaribPolypDB
+     metric                 mean       SD   median     n
+     DSC                  0.7085   0.3245   0.8515   196
+     IoU                  0.6257   0.3107   0.7413   196
+     WeightedF-Measure    0.6785   0.3255   0.8143   196
+     S-Measure            0.8124   0.1506   0.8789   196
+     E-Measure            0.8424   0.2411   0.9623   196
+     MAE                  0.0182   0.0369   0.0077   196
+     HD95                45.8342  70.4088   8.5440   179
+     Precision            0.7273   0.2579   0.8235   179
+     Recall               0.8169   0.3411   0.9814   196
+     (HD95 undefined for 17 image(s): exactly one of prediction / mask empty)
+     limitation: 3 pairs of identical frames (some with different masks).
+  -- CVC-ClinicDB-dev (n = 612) /kaggle/input/datasets/<kaggle-user>/wavdisnet-v5-datasets/WavDisNet_v5_datasets/WavDisNet_v5_SEEN/cvc/PNG
+     metric                 mean       SD   median     n
+     DSC                  0.8637   0.1655   0.9205   612
+     IoU                  0.7872   0.1900   0.8527   612
+     WeightedF-Measure    0.8465   0.1751   0.9080   612
+     S-Measure            0.8711   0.1039   0.9150   612
+     E-Measure            0.9375   0.1273   0.9835   612
+     MAE                  0.0223   0.0371   0.0099   612
+     HD95                31.3353  49.2844   8.2582   611
+     Precision            0.8711   0.1440   0.9113   611
+     Recall               0.8981   0.1927   0.9791   612
+     (HD95 undefined for 1 image(s): exactly one of prediction / mask empty)
+     limitation: Polyp development target since 2026-10-21 (all 612 images, sequence-disjoint splits merged). Used for selection from then on: report as development, not as unseen-domain evidence.
+  mean over these unseen sets: DSC 0.7879 | IoU 0.7063 (4 set(s); 7-set macro: see the cross-run analysis)
+  ranking by DSC    : CVC-ClinicDB-dev 0.8637 > CVC-300 0.8268 > CVC-ColonDB 0.7525 > ETIS 0.7085
+  source vs unseen  : source DSC 0.9198 -> unseen mean 0.7879 (gap +0.1319)
+
+[F] ROBUSTNESS (seen test, definition v2; gaussian_noise_per_channel = v1 diagnostic, not a result)
+  severity                         0       1       2       3
+  corruption                                                
+  clean                       0.9198     NaN     NaN     NaN
+  contrast                       NaN  0.9203  0.9210  0.9211
+  gamma                          NaN  0.9214  0.9150  0.9133
+  gaussian_blur                  NaN  0.9207  0.9148  0.8890
+  gaussian_noise                 NaN  0.9124  0.9046  0.8789
+  gaussian_noise_per_channel     NaN  0.9124  0.9046  0.8789
+  suspicious        : none
+
+[G] EFFICIENCY
+  parameters 88.84 M | 314.3 GFLOPs at 352 px | latency 34.1 ms (p90 34.5) | peak inference memory 576 MB | WBU/DSU/MixStyle are training-only: identical inference cost to their host
+
+[V6] PILOT ARM
+  components        : BandGate False | consistency False | perturbation None
+  code              : wavdisnet-v6-pilot (2026-10-16; v5.2 code paths unchanged, additions in "v6" blocks) | v5 reference SHA-256 8cb5922f7a2cae21
+
+[V6-M] MECHANISM DIAGNOSTICS (descriptive)
+  Kvasir                       agreement DSC(f(x), f(T(x))) 0.9774 | DSC clean 0.9198 -> perturbed 0.9143 (drop +0.0055)
+  CVC-300                      agreement DSC(f(x), f(T(x))) 0.9124 | DSC clean 0.8268 -> perturbed 0.8063 (drop +0.0205)
+  CVC-ColonDB                  agreement DSC(f(x), f(T(x))) 0.8905 | DSC clean 0.7472 -> perturbed 0.7302 (drop +0.0169)
+  ETIS                         agreement DSC(f(x), f(T(x))) 0.8932 | DSC clean 0.7085 -> perturbed 0.7042 (drop +0.0043)
+  CVC-ClinicDB-dev             agreement DSC(f(x), f(T(x))) 0.9708 | DSC clean 0.8773 -> perturbed 0.8734 (drop +0.0039)
+
+[H] FILES
+  results directory : /kaggle/working/results_v5/Kvasir__dino_lora_hr__seed42__20261116-200504Z
+  checkpoints       : /kaggle/working/results_v5/Kvasir__dino_lora_hr__seed42__20261116-200504Z/best_model.pth ; /kaggle/working/results_v5/Kvasir__dino_lora_hr__seed42__20261116-200504Z/final_model.pth
+
+[I] WARNINGS / ISSUES: none
+----------------------------------------------------------------------------------------------------
+[1] Environment setup ........................ PASS
+[2] Configuration ............................ PASS
+[3] Reference code (MADGNet) ................. PASS
+[4] Dataset validation ....................... PASS
+[5] Dataset loading and statistics ........... PASS
+[6] Model construction ....................... PASS
+[7] GPU / memory check ....................... PASS
+[8] Training ................................. DONE
+[9] Best checkpoint .......................... SAVED
+[10] Test evaluation ......................... PASS
+[10b] Unseen evaluation ...................... PASS
+[10c] v6 mechanism diagnostics ............... PASS
+[11] Robustness .............................. PASS
+[12] Band statistics ......................... PASS
+[13] Efficiency .............................. PASS
+[14] Figures ................................. PASS
+[15] Timing .................................. PASS
+[16] Statistical analysis .................... SKIPPED
+[17] Results summary ......................... PASS
+====================================================================================================

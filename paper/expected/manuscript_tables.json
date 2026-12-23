@@ -1,0 +1,1414 @@
+{
+ "source": [
+  "MAD-DINO_manuscript_R2.docx",
+  "MAD-DINO_supplementary_R2.docx"
+ ],
+ "tables": [
+  {
+   "label": "Table 1.",
+   "caption": "Table 1. Datasets. Training datasets are divided into training / validation / test images, and the test part is the seen test set. No image of an unseen test set was used in training.",
+   "header": [
+    "Modality",
+    "Dataset",
+    "Use",
+    "Images",
+    "Remarks"
+   ],
+   "rows": [
+    [
+     "Colonoscopy",
+     "Kvasir-SEG (Jha et al., 2020)",
+     "training, seen test",
+     "800 / 100 / 100",
+     ""
+    ],
+    [
+     "",
+     "CVC-300 (Vázquez et al., 2017)",
+     "unseen test",
+     "60",
+     "frames also in CVC-ColonDB"
+    ],
+    [
+     "",
+     "CVC-ColonDB (Tajbakhsh et al., 2016)",
+     "unseen test",
+     "380",
+     ""
+    ],
+    [
+     "",
+     "ETIS-Larib (Silva et al., 2014)",
+     "unseen test",
+     "196",
+     ""
+    ],
+    [
+     "",
+     "CVC-ClinicDB (Bernal et al., 2015)",
+     "unseen test",
+     "612",
+     "29 video sequences"
+    ],
+    [
+     "",
+     "PolypGen (Ali et al., 2023)",
+     "unseen test",
+     "1,409",
+     "six centres"
+    ],
+    [
+     "Breast ultrasound",
+     "BUSI (Al-Dhabyani et al., 2020)",
+     "training, seen test",
+     "326 / 160 / 161",
+     "135 near-duplicate groups in the test part"
+    ],
+    [
+     "",
+     "STU (Zhuang et al., 2019)",
+     "unseen test",
+     "42",
+     ""
+    ],
+    [
+     "",
+     "BUS-BRA (Gómez-Flores et al., 2024)",
+     "unseen test",
+     "1,874",
+     "1,063 patients"
+    ],
+    [
+     "",
+     "BrEaST (Pawłowska et al., 2024)",
+     "unseen test",
+     "252",
+     "252 patients"
+    ],
+    [
+     "",
+     "BUS-UCLM (Vallez et al., 2025)",
+     "unseen test",
+     "260",
+     "35 patients"
+    ],
+    [
+     "Dermoscopy",
+     "ISIC 2018 (Codella et al., 2019; Tschandl et al., 2018)",
+     "training, seen test",
+     "1,868 / 465 / 261",
+     ""
+    ],
+    [
+     "",
+     "PH2 (Mendonça et al., 2013)",
+     "unseen test",
+     "200",
+     ""
+    ],
+    [
+     "Fundus",
+     "REFUGE training set (Orlando et al., 2020)",
+     "training, seen test",
+     "256 / 64 / 80",
+     ""
+    ],
+    [
+     "",
+     "REFUGE external set (Orlando et al., 2020)",
+     "unseen test",
+     "396",
+     "different camera"
+    ],
+    [
+     "",
+     "Drishti-GS1 (Sivaswamy et al., 2014)",
+     "unseen test",
+     "101",
+     ""
+    ],
+    [
+     "",
+     "RIM-ONE DL (Batista et al., 2020)",
+     "unseen test",
+     "485",
+     "distributed pre-cropped"
+    ],
+    [
+     "Lung CT",
+     "COVID-19 CT benchmark (Ma et al., 2021)",
+     "training, seen test",
+     "894 / 192 / 191",
+     "slices; 19 volumes, split by patient"
+    ],
+    [
+     "",
+     "MosMedData (Morozov et al., 2020)",
+     "unseen test",
+     "728",
+     "slices; 50 studies"
+    ]
+   ],
+   "note": "Bootstrap units are the patients, studies, video sequences or near-duplicate groups given under Remarks, and images otherwise. Exclusions, all fixed before any scoring: PolypGen, 128 of 1,537 frames (125 without a polyp, one without a mask, one mask empty after resizing, one mask that disagreed with its bounding box); BUS-BRA, one image; REFUGE external set, 4 of the 400 challenge validation images (near-duplicates); BrEaST, four normal cases without a lesion mask; BUS-UCLM, the 419 normal images and four images whose mask and image sizes differ."
+  },
+  {
+   "label": "Table 2.",
+   "caption": "Table 2. Training and evaluation protocol. Pipeline models: MADGNet and its RandConv and region-loss variants, SAM-LoRA, MAD-DINO and its controls and ablations.",
+   "header": [
+    "Setting",
+    "Pipeline models",
+    "nnU-Net v2"
+   ],
+   "rows": [
+    [
+     "Input",
+     "352 × 352; one size per micro-batch from {256, 352, 448}",
+     "native resolution; patch from plans"
+    ],
+    [
+     "Augmentation",
+     "flips (p = 0.5 each), rotation in [−5°, 5°]",
+     "nnU-Net default"
+    ],
+    [
+     "Optimiser",
+     "Adam, lr 10⁻⁴ → 10⁻⁶ (cosine, per epoch), no weight decay",
+     "SGD, lr 10⁻², polynomial decay"
+    ],
+    [
+     "Batch",
+     "8 × 2 accumulated (effective 16)",
+     "8 (Kvasir-SEG), 10 (BUSI)"
+    ],
+    [
+     "Precision",
+     "mixed (fp16)",
+     "mixed"
+    ],
+    [
+     "Epochs",
+     "50 (Kvasir-SEG), 100 (others); early stopping, patience max(10, 0.2E), not before 0.3E",
+     "100 × 250 iterations"
+    ],
+    [
+     "Model selection",
+     "best validation DSC",
+     "final checkpoint"
+    ],
+    [
+     "Runs",
+     "seeds 42, 1234, 2024, 3407, 777",
+     "five repeats"
+    ],
+    [
+     "Evaluation",
+     "resize to 352 × 352, threshold 0.5",
+     "probabilities resized to 352 × 352, threshold 0.5"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "label": "Table 3.",
+   "caption": "Table 3. Results on the two breast-ultrasound datasets obtained after training (training dataset BUSI): DSC × 100, mean over images and then over five runs (SD over runs), and the paired difference MAD-DINO − model with its bootstrap interval and the number of runs favouring MAD-DINO. Highest mean in bold.",
+   "header": [
+    "Model",
+    "Trainable params (M)",
+    "BrEaST (252)",
+    "MAD-DINO − model",
+    "BUS-UCLM (260)",
+    "MAD-DINO − model"
+   ],
+   "rows": [
+    [
+     "MADGNet",
+     "33.37",
+     "65.89 (1.50)",
+     "+5.93 [+2.67, +9.24]ᵃ (5/5)",
+     "61.55 (1.68)",
+     "+9.69 [+6.45, +13.28]ᵃ (5/5)"
+    ],
+    [
+     "MADGNet, region loss",
+     "33.37",
+     "63.70 (1.50)",
+     "+8.12 [+5.66, +10.59] (5/5)",
+     "59.88 (0.66)",
+     "+11.36 [+7.97, +15.00] (5/5)"
+    ],
+    [
+     "MADGNet + RandConv",
+     "33.37",
+     "68.49 (2.54)",
+     "+3.33 [+0.21, +6.46] (5/5)",
+     "65.70 (2.95)",
+     "+5.54 [+1.42, +9.88] (4/5)"
+    ],
+    [
+     "SAM-LoRA",
+     "4.35",
+     "71.72 (1.19)",
+     "+0.10 [−2.44, +2.60] (3/5)",
+     "66.79 (1.20)",
+     "+4.45 [+1.10, +7.78] (5/5)"
+    ],
+    [
+     "Frozen DINOv2",
+     "1.96",
+     "63.06 (1.62)",
+     "+8.77 [+6.21, +11.32] (5/5)",
+     "61.96 (1.57)",
+     "+9.28 [+5.38, +13.43] (5/5)"
+    ],
+    [
+     "DINOv2-LoRA + MADGNet decoder",
+     "11.19",
+     "69.32 (1.03)",
+     "+2.50 [+0.24, +4.82] (5/5)",
+     "69.61 (1.79)",
+     "+1.63 [−0.92, +4.17] (5/5)"
+    ],
+    [
+     "LoRA r = 8 (q, k, v)",
+     "2.40",
+     "71.84 (0.72)",
+     "−0.01 [−0.83, +0.78] (3/5)",
+     "71.00 (1.02)",
+     "+0.24 [−0.51, +1.15] (4/5)"
+    ],
+    [
+     "Full fine-tuning",
+     "88.54",
+     "75.33 (1.21)",
+     "−3.50 [−5.99, −1.17] (0/5)",
+     "75.62 (1.67)",
+     "−4.38 [−7.35, −1.55] (0/5)"
+    ],
+    [
+     "MAD-DINO",
+     "2.26",
+     "71.82 (1.30)",
+     "–",
+     "71.24 (1.23)",
+     "–"
+    ]
+   ],
+   "note": "ᵃ Main comparison, specified in advance: 97.5% intervals (Holm over the two datasets); other rows 95% (secondary). MADGNet, frozen DINOv2 and MAD-DINO are the checkpoints trained before the datasets were obtained; the other models were trained afterwards on BUSI under the same protocol, without access to these datasets. Model − MADGNet: Supplementary Table S3."
+  },
+  {
+   "label": "Table 4.",
+   "caption": "Table 4. Colonoscopy (training dataset Kvasir-SEG) and breast ultrasound (training dataset BUSI): DSC × 100 (mean over images, then over five runs; SD over runs) and the paired difference MAD-DINO − MADGNet with its 95% bootstrap interval (bold where it excludes zero). Highest mean in bold.",
+   "header": [
+    "Evaluation set (images)",
+    "MADGNet",
+    "MADGNet + RandConv",
+    "SAM-LoRA",
+    "nnU-Netᵇ",
+    "Frozen DINOv2",
+    "MAD-DINO",
+    "MAD-DINO − MADGNet"
+   ],
+   "rows": [
+    [
+     "Seen test sets"
+    ],
+    [
+     "Kvasir-SEG test (100)",
+     "91.01 (0.90)",
+     "91.07 (1.61)",
+     "90.96 (0.51)",
+     "88.44 (1.08)",
+     "89.92 (0.31)",
+     "93.99 (0.36)",
+     "+2.99 [+0.94, +5.35]"
+    ],
+    [
+     "BUSI test (161)",
+     "73.77 (0.52)",
+     "74.86 (0.90)",
+     "76.86 (0.84)",
+     "74.01 (0.33)",
+     "71.64 (0.14)",
+     "76.52 (0.60)",
+     "+2.75 [+0.66, +4.84]"
+    ],
+    [
+     "Unseen test sets"
+    ],
+    [
+     "CVC-300 (60)",
+     "84.60 (0.97)",
+     "82.88 (2.97)",
+     "84.96 (0.60)",
+     "83.48 (1.40)",
+     "83.75 (1.06)",
+     "85.75 (0.63)",
+     "+1.15 [−2.46, +4.26]"
+    ],
+    [
+     "CVC-ColonDB (380)",
+     "73.81 (1.12)",
+     "72.21 (3.21)",
+     "73.31 (0.72)",
+     "72.71 (0.85)",
+     "69.62 (0.57)",
+     "76.46 (1.13)",
+     "+2.65 [+0.22, +4.98]"
+    ],
+    [
+     "ETIS-Larib (196)",
+     "70.27 (3.07)",
+     "69.47 (8.41)",
+     "67.22 (2.28)",
+     "53.45 (0.93)",
+     "68.69 (0.86)",
+     "78.10 (0.67)",
+     "+7.83 [+4.13, +11.73]"
+    ],
+    [
+     "CVC-ClinicDB (612)",
+     "83.10 (1.35)",
+     "84.05 (1.40)",
+     "84.56 (1.18)",
+     "70.97 (1.13)",
+     "83.89 (0.24)",
+     "87.80 (0.10)",
+     "+4.69 [+2.47, +7.56]"
+    ],
+    [
+     "STU (42)",
+     "84.03 (3.77)",
+     "86.40 (0.69)",
+     "88.73 (0.25)",
+     "47.39 (21.66)",
+     "77.03 (0.89)",
+     "86.64 (0.67)",
+     "+2.61 [−0.30, +6.43]"
+    ],
+    [
+     "PolypGen (1,409)",
+     "77.43 (0.76)",
+     "77.33 (1.96)",
+     "74.62 (0.71)",
+     "58.47 (1.54)",
+     "76.78 (0.34)",
+     "82.94 (0.17)",
+     "+5.51 [+4.25, +6.77]ᵃ"
+    ],
+    [
+     "BUS-BRA (1,874)",
+     "69.85 (2.22)",
+     "74.01 (2.50)",
+     "72.73 (1.68)",
+     "75.61 (0.70)",
+     "70.13 (1.49)",
+     "80.90 (0.36)",
+     "+11.05 [+8.41, +13.03]ᵃ"
+    ],
+    [
+     "Mean, first 7 sets",
+     "80.09",
+     "80.13",
+     "80.94",
+     "70.06",
+     "77.79",
+     "83.61",
+     "+3.52 [+2.30, +4.74]"
+    ],
+    [
+     "Mean, PolypGen and BUS-BRA",
+     "73.64",
+     "75.67",
+     "73.68",
+     "67.04",
+     "73.46",
+     "81.92",
+     "+8.28 [+6.81, +9.48]ᵃ"
+    ]
+   ],
+   "note": "ᵃ 97.5% interval, the level fixed for these two sets; post hoc comparison (Section 5.2). ᵇ 100 epochs (a tenth of its default schedule), final checkpoint, native-resolution prediction; a reference, not a ranking. MAD-DINO − RandConv, − SAM-LoRA and the controls per set: Supplementary Table S4."
+  },
+  {
+   "label": "Table 5.",
+   "caption": "Table 5. Contribution of the loss, the encoder and the decoder: differences in mean DSC × 100 with 95% bootstrap intervals over three groups of test sets (bold where the interval excludes zero).",
+   "header": [
+    "Contrast",
+    "Component",
+    "First 7 sets of Table 4",
+    "PolypGen, BUS-BRA",
+    "BrEaST, BUS-UCLM"
+   ],
+   "rows": [
+    [
+     "Decomposition of MAD-DINO − MADGNet"
+    ],
+    [
+     "MADGNet, region loss − MADGNet",
+     "Loss",
+     "−1.31 [−3.01, +0.28]",
+     "−3.48 [−5.30, −1.85]",
+     "−1.93 [−3.79, −0.33]"
+    ],
+    [
+     "DINOv2-LoRA + MADGNet decoder − MADGNet",
+     "Encoder",
+     "+1.07 [−0.33, +2.54]",
+     "+5.36 [+4.21, +6.50]",
+     "+5.74 [+3.59, +7.90]"
+    ],
+    [
+     "MAD-DINO − DINOv2-LoRA + MADGNet decoder",
+     "Decoder and loss",
+     "+2.45 [+1.68, +3.18]",
+     "+2.92 [+2.31, +3.53]",
+     "+2.06 [+0.08, +4.12]"
+    ],
+    [
+     "MAD-DINO − MADGNet",
+     "Total",
+     "+3.52 [+2.32, +4.73]",
+     "+8.28 [+7.01, +9.38]",
+     "+7.81 [+5.76, +9.82]"
+    ],
+    [
+     "Other baselines"
+    ],
+    [
+     "MADGNet + RandConv − MADGNet",
+     "Augmentation",
+     "+0.05 [−1.72, +1.81]",
+     "+2.03 [+0.78, +3.18]",
+     "+3.37 [+0.96, +5.72]"
+    ],
+    [
+     "SAM-LoRA − MADGNet",
+     "SAM adapter",
+     "+0.86 [−0.47, +2.20]",
+     "+0.04 [−1.39, +1.35]",
+     "+5.53 [+3.63, +7.47]"
+    ],
+    [
+     "MAD-DINO − MADGNet + RandConv",
+     "",
+     "+3.48 [+1.58, +5.54]",
+     "+6.25 [+4.94, +7.77]",
+     "+4.43 [+1.53, +7.34]"
+    ],
+    [
+     "MAD-DINO − SAM-LoRA",
+     "",
+     "+2.67 [+1.63, +3.71]",
+     "+8.24 [+7.27, +9.31]",
+     "+2.27 [−0.04, +4.55]"
+    ],
+    [
+     "MAD-DINO − MADGNet, region loss",
+     "",
+     "+4.83 [+3.59, +6.18]",
+     "+11.76 [+10.50, +12.98]",
+     "+9.74 [+7.52, +12.05]"
+    ]
+   ],
+   "note": "Each value is the mean of the per-set differences of its group. Encoder and decoder rows add up to the total. Intervals come from the bootstrap draws of this comparison (seed 20261218) and differ slightly from those of Table 4. Per-set values: Supplementary Table S4."
+  },
+  {
+   "label": "Table 6.",
+   "caption": "Table 6. Ablation of the adapter and the decoder: mean DSC × 100 over the first seven sets of Table 4, its SD over the five runs, the difference from MAD-DINO with its 95% bootstrap interval, the number of sets on which the configuration was reliably higher or lower, and the difference from MAD-DINO on BrEaST and BUS-UCLM.",
+   "header": [
+    "Configuration",
+    "Trainable params",
+    "Peak training memory (GB)",
+    "Mean DSC",
+    "Run SD",
+    "Difference [95% CI]",
+    "Sets higher / lower",
+    "BrEaST / BUS-UCLM"
+   ],
+   "rows": [
+    [
+     "Frozen encoder + linear head",
+     "769",
+     "0.88",
+     "70.32",
+     "0.02",
+     "−13.29 [−14.66, −11.99]",
+     "0 / 7",
+     "–"
+    ],
+    [
+     "LoRA r = 8 (q, v) + linear head",
+     "0.30 M",
+     "3.40",
+     "82.06",
+     "0.48",
+     "−1.55 [−2.37, −0.83]",
+     "0 / 5",
+     "–"
+    ],
+    [
+     "Frozen encoder + MAD-DINO decoder",
+     "1.96 M",
+     "1.89",
+     "77.79",
+     "0.09",
+     "−5.82 [−6.83, −4.83]",
+     "0 / 6",
+     "−8.77 / −9.28"
+    ],
+    [
+     "LoRA r = 4 (q, v)",
+     "2.11 M",
+     "4.16",
+     "82.73",
+     "0.42",
+     "−0.88 [−1.31, −0.48]",
+     "0 / 6",
+     "–"
+    ],
+    [
+     "MAD-DINO: LoRA r = 8 (q, v)",
+     "2.26 M",
+     "4.16",
+     "83.61",
+     "0.39",
+     "reference",
+     "–",
+     "reference"
+    ],
+    [
+     "LoRA r = 16 (q, v)",
+     "2.55 M",
+     "4.17",
+     "83.74",
+     "0.81",
+     "+0.13 [−0.39, +0.69]",
+     "0 / 0",
+     "–"
+    ],
+    [
+     "LoRA r = 8 (q, k, v)",
+     "2.40 M",
+     "4.35",
+     "84.02",
+     "0.20",
+     "+0.41 [+0.05, +0.78]",
+     "0 / 0",
+     "+0.01 / −0.24"
+    ],
+    [
+     "Full fine-tuning",
+     "88.54 M",
+     "6.32",
+     "85.03",
+     "0.69",
+     "+1.42 [+0.57, +2.35]",
+     "2 / 0",
+     "+3.50 / +4.38"
+    ]
+   ],
+   "note": "Trainable parameters and memory: means over the Kvasir-SEG and BUSI runs. BrEaST / BUS-UCLM: configuration − MAD-DINO, bold where both 95% intervals exclude zero (intervals in Table 3); –, not evaluated on these sets. The configuration of MAD-DINO was fixed before these experiments. The frozen linear-head configuration was probably under-trained (best validation score in the last epoch of every run). Full fine-tuning used one tenth of the decoder learning rate for the encoder. Per-set values: Supplementary Table S8."
+  },
+  {
+   "label": "Table 7.",
+   "caption": "Table 7. Dermoscopy, fundus and lung CT: dataset DSC × 100 (mean over images, then over five runs; SD over runs) and the paired difference MAD-DINO − MADGNet with its 95% bootstrap interval (bold where it excludes zero).",
+   "header": [
+    "Evaluation set (images)",
+    "MADGNet",
+    "MAD-DINO",
+    "OD: MADGNet / MAD-DINO",
+    "OC: MADGNet / MAD-DINO",
+    "Difference [95% CI]",
+    "Test set"
+   ],
+   "rows": [
+    [
+     "Dermoscopy (training dataset ISIC 2018)"
+    ],
+    [
+     "ISIC 2018 test (261)",
+     "90.34 (0.26)",
+     "91.50 (0.12)",
+     "–",
+     "–",
+     "+1.15 [+0.58, +1.79]",
+     "seen"
+    ],
+    [
+     "PH2 (200)",
+     "90.36 (1.55)",
+     "92.45 (0.15)",
+     "–",
+     "–",
+     "+2.09 [+0.87, +3.89]",
+     "unseen"
+    ],
+    [
+     "Fundus (training dataset REFUGE training set); DSC = (OD + OC) / 2 per image"
+    ],
+    [
+     "REFUGE test (80)",
+     "91.60 (0.37)",
+     "92.23 (0.06)",
+     "95.98 / 96.10",
+     "87.22 / 88.37",
+     "+0.63 [+0.11, +1.17]",
+     "seen"
+    ],
+    [
+     "REFUGE external (396)",
+     "82.48 (0.79)",
+     "82.73 (0.95)",
+     "93.45 / 93.85",
+     "71.52 / 71.62",
+     "+0.25 [−0.56, +0.97]",
+     "unseen"
+    ],
+    [
+     "Drishti-GS1 (101)",
+     "89.44 (1.54)",
+     "87.71 (1.54)",
+     "96.58 / 97.16",
+     "82.31 / 78.25",
+     "−1.74 [−3.34, +0.04]",
+     "unseen"
+    ],
+    [
+     "RIM-ONE DL (485)",
+     "41.22 (5.04)",
+     "70.37 (4.37)",
+     "44.49 / 77.95",
+     "37.95 / 62.78",
+     "+29.15 [+22.76, +36.33]",
+     "unseen"
+    ],
+    [
+     "Mean of the 3 unseen sets",
+     "71.05",
+     "80.27",
+     "",
+     "",
+     "+9.22 [+6.76, +11.77]",
+     "unseen"
+    ],
+    [
+     "Lung CT (training dataset COVID-19 CT benchmark)"
+    ],
+    [
+     "COVID-19 CT test (191)",
+     "79.94 (2.99)",
+     "81.73 (0.20)",
+     "–",
+     "–",
+     "+1.79 [−0.41, +4.49]",
+     "seen"
+    ],
+    [
+     "MosMedData slices (728)",
+     "42.24 (3.99)",
+     "45.41 (0.70)",
+     "–",
+     "–",
+     "+3.17 [−0.10, +7.25]",
+     "unseen"
+    ]
+   ],
+   "note": "The comparisons on PH2 and on the mean of the three unseen fundus sets were the primary tests of their studies and were specified before the runs. Secondary results, all with Holm-adjusted p < 0.05: PH2 IoU +3.06 [+1.41, +5.25]; mean of the three unseen fundus sets, cup only +6.96 [+3.35, +11.16]; disc only +11.48 [+8.93, +14.96]. PH2 had been evaluated with other models earlier, and the scores of MADGNet on the MosMedData slices were known before the runs. Bootstrap units: images; MosMedData, 50 studies; COVID-19 CT test, 4 patients. OD, optic disc; OC, optic cup."
+  },
+  {
+   "label": "Table 8.",
+   "caption": "Table 8. Computational cost on one NVIDIA T4 GPU (mixed precision), training on BUSI, mean over five runs.",
+   "header": [
+    "Model",
+    "Trainable params (M)",
+    "Total params (M)",
+    "GFLOPs per image",
+    "Latency (ms)",
+    "Peak training memory (GB)",
+    "Training time per run (min)"
+   ],
+   "rows": [
+    [
+     "MADGNet",
+     "33.37",
+     "33.37",
+     "42.9",
+     "110.2",
+     "6.65",
+     "50.4"
+    ],
+    [
+     "MADGNet, region loss",
+     "33.37",
+     "33.37",
+     "42.9",
+     "110.1",
+     "6.67",
+     "47.6"
+    ],
+    [
+     "MADGNet + RandConv",
+     "33.37",
+     "33.37",
+     "42.9",
+     "110.2",
+     "6.62",
+     "56.0"
+    ],
+    [
+     "SAM-LoRA",
+     "4.35",
+     "94.03",
+     "102.8",
+     "62.9",
+     "5.30",
+     "16.9"
+    ],
+    [
+     "Frozen DINOv2",
+     "1.96",
+     "88.54",
+     "129.4",
+     "22.9",
+     "1.89",
+     "13.1"
+    ],
+    [
+     "DINOv2-LoRA + MADGNet decoder",
+     "11.19",
+     "97.77",
+     "141.9",
+     "121.8",
+     "7.23",
+     "78.8"
+    ],
+    [
+     "LoRA r = 8 (q, k, v)",
+     "2.40",
+     "88.99",
+     "129.9",
+     "30.7",
+     "4.35",
+     "20.8"
+    ],
+    [
+     "Full fine-tuning",
+     "88.54",
+     "88.54",
+     "129.4",
+     "20.1",
+     "6.32",
+     "14.3"
+    ],
+    [
+     "MAD-DINO",
+     "2.26",
+     "88.84",
+     "129.7",
+     "27.6",
+     "4.16",
+     "21.5"
+    ],
+    [
+     "nnU-Net (100 epochs)",
+     "46.33ᶜ",
+     "46.33ᶜ",
+     "n/m",
+     "n/m",
+     "n/m",
+     "259.9"
+    ]
+   ],
+   "note": "GFLOPs for one 352 × 352 image. Latency: median of 100 timed forward passes at batch size 1 after 20 warm-up passes, measured in each run's own session and averaged over runs; LoRA matrices not merged. ᶜ Computed from the nnU-Net plans. n/m: not measured under the same protocol."
+  },
+  {
+   "label": "Table S2.",
+   "caption": "Table S2. Sensitivity analyses of MAD-DINO − MADGNet (DSC × 100): paired intervals with new unit draws, intervals with runs resampled independently per model, Wilcoxon signed-rank p on per-unit five-run means, and intervals that respect frame dependence.",
+   "header": [
+    "Set",
+    "Difference",
+    "Paired",
+    "Runs not paired",
+    "Wilcoxon p",
+    "Dependence-aware",
+    "Level"
+   ],
+   "rows": [
+    [
+     "Kvasir-SEG test",
+     "+2.99",
+     "[+0.93, +5.37]",
+     "[+1.01, +5.29]",
+     "9.7e-05",
+     "–",
+     "95%"
+    ],
+    [
+     "BUSI test",
+     "+2.75",
+     "[+0.70, +4.87]",
+     "[+0.61, +4.90]",
+     "3.5e-06",
+     "–",
+     "95%"
+    ],
+    [
+     "CVC-300",
+     "+1.15",
+     "[−2.39, +4.21]",
+     "[−2.41, +4.17]",
+     "5.0e-05",
+     "[+0.53, +3.47] (moving block, 25 frames)",
+     "95%"
+    ],
+    [
+     "CVC-ColonDB",
+     "+2.65",
+     "[+0.21, +4.92]",
+     "[+0.19, +5.01]",
+     "2.7e-15",
+     "[−1.07, +6.77] (moving block, 25 frames)",
+     "95%"
+    ],
+    [
+     "ETIS-Larib",
+     "+7.83",
+     "[+4.06, +11.76]",
+     "[+4.28, +11.61]",
+     "3.9e-14",
+     "–",
+     "95%"
+    ],
+    [
+     "CVC-ClinicDB",
+     "+4.69",
+     "[+2.53, +7.42]",
+     "[+2.53, +7.49]",
+     "2.8e-06",
+     "–",
+     "95%"
+    ],
+    [
+     "STU",
+     "+2.61",
+     "[−0.35, +6.41]",
+     "[−0.83, +6.79]",
+     "4.7e-03",
+     "–",
+     "95%"
+    ],
+    [
+     "PolypGen",
+     "+5.51",
+     "[+4.28, +6.79]",
+     "[+4.25, +6.75]",
+     "2.3e-71",
+     "[+3.13, +9.70] (centre as unit)",
+     "97.5%"
+    ],
+    [
+     "BUS-BRA",
+     "+11.05",
+     "[+8.35, +13.08]",
+     "[+8.58, +12.98]",
+     "2.2e-117",
+     "–",
+     "97.5%"
+    ],
+    [
+     "BrEaST",
+     "+5.93",
+     "[+2.78, +9.26]",
+     "[+3.07, +8.93]",
+     "7.7e-11",
+     "–",
+     "97.5%"
+    ],
+    [
+     "BUS-UCLM",
+     "+9.69",
+     "[+6.56, +13.22]",
+     "[+6.19, +13.72]",
+     "5.1e-07",
+     "–",
+     "97.5%"
+    ],
+    [
+     "PH2",
+     "+2.09",
+     "–",
+     "–",
+     "3.5e-15",
+     "–",
+     "–"
+    ],
+    [
+     "MosMedData slices",
+     "+3.14",
+     "–",
+     "–",
+     "3.6e-05",
+     "–",
+     "–"
+    ]
+   ],
+   "note": "Resampling runs without pairing changed none of 92 labels over all comparisons of MAD-DINO with MADGNet, RandConv, SAM-LoRA, the controls and nnU-Net and of nnU-Net with MADGNet. The Wilcoxon test ignores the variation between runs and is unadjusted. The MosMedData difference is the mean over the 50 studies (+3.17 over slices, Table 7). Frozen DINOv2 − MADGNet over the nine sets of Table 4: −1.83 [−2.95, −0.72]. The recorded paired intervals (Tables 3 and 4) remain the primary results; the paired column here uses new unit draws."
+  },
+  {
+   "label": "Table S3.",
+   "caption": "Table S3. BrEaST and BUS-UCLM: model − MADGNet in DSC × 100 with 95% bootstrap intervals (bold where they exclude zero) and the number of runs above MADGNet.",
+   "header": [
+    "Model",
+    "BrEaST",
+    "BUS-UCLM"
+   ],
+   "rows": [
+    [
+     "MADGNet, region loss",
+     "−2.19 [−5.07, +0.30] (0/5)",
+     "−1.68 [−4.26, +0.63] (1/5)"
+    ],
+    [
+     "MADGNet + RandConv",
+     "+2.60 [−0.73, +5.67] (4/5)",
+     "+4.15 [+0.55, +8.25] (5/5)"
+    ],
+    [
+     "SAM-LoRA",
+     "+5.83 [+2.98, +8.64] (5/5)",
+     "+5.24 [+2.04, +8.72] (5/5)"
+    ],
+    [
+     "Frozen DINOv2",
+     "−2.84 [−5.95, +0.43] (1/5)",
+     "+0.40 [−3.57, +4.48] (3/5)"
+    ],
+    [
+     "DINOv2-LoRA + MADGNet decoder",
+     "+3.43 [+0.81, +5.97] (5/5)",
+     "+8.06 [+4.51, +11.85] (5/5)"
+    ],
+    [
+     "LoRA r = 8 (q, k, v)",
+     "+5.94 [+3.35, +8.59] (5/5)",
+     "+9.45 [+6.56, +12.42] (5/5)"
+    ],
+    [
+     "Full fine-tuning",
+     "+9.44 [+7.09, +11.93] (5/5)",
+     "+14.07 [+10.61, +17.90] (5/5)"
+    ],
+    [
+     "MAD-DINO",
+     "+5.93 [+2.67, +9.24]ᵃ (5/5)",
+     "+9.69 [+6.45, +13.28]ᵃ (5/5)"
+    ]
+   ],
+   "note": "ᵃ Main comparison, 97.5% intervals."
+  },
+  {
+   "label": "Table S4.",
+   "caption": "Table S4. MAD-DINO minus each added baseline and control per set: DSC × 100 with 95% bootstrap intervals (bold where they exclude zero).",
+   "header": [
+    "Set",
+    "− MADGNet + RandConv",
+    "− SAM-LoRA",
+    "− DINOv2-LoRA + MADGNet decoder",
+    "− MADGNet, region loss"
+   ],
+   "rows": [
+    [
+     "Kvasir-SEG test",
+     "+2.92 [+0.80, +5.47]",
+     "+3.04 [+0.92, +5.50]",
+     "+1.09 [+0.25, +2.27]",
+     "+3.67 [+1.64, +5.98]"
+    ],
+    [
+     "BUSI test",
+     "+1.66 [−0.38, +3.62]",
+     "−0.34 [−3.12, +2.61]",
+     "+3.54 [+1.72, +5.60]",
+     "+3.95 [+1.93, +6.00]"
+    ],
+    [
+     "CVC-300",
+     "+2.87 [−0.51, +6.58]",
+     "+0.79 [−1.76, +3.39]",
+     "−0.45 [−3.40, +1.90]",
+     "+2.57 [−0.15, +5.09]"
+    ],
+    [
+     "CVC-ColonDB",
+     "+4.25 [+1.46, +7.18]",
+     "+3.14 [+0.78, +5.42]",
+     "+3.73 [+2.35, +5.24]",
+     "+6.20 [+3.46, +9.26]"
+    ],
+    [
+     "ETIS-Larib",
+     "+8.63 [+2.00, +16.37]",
+     "+10.89 [+7.10, +14.93]",
+     "+4.88 [+2.49, +7.40]",
+     "+9.85 [+5.63, +14.40]"
+    ],
+    [
+     "CVC-ClinicDB",
+     "+3.74 [+1.72, +6.14]",
+     "+3.24 [+1.24, +5.75]",
+     "+1.88 [+1.13, +2.71]",
+     "+6.48 [+3.63, +9.96]"
+    ],
+    [
+     "STU",
+     "+0.25 [−1.56, +1.84]",
+     "−2.09 [−3.42, −1.03]",
+     "+2.52 [+1.08, +4.42]",
+     "+1.11 [−1.30, +3.81]"
+    ],
+    [
+     "PolypGen",
+     "+5.61 [+3.84, +7.52]",
+     "+8.32 [+7.11, +9.55]",
+     "+2.82 [+2.03, +3.62]",
+     "+6.58 [+5.52, +7.65]"
+    ],
+    [
+     "BUS-BRA",
+     "+6.89 [+5.07, +9.39]",
+     "+8.17 [+6.74, +9.99]",
+     "+3.03 [+2.10, +3.97]",
+     "+16.94 [+14.65, +19.09]"
+    ],
+    [
+     "BrEaST",
+     "+3.33 [+0.21, +6.46]",
+     "+0.10 [−2.44, +2.60]",
+     "+2.50 [+0.24, +4.82]",
+     "+8.12 [+5.66, +10.59]"
+    ],
+    [
+     "BUS-UCLM",
+     "+5.54 [+1.42, +9.88]",
+     "+4.45 [+1.10, +7.78]",
+     "+1.63 [−0.92, +4.17]",
+     "+11.36 [+7.97, +15.00]"
+    ]
+   ],
+   "note": "Intervals of the PolypGen and BUS-BRA rows at 95% (descriptive). Draws of the decomposition analysis (seed 20261218)."
+  },
+  {
+   "label": "Table S5.",
+   "caption": "Table S5. Secondary metrics on PolypGen and BUS-BRA (mean over images, then over five runs; descriptive).",
+   "header": [
+    "Model",
+    "IoU",
+    "Precision",
+    "Recall",
+    "HD95 (px)",
+    "Failures",
+    "Empty"
+   ],
+   "rows": [
+    [
+     "PolypGen (1,409 images)"
+    ],
+    [
+     "MADGNet",
+     "69.51",
+     "76.99",
+     "86.02",
+     "47.04",
+     "208.8",
+     "18.6"
+    ],
+    [
+     "nnU-Net",
+     "47.59",
+     "54.76",
+     "79.64",
+     "139.99",
+     "529.4",
+     "1.6"
+    ],
+    [
+     "Frozen DINOv2",
+     "68.79",
+     "81.03",
+     "81.63",
+     "48.92",
+     "215.6",
+     "37.4"
+    ],
+    [
+     "MAD-DINO",
+     "75.86",
+     "82.09",
+     "89.59",
+     "35.38",
+     "139.2",
+     "8.2"
+    ],
+    [
+     "BUS-BRA (1,874 images)"
+    ],
+    [
+     "MADGNet",
+     "58.51",
+     "65.46",
+     "84.93",
+     "48.33",
+     "351.8",
+     "6.0"
+    ],
+    [
+     "nnU-Net",
+     "65.83",
+     "73.67",
+     "85.18",
+     "35.76",
+     "245.6",
+     "19.4"
+    ],
+    [
+     "Frozen DINOv2",
+     "59.39",
+     "80.51",
+     "72.09",
+     "45.65",
+     "361.2",
+     "48.6"
+    ],
+    [
+     "MAD-DINO",
+     "71.76",
+     "80.45",
+     "88.30",
+     "25.55",
+     "146.0",
+     "31.2"
+    ]
+   ],
+   "note": "IoU, precision and recall × 100; HD95 in pixels of the 352 × 352 grid. Precision and HD95 over images with a non-empty prediction. Failures: images with DSC < 0.5 per run; Empty: images with an empty prediction per run."
+  },
+  {
+   "label": "Table S7.",
+   "caption": "Table S7. nnU-Net (100 epochs) minus MADGNet: DSC × 100 with 95% bootstrap intervals (runs paired by order; Table S2 shows that resampling runs without pairing changes no label).",
+   "header": [
+    "Evaluation set",
+    "Difference [95% CI]",
+    "Runs > 0",
+    "Reading"
+   ],
+   "rows": [
+    [
+     "Kvasir-SEG test",
+     "−2.57 [−5.78, +0.23]",
+     "0/5",
+     "n.s."
+    ],
+    [
+     "BUSI test",
+     "+0.24 [−3.00, +3.38]",
+     "3/5",
+     "n.s."
+    ],
+    [
+     "CVC-300",
+     "−1.12 [−3.35, +0.89]",
+     "1/5",
+     "n.s."
+    ],
+    [
+     "CVC-ColonDB",
+     "−1.10 [−3.42, +1.14]",
+     "2/5",
+     "n.s."
+    ],
+    [
+     "ETIS-Larib",
+     "−16.83 [−20.91, −12.77]",
+     "0/5",
+     "lower"
+    ],
+    [
+     "CVC-ClinicDB",
+     "−12.13 [−17.40, −7.55]",
+     "0/5",
+     "lower"
+    ],
+    [
+     "STU",
+     "−36.64 [−57.96, −17.34]",
+     "0/5",
+     "lower"
+    ],
+    [
+     "PolypGen",
+     "−18.96 [−20.66, −17.48]",
+     "0/5",
+     "lower"
+    ],
+    [
+     "BUS-BRA",
+     "+5.77 [+3.74, +7.60]",
+     "5/5",
+     "higher"
+    ],
+    [
+     "Mean, first 7 sets",
+     "−10.02 [−13.44, −6.90]",
+     "",
+     "lower"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "label": "Table S8.",
+   "caption": "Table S8. Ablation per evaluation set: difference from MAD-DINO (DSC × 100; bold where the 95% interval excludes zero).",
+   "header": [
+    "Set",
+    "MAD-DINO",
+    "Frozen + linear",
+    "LoRA + linear",
+    "Frozen + decoder",
+    "r = 4",
+    "r = 16",
+    "q, k, v",
+    "Full FT"
+   ],
+   "rows": [
+    [
+     "Kvasir-SEG test",
+     "93.99",
+     "−10.36",
+     "−1.39",
+     "−4.07",
+     "−0.72",
+     "−0.30",
+     "+0.06",
+     "+0.72"
+    ],
+    [
+     "CVC-300",
+     "85.75",
+     "−11.29",
+     "−1.32",
+     "−2.00",
+     "−0.01",
+     "+1.06",
+     "+0.76",
+     "+3.33"
+    ],
+    [
+     "CVC-ColonDB",
+     "76.46",
+     "−12.79",
+     "−2.16",
+     "−6.84",
+     "−0.90",
+     "+0.01",
+     "+0.90",
+     "+1.91"
+    ],
+    [
+     "ETIS-Larib",
+     "78.10",
+     "−22.00",
+     "−5.32",
+     "−9.41",
+     "−1.15",
+     "−0.49",
+     "+0.63",
+     "+1.11"
+    ],
+    [
+     "CVC-ClinicDB",
+     "87.80",
+     "−13.07",
+     "−1.79",
+     "−3.90",
+     "−0.50",
+     "−0.33",
+     "+0.20",
+     "+0.10"
+    ],
+    [
+     "BUSI test",
+     "76.52",
+     "−15.91",
+     "+0.65",
+     "−4.88",
+     "−1.42",
+     "+0.75",
+     "+0.30",
+     "+2.34"
+    ],
+    [
+     "STU",
+     "86.64",
+     "−7.63",
+     "+0.48",
+     "−9.61",
+     "−1.46",
+     "+0.24",
+     "+0.00",
+     "+0.41"
+    ]
+   ],
+   "note": ""
+  },
+  {
+   "label": "Table S9.",
+   "caption": "Table S9. Design probes against MAD-DINO: DSC difference × 100 with 95% bootstrap intervals. Native grid: 37 × 37 tokens, 314.3 instead of 129.7 GFLOPs per image.",
+   "header": [
+    "Set",
+    "Local-context LoRA − MAD-DINO",
+    "Native grid − MAD-DINO"
+   ],
+   "rows": [
+    [
+     "CVC-ColonDB",
+     "−0.27 [−1.19, +0.70]",
+     "−0.07 [−1.44, +1.45]"
+    ],
+    [
+     "ETIS-Larib",
+     "−1.71 [−3.37, −0.57]",
+     "−3.40 [−6.34, −0.96]"
+    ],
+    [
+     "STU",
+     "−0.14 [−0.69, +0.39]",
+     "+0.40 [−0.55, +1.47]"
+    ],
+    [
+     "CVC-ClinicDB",
+     "−0.53 [−1.43, +0.19]",
+     "−0.70 [−1.73, −0.02]"
+    ],
+    [
+     "CVC-300",
+     "−0.25 [−1.51, +1.10]",
+     "−1.05 [−3.06, +1.09]"
+    ],
+    [
+     "Kvasir-SEG test",
+     "−0.60 [−1.46, −0.02]",
+     "−0.55 [−1.60, +0.34]"
+    ],
+    [
+     "BUSI test",
+     "+0.47 [−0.21, +1.26]",
+     "+0.27 [−0.96, +1.74]"
+    ],
+    [
+     "Rule: mean of CVC-ColonDB, ETIS-Larib, STU (required ≥ +1.00)",
+     "−0.71",
+     "−1.02"
+    ]
+   ],
+   "note": ""
+  }
+ ]
+}

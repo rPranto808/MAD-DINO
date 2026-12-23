@@ -1,0 +1,199 @@
+{
+ "record": "Thesis/WavDisNet_Pilot_Plan.md, record 2026-11-25 (a), section 4",
+ "selection": {
+  "ETIS": {
+   "source": "Kvasir",
+   "seed": 42,
+   "run_ids": {
+    "madgnet": "Kvasir__madgnet__seed42__20261028-123820Z",
+    "dino_lora": "Kvasir__dino_lora__seed42__20261108-105242Z"
+   },
+   "images": [
+    {
+     "rule": "largest loss",
+     "rank": 1,
+     "n": 196,
+     "id": "11",
+     "delta": -0.845737
+    },
+    {
+     "rule": "p10",
+     "rank": 20,
+     "n": 196,
+     "id": "3",
+     "delta": -0.05618
+    },
+    {
+     "rule": "p50",
+     "rank": 98,
+     "n": 196,
+     "id": "54",
+     "delta": 0.0359
+    },
+    {
+     "rule": "p90",
+     "rank": 177,
+     "n": 196,
+     "id": "70",
+     "delta": 0.453125
+    }
+   ]
+  },
+  "STU": {
+   "source": "BUSI",
+   "seed": 42,
+   "run_ids": {
+    "madgnet": "BUSI__madgnet__seed42__20261028-164724Z",
+    "dino_lora": "BUSI__dino_lora__seed42__20261108-115242Z"
+   },
+   "images": [
+    {
+     "rule": "largest loss",
+     "rank": 1,
+     "n": 42,
+     "id": "15",
+     "delta": -0.175972
+    },
+    {
+     "rule": "p10",
+     "rank": 5,
+     "n": 42,
+     "id": "20",
+     "delta": -0.032012
+    },
+    {
+     "rule": "p50",
+     "rank": 21,
+     "n": 42,
+     "id": "12",
+     "delta": 1.9e-05
+    },
+    {
+     "rule": "p90",
+     "rank": 38,
+     "n": 42,
+     "id": "29",
+     "delta": 0.287941
+    }
+   ]
+  },
+  "PH2": {
+   "source": "ISIC2018",
+   "seed": 42,
+   "run_ids": {
+    "madgnet": "ISIC2018__madgnet__seed42__20261118-212924Z",
+    "dino_lora": "ISIC2018__dino_lora__seed42__20261119-104431Z"
+   },
+   "images": [
+    {
+     "rule": "largest loss",
+     "rank": 1,
+     "n": 200,
+     "id": "IMD424",
+     "delta": -0.317299
+    },
+    {
+     "rule": "p10",
+     "rank": 20,
+     "n": 200,
+     "id": "IMD157",
+     "delta": -0.026997
+    },
+    {
+     "rule": "p50",
+     "rank": 100,
+     "n": 200,
+     "id": "IMD017",
+     "delta": 0.011628
+    },
+    {
+     "rule": "p90",
+     "rank": 180,
+     "n": 200,
+     "id": "IMD138",
+     "delta": 0.056336
+    }
+   ]
+  },
+  "RIM-ONE DL": {
+   "source": "REFUGE",
+   "seed": 42,
+   "run_ids": {
+    "madgnet/OD": "REFUGE-OD__madgnet__seed42__20261120-181005Z",
+    "madgnet/OC": "REFUGE-OC__madgnet__seed42__20261120-181005Z",
+    "dino_lora/OD": "REFUGE-OD__dino_lora__seed42__20261120-225341Z",
+    "dino_lora/OC": "REFUGE-OC__dino_lora__seed42__20261120-225041Z"
+   },
+   "images": [
+    {
+     "rule": "largest loss",
+     "rank": 1,
+     "n": 485,
+     "id": "r3_N-38-R_left_half",
+     "delta": -0.476564
+    },
+    {
+     "rule": "p10",
+     "rank": 49,
+     "n": 485,
+     "id": "r2_Im408",
+     "delta": 0.0
+    },
+    {
+     "rule": "p50",
+     "rank": 243,
+     "n": 485,
+     "id": "r1_Im117",
+     "delta": 0.238231
+    },
+    {
+     "rule": "p90",
+     "rank": 437,
+     "n": 485,
+     "id": "r2_Im356",
+     "delta": 0.566585
+    }
+   ]
+  },
+  "Drishti-GS1": {
+   "source": "REFUGE",
+   "seed": 42,
+   "run_ids": {
+    "madgnet/OD": "REFUGE-OD__madgnet__seed42__20261120-181005Z",
+    "madgnet/OC": "REFUGE-OC__madgnet__seed42__20261120-181005Z",
+    "dino_lora/OD": "REFUGE-OD__dino_lora__seed42__20261120-225341Z",
+    "dino_lora/OC": "REFUGE-OC__dino_lora__seed42__20261120-225041Z"
+   },
+   "images": [
+    {
+     "rule": "largest loss",
+     "rank": 1,
+     "n": 101,
+     "id": "drishtiGS_020",
+     "delta": -0.128467
+    },
+    {
+     "rule": "p10",
+     "rank": 11,
+     "n": 101,
+     "id": "drishtiGS_055",
+     "delta": -0.075011
+    },
+    {
+     "rule": "p50",
+     "rank": 51,
+     "n": 101,
+     "id": "drishtiGS_034",
+     "delta": -0.022611
+    },
+    {
+     "rule": "p90",
+     "rank": 91,
+     "n": 101,
+     "id": "drishtiGS_031",
+     "delta": 0.037565
+    }
+   ]
+  }
+ }
+}

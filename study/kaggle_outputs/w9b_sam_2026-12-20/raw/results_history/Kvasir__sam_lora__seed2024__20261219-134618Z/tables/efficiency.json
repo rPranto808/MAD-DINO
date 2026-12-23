@@ -1,0 +1,15 @@
+{
+ "model_variant": "sam_lora",
+ "model_name": "sam_lora",
+ "gpu": "Tesla T4",
+ "input_size": 352,
+ "params_M": 94.030384,
+ "trainable_M": 4.353508,
+ "inference_params_M": 94.030384,
+ "note": "WBU/DSU/MixStyle are training-only: identical inference cost to their host",
+ "GFLOPs_inference": 102.784294912,
+ "latency_ms_median": 63.956424499792774,
+ "latency_ms_p90": 70.61187759991299,
+ "peak_infer_mem_MB": 565.484375,
+ "latency_protocol": "batch 1, AMP, 20 warm-up + 100 timed runs"
+}

@@ -1,0 +1,195 @@
+BUSBRA: 1875 records | manifest 3754 files, 0 mismatched
+hashing 10294 reference images ...
+{
+ "set": "BUSBRA",
+ "raw_root": "E:/Projects/Frequency Adaptive & SSL/BUSBRA/BUSBRA",
+ "created_utc": "2026-10-27T08:45:48Z",
+ "records": 1875,
+ "units": 1064,
+ "groups": {
+  "GE Logiq 5 @10-12MHz": 809,
+  "GE Logiq 7 @10-14MHz": 902,
+  "Toshiba Aplio 300 @12-14 MHz": 139,
+  "U-Systems @10-14MHz": 25
+ },
+ "manifest": {
+  "file": "E:\\Projects\\WavDisNet\\Thesis\\analysis\\locked_sets\\BUSBRA_sha256_2026-10-27.txt",
+  "files": 3754,
+  "mismatched": []
+ },
+ "correspondence": {
+  "readable_images": 1875,
+  "readable_masks": 1875,
+  "size_mismatch": 0,
+  "bbox_iou_median": 0.9802989130434783,
+  "bbox_iou_lt05": 1,
+  "bbox_iou_lt09": 1,
+  "bbox_format_confirmed": true
+ },
+ "annotation": {
+  "binary_masks": 1875,
+  "nonbinary_masks": 0,
+  "max_nonbinary_frac": 0.0,
+  "empty_masks": 0,
+  "components_hist": {
+   "1": 1872,
+   "2": 3
+  },
+  "fg_frac_median": 0.06217889349256642,
+  "fg_frac_min": 0.0060902936689549965,
+  "fg_frac_max": 0.5753866551849042
+ },
+ "images": {
+  "modes": {
+   "L": 1875
+  },
+  "rgb_but_grey": 0,
+  "width_range": [
+   240,
+   579
+  ],
+  "height_range": [
+   268,
+   478
+  ]
+ },
+ "preprocessing": "grey (L) replicated to 3 channels; 352 x 352 bilinear; mask 352 bilinear, >= 128 (pipeline _prep); several lesions = one mask image (merged by construction)",
+ "near_duplicates": {
+  "rule": "E5: pixel-identical or Hamming <= 4 (16x16 aHash at 352 px)",
+  "per_reference_set": {
+   "Kvasir": {
+    "n_reference": 1000,
+    "min_hamming": 26,
+    "max_thumb_corr": 0.7795,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-ClinicDB": {
+    "n_reference": 612,
+    "min_hamming": 46,
+    "max_thumb_corr": 0.7253,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "COVID19": {
+    "n_reference": 1277,
+    "min_hamming": 50,
+    "max_thumb_corr": 0.6911,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "BUSI": {
+    "n_reference": 647,
+    "min_hamming": 6,
+    "max_thumb_corr": 0.9393,
+    "hamming_le4": 0,
+    "hamming_le8": 5,
+    "hamming_le12_corr095": 0
+   },
+   "DSB2018": {
+    "n_reference": 670,
+    "min_hamming": 20,
+    "max_thumb_corr": 0.7344,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "ISIC2018": {
+    "n_reference": 2594,
+    "min_hamming": 20,
+    "max_thumb_corr": 0.8604,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "PH2": {
+    "n_reference": 200,
+    "min_hamming": 38,
+    "max_thumb_corr": 0.7809,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "COVID19_2": {
+    "n_reference": 2534,
+    "min_hamming": 22,
+    "max_thumb_corr": 0.8206,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "STU": {
+    "n_reference": 42,
+    "min_hamming": 22,
+    "max_thumb_corr": 0.8745,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "MoNuSeg2018": {
+    "n_reference": 82,
+    "min_hamming": 48,
+    "max_thumb_corr": 0.652,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-300": {
+    "n_reference": 60,
+    "min_hamming": 48,
+    "max_thumb_corr": 0.6378,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "CVC-ColonDB": {
+    "n_reference": 380,
+    "min_hamming": 42,
+    "max_thumb_corr": 0.7318,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   },
+   "ETIS": {
+    "n_reference": 196,
+    "min_hamming": 24,
+    "max_thumb_corr": 0.7733,
+    "hamming_le4": 0,
+    "hamming_le8": 0,
+    "hamming_le12_corr095": 0
+   }
+  },
+  "excluded_E5": 0,
+  "reference_images": 10294
+ },
+ "within_set_identical": {
+  "groups": 0,
+  "cross_unit_groups": 0,
+  "examples": []
+ },
+ "exclusions": {
+  "total": 1,
+  "by_rule": {
+   "E1": 0,
+   "E2": 0,
+   "E3": 0,
+   "E4": 0,
+   "E5": 0,
+   "E6": 1
+  }
+ },
+ "kept": {
+  "images": 1874,
+  "units": 1063
+ },
+ "seconds": 401.8,
+ "prepared": {
+  "folder": "D:/WavDisNet_locked_sets/BUSBRA_locked",
+  "test_txt_sha256": "6b24fed0b22ae938635adef85947d3bd2c7d43292270eb3f9b47ec001bc41b19",
+  "units_csv_sha256": "52dbcdfb305f59573cc385b470e499b59264223453fe6f8a8c69e560338c492d",
+  "files": 3751
+ }
+}

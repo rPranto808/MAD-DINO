@@ -1,0 +1,118 @@
+W-E RULES (Amendment W; Amendment W3 section 7; records 2026-11-08 o, p). Values DSC x 100. Every result is reported.
+Integrity: W-E evaluations per arm PolypGen: {'MADGNet': 5, 'B1': 5, 'W1': 5, 'W2': 5, 'W3': 5, 'W3-': 5} | BUS-BRA: {'MADGNet': 5, 'B1': 5, 'W1': 5, 'W2': 5, 'W3': 5, 'W3-': 5}
+    other evaluations on the locked sets (not used): {'PolypGen': [], 'BUS-BRA': []}
+P3 environment check (|W-E - P3| dataset DSC <= 0.0001 per checkpoint, same run): PASS | max |diff| 0.00e+00, max per-image |diff| 0.00e+00 (20 checkpoints)
+Failure detection PolypGen: DONE | 30 / 30 checkpoints | transform checks OK
+Failure detection BUS-BRA: DONE | 30 / 30 checkpoints | transform checks OK
+Bootstrap: 10000 draws, default_rng(20261108); units PolypGen 1409/1409, BUS-BRA 1063/1874, CVC-ColonDB 380/380, ETIS 196/196, STU 42/42, Kvasir 100/100, BUSI 135/161, CVC-300 60/60, CVC-ClinicDB-dev 29/612
+== values for MADGNet / B1 on the locked sets: P3 per-image files (primary) ==
+R1 (primary): W2 - MADGNet over U = PolypGen, BUS-BRA, CVC-ColonDB, ETIS, STU
+    PolypGen          Delta  -0.33 [ -1.52,  +0.83] (95 %)  -   per seed -0.33 +0.30 -1.64 -0.91 +0.93
+    BUS-BRA           Delta  -0.80 [ -3.25,  +2.03] (95 %)  -   per seed -3.42 -2.90 -0.97 -0.68 +3.95
+    CVC-ColonDB       Delta  -2.39 [ -4.61,  -0.26] (95 %)  decrease (CI < 0)   per seed -1.68 -2.45 -3.23 -3.73 -0.85
+    ETIS              Delta  -1.14 [ -5.51,  +3.19] (95 %)  -   per seed -2.22 +1.47 -4.14 -4.91 +4.09
+    STU               Delta  -2.25 [ -7.27,  +2.68] (95 %)  -   per seed +3.23 -2.83 -6.71 -4.53 -0.42
+    macro over 5: Delta  -1.38 [ -2.99,  +0.25] (95 %)
+    => R1 NOT CONFIRMED (improves on 0 / 5 targets; CONFIRMED needs the macro CI > 0 and >= 3 / 5)
+R2: W2 - W1 over U
+    PolypGen          Delta  +0.32 [ -0.11,  +0.66] (95 %)  -   per seed -0.36 +0.67 +0.42 +0.51 +0.36
+    BUS-BRA           Delta  -1.09 [ -3.08,  +0.77] (95 %)  -   per seed -0.09 -4.36 -0.14 -2.52 +1.67
+    CVC-ColonDB       Delta  +1.80 [ +1.04,  +2.67] (95 %)  improves   per seed +1.80 +2.43 +1.07 +1.79 +1.92
+    ETIS              Delta  +0.43 [ -1.10,  +1.72] (95 %)  -   per seed -2.11 +1.11 +1.14 +0.63 +1.39
+    STU               Delta  +4.76 [ +3.25,  +6.35] (95 %)  improves   per seed +5.87 +5.02 +4.26 +4.34 +4.30
+    macro over 5: Delta  +1.25 [ +0.61,  +1.83] (95 %)
+    => R2 HOLDS: the B1 augmentation adds value on the foundation host
+R3 (reported): W1 - MADGNet (host effect) over U
+    PolypGen          Delta  -0.65 [ -1.89,  +0.55] (95 %)  -   per seed +0.03 -0.37 -2.06 -1.42 +0.57
+    BUS-BRA           Delta  +0.29 [ -1.97,  +2.36] (95 %)  -   per seed -3.33 +1.47 -0.83 +1.84 +2.29
+    CVC-ColonDB       Delta  -4.19 [ -6.46,  -1.94] (95 %)  decrease (CI < 0)   per seed -3.47 -4.88 -4.30 -5.53 -2.78
+    ETIS              Delta  -1.58 [ -5.94,  +2.76] (95 %)  -   per seed -0.11 +0.36 -5.29 -5.54 +2.70
+    STU               Delta  -7.01 [-12.14,  -1.92] (95 %)  decrease (CI < 0)   per seed -2.64 -7.85 -10.96 -8.86 -4.71
+    macro over 5: Delta  -2.63 [ -4.25,  -1.04] (95 %)
+    => R1 label applied: NOT CONFIRMED (macro CI below 0: a significant decrease) (improves on 0 / 5)
+R3 (reported): W2 - B1 over U
+    PolypGen          Delta  +0.00 [ -1.29,  +1.45] (95 %)  -   per seed +2.40 -0.52 -0.04 -0.61 -1.22
+    BUS-BRA           Delta  -5.52 [ -9.07,  -2.69] (95 %)  decrease (CI < 0)   per seed -2.34 -11.91 -4.99 -5.40 -2.94
+    CVC-ColonDB       Delta  -2.16 [ -4.25,  +0.00] (95 %)  -   per seed -0.29 -3.64 -2.96 -0.80 -3.13
+    ETIS              Delta  -2.64 [ -6.68,  +2.09] (95 %)  -   per seed +4.46 -3.95 -4.19 -5.62 -3.88
+    STU               Delta  -4.49 [ -8.45,  -1.45] (95 %)  decrease (CI < 0)   per seed -5.10 -4.39 -4.00 -4.15 -4.82
+    macro over 5: Delta  -2.96 [ -4.45,  -1.34] (95 %)
+    => R1 label applied: NOT CONFIRMED (macro CI below 0: a significant decrease) (improves on 0 / 5)
+R4 (reported, no claim): W2 - MADGNet
+    DSC  Kvasir             -1.04 [ -3.21,  +1.25]
+    DSC  BUSI               -1.59 [ -3.68,  +0.48]
+    DSC  CVC-300            -1.92 [ -5.15,  +1.47]
+    DSC  CVC-ClinicDB-dev   +1.29 [ -0.84,  +3.78]
+    IoU  PolypGen           -0.58 [ -1.69,  +0.53]
+    IoU  BUS-BRA            +0.32 [ -1.97,  +3.11]
+    IoU  CVC-ColonDB        -2.42 [ -4.45,  -0.42]
+    IoU  ETIS               -0.94 [ -5.19,  +3.24]
+    IoU  STU                -2.75 [ -8.14,  +2.81]
+    IoU  Kvasir             -1.85 [ -4.63,  +1.00]
+    IoU  BUSI               -1.83 [ -4.07,  +0.36]
+    IoU  CVC-300            -2.58 [ -6.21,  +1.39]
+    IoU  CVC-ClinicDB-dev   +1.35 [ -0.94,  +3.94]
+    HD95 PolypGen           +3.22 px (point only; NaN images cand / ref [162, 93])
+    HD95 BUS-BRA            -9.74 px (point only; NaN images cand / ref [385, 30])
+    HD95 CVC-ColonDB        +0.78 px (point only; NaN images cand / ref [106, 39])
+    HD95 ETIS               -1.73 px (point only; NaN images cand / ref [81, 52])
+    HD95 STU                +4.87 px (point only; NaN images cand / ref [0, 0])
+    HD95 Kvasir             +7.20 px (point only; NaN images cand / ref [0, 0])
+    HD95 BUSI               +6.51 px (point only; NaN images cand / ref [8, 2])
+    HD95 CVC-300           +32.07 px (point only; NaN images cand / ref [0, 0])
+    HD95 CVC-ClinicDB-dev   +0.40 px (point only; NaN images cand / ref [24, 31])
+P1: W3 - MADGNet over PolypGen + BUS-BRA (97.5 % CI)
+    PolypGen          Delta  +5.38 [ +3.85,  +6.92] (97.5 %)  improves   per seed +6.32 +6.05 +4.01 +3.94 +6.57
+    BUS-BRA           Delta +11.85 [ +8.76, +14.16] (97.5 %)  improves   per seed +6.77 +13.70 +12.40 +14.05 +12.33
+    macro over 2: Delta  +8.61 [ +6.86, +10.05] (97.5 %)
+    => P1 CONFIRMED (CONFIRMED needs the macro CI > 0 and both Delta > 0)
+P2: W3 - W3- over PolypGen + BUS-BRA (97.5 % CI)
+    PolypGen          Delta  -0.13 [ -0.95,  +0.60] (97.5 %)  -   per seed +0.25 +0.75 -0.38 -1.30 +0.02
+    BUS-BRA           Delta  +0.80 [ -0.06,  +1.77] (97.5 %)  -   per seed -0.01 +1.43 -0.08 +2.03 +0.60
+    macro over 2: Delta  +0.33 [ -0.28,  +0.94] (97.5 %)
+    => P2 does not hold
+Secondary (Holm over the 4 comparisons; two-sided bootstrap p; "improves" iff Delta > 0 and Holm p < 0.05):
+    W3 - B1    PolypGen  Delta  +5.71 [ +4.21,  +7.62] p 0.0000 Holm 0.0000 -> improves
+    W3 - B1    BUS-BRA   Delta  +7.14 [ +5.39,  +8.87] p 0.0000 Holm 0.0000 -> improves
+    W3 - W2    PolypGen  Delta  +5.71 [ +4.71,  +6.73] p 0.0000 Holm 0.0000 -> improves
+    W3 - W2    BUS-BRA   Delta +12.65 [ +9.74, +15.49] p 0.0000 Holm 0.0000 -> improves
+    W3 - MADGNet IoU PolypGen +5.91 [ +4.42,  +7.36] | BUS-BRA +13.86 [+11.32, +16.02] ; HD95 PolypGen -11.41 px | BUS-BRA -23.76 px
+    W3 - B1      IoU PolypGen +6.56 [ +4.89,  +8.71] | BUS-BRA +9.11 [ +7.02, +11.22] ; HD95 PolypGen -13.13 px | BUS-BRA -15.70 px
+    W3 - W2      IoU PolypGen +6.50 [ +5.41,  +7.61] | BUS-BRA +13.55 [+10.56, +16.40] ; HD95 PolypGen -14.62 px | BUS-BRA -14.03 px
+Dataset DSC x 100, mean (SD) over the 5 seeds (descriptive):
+                             MADGNet             B1             W1             W2             W3            W3-
+    PolypGen            77.43 (0.76)   77.10 (1.77)   76.78 (0.34)   77.10 (0.46)   82.81 (0.69)   82.94 (0.17)
+    BUS-BRA             69.85 (2.22)   74.56 (2.10)   70.13 (1.49)   69.05 (2.93)   81.70 (1.10)   80.90 (0.36)
+    CVC-ColonDB         73.81 (1.12)   73.59 (1.29)   69.62 (0.57)   71.42 (0.51)   78.32 (0.46)   76.46 (1.13)
+    ETIS                70.27 (3.07)   71.77 (5.26)   68.69 (0.86)   69.13 (1.60)   78.15 (1.30)   78.10 (0.67)
+    STU                 84.03 (3.77)   86.28 (0.79)   77.03 (0.89)   81.78 (0.58)   87.18 (0.25)   86.64 (0.67)
+    Kvasir              91.01 (0.90)   90.85 (0.36)   89.92 (0.31)   89.97 (0.31)   93.67 (0.38)   93.99 (0.36)
+    BUSI                73.77 (0.52)   75.01 (0.74)   71.64 (0.14)   72.19 (0.11)   77.19 (0.27)   76.52 (0.60)
+    CVC-300             84.60 (0.97)   83.44 (2.00)   83.75 (1.06)   82.68 (1.18)   85.85 (0.51)   85.75 (0.63)
+    CVC-ClinicDB-dev    83.10 (1.35)   83.17 (1.73)   83.89 (0.24)   84.39 (0.77)   87.61 (0.50)   87.80 (0.10)
+Failure detection (failure = DSC < 0.5; Q1 / Q2 primary arm W2 on PolypGen and BUS-BRA; the other arms reported):
+    PolypGen  MADGNet failures 208.8 / 1409 | AUROC band 0.732 [0.672, 0.789] flip 0.703 [0.644, 0.765] conf 0.806 [0.775, 0.838] | band - flip +0.029 [+0.013, +0.045] | Q1 YES Q2 YES
+                      risk-coverage 80%: band 82.33 vs all 77.43 (+4.90); flip +4.89; conf +6.05 | FD DSC vs W-E DSC max |diff| 3.31e-08
+    PolypGen  B1      failures 219.6 / 1409 | AUROC band 0.638 [0.581, 0.692] flip 0.651 [0.597, 0.702] conf 0.742 [0.610, 0.852] | band - flip -0.013 [-0.026, -0.001] | Q1 YES Q2 no
+                      risk-coverage 80%: band 80.21 vs all 77.10 (+3.11); flip +3.35; conf +4.78 | FD DSC vs W-E DSC max |diff| 3.28e-08
+    PolypGen  W1      failures 215.6 / 1409 | AUROC band 0.936 [0.919, 0.951] flip 0.932 [0.913, 0.948] conf 0.626 [0.579, 0.672] | band - flip +0.004 [-0.002, +0.010] | Q1 YES Q2 no
+                      risk-coverage 80%: band 86.37 vs all 76.78 (+9.59); flip +9.51; conf +2.89 | FD DSC vs W-E DSC max |diff| 3.15e-08
+    PolypGen  W2      failures 212.8 / 1409 | AUROC band 0.912 [0.887, 0.933] flip 0.914 [0.889, 0.936] conf 0.661 [0.614, 0.706] | band - flip -0.002 [-0.007, +0.004] | Q1 YES Q2 no  <- primary
+                      risk-coverage 80%: band 85.70 vs all 77.10 (+8.60); flip +8.86; conf +3.01 | FD DSC vs W-E DSC max |diff| 3.19e-08
+    PolypGen  W3      failures 135.6 / 1409 | AUROC band 0.858 [0.822, 0.892] flip 0.851 [0.814, 0.885] conf 0.780 [0.738, 0.819] | band - flip +0.007 [-0.006, +0.021] | Q1 YES Q2 no
+                      risk-coverage 80%: band 88.96 vs all 82.81 (+6.16); flip +6.16; conf +3.63 | FD DSC vs W-E DSC max |diff| 3.65e-08
+    PolypGen  W3-     failures 139.2 / 1409 | AUROC band 0.872 [0.841, 0.900] flip 0.860 [0.827, 0.892] conf 0.761 [0.720, 0.800] | band - flip +0.011 [-0.005, +0.029] | Q1 YES Q2 no
+                      risk-coverage 80%: band 89.45 vs all 82.94 (+6.52); flip +6.52; conf +3.54 | FD DSC vs W-E DSC max |diff| 5.13e-08
+    BUS-BRA   MADGNet failures 351.8 / 1874 | AUROC band 0.744 [0.695, 0.787] flip 0.691 [0.602, 0.770] conf 0.674 [0.622, 0.730] | band - flip +0.053 [+0.008, +0.102] | Q1 YES Q2 YES
+                      risk-coverage 80%: band 74.57 vs all 69.85 (+4.73); flip +4.49; conf +2.13 | FD DSC vs W-E DSC max |diff| 3.07e-08
+    BUS-BRA   B1      failures 241.0 / 1874 | AUROC band 0.618 [0.558, 0.681] flip 0.603 [0.536, 0.673] conf 0.800 [0.730, 0.851] | band - flip +0.015 [-0.001, +0.034] | Q1 YES Q2 no
+                      risk-coverage 80%: band 75.82 vs all 74.56 (+1.25); flip +1.17; conf +4.30 | FD DSC vs W-E DSC max |diff| 3.05e-08
+    BUS-BRA   W1      failures 361.2 / 1874 | AUROC band 0.926 [0.906, 0.944] flip 0.930 [0.912, 0.946] conf 0.513 [0.461, 0.567] | band - flip -0.005 [-0.010, +0.000] | Q1 YES Q2 no
+                      risk-coverage 80%: band 79.14 vs all 70.13 (+9.00); flip +9.33; conf +1.48 | FD DSC vs W-E DSC max |diff| 3.06e-08
+    BUS-BRA   W2      failures 393.6 / 1874 | AUROC band 0.958 [0.947, 0.967] flip 0.955 [0.944, 0.965] conf 0.475 [0.436, 0.516] | band - flip +0.003 [-0.001, +0.006] | Q1 YES Q2 no  <- primary
+                      risk-coverage 80%: band 79.95 vs all 69.05 (+10.90); flip +10.94; conf +0.87 | FD DSC vs W-E DSC max |diff| 3.11e-08
+    BUS-BRA   W3      failures 122.4 / 1874 | AUROC band 0.868 [0.825, 0.906] flip 0.875 [0.834, 0.913] conf 0.740 [0.694, 0.783] | band - flip -0.008 [-0.015, -0.001] | Q1 YES Q2 no
+                      risk-coverage 80%: band 86.04 vs all 81.70 (+4.34); flip +4.47; conf +2.84 | FD DSC vs W-E DSC max |diff| 3.02e-08
+    BUS-BRA   W3-     failures 146.0 / 1874 | AUROC band 0.897 [0.848, 0.939] flip 0.900 [0.851, 0.941] conf 0.677 [0.625, 0.730] | band - flip -0.003 [-0.010, +0.004] | Q1 YES Q2 no
+                      risk-coverage 80%: band 86.48 vs all 80.90 (+5.58); flip +5.57; conf +2.62 | FD DSC vs W-E DSC max |diff| 3.07e-08
+Disclosures (fixed in Amendment W3 section 7): this is the second use of the locked sets (the first: P3, 2026-11-03, B1 / MADGNet); W3 was selected on development sets that had already guided decisions; the direction (a foundation-model host) was chosen after the P3 and W-S1 results; W was run before a recorded supervisor approval; LoRA on DINOv2 for polyp segmentation is prior art (PolypDINO).

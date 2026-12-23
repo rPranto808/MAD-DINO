@@ -1,0 +1,82 @@
+{
+ "model": "nnU-Net v2 (2d)",
+ "session": 2,
+ "repeat": 2,
+ "trainer": "nnUNetTrainer_100epochs",
+ "epochs": 100,
+ "versions": {
+  "nnunetv2": "2.8.1",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "cuda_available": true,
+  "gpus": 2,
+  "numpy": "2.1.3",
+  "dynamic_network_architectures": "0.4.4",
+  "nnunet_python": "/usr/bin/python3",
+  "notebook_python": "/usr/bin/python3",
+  "python": "3.13.16",
+  "pipeline_sha256": "28613db3006e6c4798ef82e0a7e67b66c1c53b0c916f2ca3cb59cfbd81b5cb8e"
+ },
+ "plans": {
+  "patch_size": [
+   512,
+   640
+  ],
+  "batch_size": 10,
+  "spacing": [
+   1.0,
+   1.0
+  ],
+  "normalization": [
+   "ZScoreNormalization",
+   "ZScoreNormalization",
+   "ZScoreNormalization"
+  ],
+  "sha256": "85b5b21310bb2fe980dc6d0f1ab1fc8be9720391baf572e76e54a02eddac4c39"
+ },
+ "training": {
+  "exit": 0,
+  "hours": 4.335499502420426
+ },
+ "prediction": {
+  "BUSI": {
+   "exit": 0,
+   "minutes": 1.7,
+   "npz": 161,
+   "expected": 161
+  },
+  "STU": {
+   "exit": 0,
+   "minutes": 0.8,
+   "npz": 42,
+   "expected": 42
+  },
+  "BUS-BRA": {
+   "exit": 0,
+   "minutes": 10.4,
+   "npz": 1874,
+   "expected": 1874
+  }
+ },
+ "checkpoint": "checkpoint_final (nnU-Net default)",
+ "gpu": 1,
+ "source": "BUSI",
+ "evaluated": {
+  "BUSI": {
+   "images": 161,
+   "seconds": 15.3
+  },
+  "STU": {
+   "images": 42,
+   "seconds": 2.7
+  },
+  "BUS-BRA": {
+   "images": 1874,
+   "seconds": 153.0
+  }
+ },
+ "image_size": 352,
+ "resize": "PIL mode F bilinear, native -> 352 x 352, clipped to [0, 1]",
+ "threshold": 0.5,
+ "ground_truth": "pipeline cache (PIL bilinear to 352 px, >= 128)"
+}

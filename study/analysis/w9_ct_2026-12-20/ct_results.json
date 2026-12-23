@@ -1,0 +1,340 @@
+{
+ "rules": "records 2026-12-18 b (Part CT), 2026-12-20 b",
+ "engine": "49f14daf32d53251",
+ "draws": 10000,
+ "rng": "default_rng(20261218)",
+ "units": {
+  "C2-MosMed": 50,
+  "C2-overlap": 19,
+  "COVID19-test": 4
+ },
+ "images": {
+  "C2-MosMed": 728,
+  "C2-overlap": 1806,
+  "COVID19-test": 191
+ },
+ "C2-MosMed DSC": {
+  "target": "C2-MosMed",
+  "delta": 3.1715544588130964,
+  "per_seed": [
+   0.8130644698617459,
+   2.7325338656071354,
+   -0.9287645147537091,
+   2.985660693306899,
+   10.25527778004341
+  ],
+  "cand_mean": 45.4109295923713,
+  "ref_mean": 42.239375133558205,
+  "ci": [
+   -0.10471687893736775,
+   7.246711782744923
+  ],
+  "level": 95,
+  "improves": false,
+  "decrease": false,
+  "p_two_sided": 0.0584,
+  "label": "no reliable difference",
+  "role": "CT-P1 (secondary)"
+ },
+ "C2-MosMed IoU": {
+  "target": "C2-MosMed",
+  "delta": 2.8626058304253035,
+  "per_seed": [
+   0.4666573086193322,
+   2.96969796593669,
+   -0.6657847517245156,
+   3.207840281348712,
+   8.334618347946298
+  ],
+  "cand_mean": 33.818547141555804,
+  "ref_mean": 30.9559413111305,
+  "ci": [
+   0.10303841438697806,
+   6.084701685142231
+  ],
+  "level": 95,
+  "improves": true,
+  "decrease": false,
+  "p_two_sided": 0.0408,
+  "label": "MAD-DINO better",
+  "role": "descriptive"
+ },
+ "C2-overlap DSC": {
+  "target": "C2-overlap",
+  "delta": 5.419768126935291,
+  "per_seed": [
+   2.7339077477247007,
+   2.2180565037016993,
+   0.9083934662201725,
+   0.7478693827591872,
+   20.490613534270697
+  ],
+  "cand_mean": 66.21307146817011,
+  "ref_mean": 60.793303341234804,
+  "ci": [
+   0.010409080954377864,
+   13.697272011170714
+  ],
+  "level": 95,
+  "improves": true,
+  "decrease": false,
+  "p_two_sided": 0.0492,
+  "label": "MAD-DINO better",
+  "role": "descriptive"
+ },
+ "COVID19-test DSC": {
+  "target": "COVID19-test",
+  "delta": 1.7902241428993086,
+  "per_seed": [
+   -0.024666963415508576,
+   6.775255286521006,
+   -0.13237080819208663,
+   2.1311384075951576,
+   0.2017647919879757
+  ],
+  "cand_mean": 81.73423655930615,
+  "ref_mean": 79.94401241640684,
+  "ci": [
+   -0.40519421048633164,
+   4.486447460748534
+  ],
+  "level": 95,
+  "improves": false,
+  "decrease": false,
+  "p_two_sided": 0.1378,
+  "label": "no reliable difference",
+  "role": "descriptive"
+ },
+ "per_run": {
+  "C2-MosMed": {
+   "MADGNet": {
+    "42": {
+     "mean_dsc": 45.085307872979,
+     "empty_pred": 67,
+     "dsc_lt_0_1": 153,
+     "recall": NaN
+    },
+    "1234": {
+     "mean_dsc": 41.62860224291959,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 178,
+     "recall": NaN
+    },
+    "2024": {
+     "mean_dsc": 46.06014032264149,
+     "empty_pred": 84,
+     "dsc_lt_0_1": 154,
+     "recall": NaN
+    },
+    "3407": {
+     "mean_dsc": 42.55515023075433,
+     "empty_pred": 51,
+     "dsc_lt_0_1": 150,
+     "recall": NaN
+    },
+    "777": {
+     "mean_dsc": 35.867674998496646,
+     "empty_pred": 44,
+     "dsc_lt_0_1": 202,
+     "recall": NaN
+    }
+   },
+   "MAD-DINO": {
+    "42": {
+     "mean_dsc": 45.89837234284075,
+     "empty_pred": 79,
+     "dsc_lt_0_1": 146,
+     "recall": NaN
+    },
+    "1234": {
+     "mean_dsc": 44.36113610852673,
+     "empty_pred": 128,
+     "dsc_lt_0_1": 180,
+     "recall": NaN
+    },
+    "2024": {
+     "mean_dsc": 45.13137580788779,
+     "empty_pred": 136,
+     "dsc_lt_0_1": 171,
+     "recall": NaN
+    },
+    "3407": {
+     "mean_dsc": 45.54081092406123,
+     "empty_pred": 114,
+     "dsc_lt_0_1": 164,
+     "recall": NaN
+    },
+    "777": {
+     "mean_dsc": 46.122952778540046,
+     "empty_pred": 92,
+     "dsc_lt_0_1": 131,
+     "recall": NaN
+    }
+   }
+  },
+  "C2-overlap": {
+   "MADGNet": {
+    "42": {
+     "mean_dsc": 65.26694910981786,
+     "empty_pred": 77,
+     "dsc_lt_0_1": 186,
+     "recall": NaN
+    },
+    "1234": {
+     "mean_dsc": 62.02558806857663,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 143,
+     "recall": NaN
+    },
+    "2024": {
+     "mean_dsc": 64.71470734984551,
+     "empty_pred": 69,
+     "dsc_lt_0_1": 188,
+     "recall": NaN
+    },
+    "3407": {
+     "mean_dsc": 65.27389115780272,
+     "empty_pred": 26,
+     "dsc_lt_0_1": 107,
+     "recall": NaN
+    },
+    "777": {
+     "mean_dsc": 46.685381020131345,
+     "empty_pred": 30,
+     "dsc_lt_0_1": 343,
+     "recall": NaN
+    }
+   },
+   "MAD-DINO": {
+    "42": {
+     "mean_dsc": 68.00085685754256,
+     "empty_pred": 22,
+     "dsc_lt_0_1": 101,
+     "recall": NaN
+    },
+    "1234": {
+     "mean_dsc": 64.24364457227834,
+     "empty_pred": 21,
+     "dsc_lt_0_1": 149,
+     "recall": NaN
+    },
+    "2024": {
+     "mean_dsc": 65.62310081606567,
+     "empty_pred": 81,
+     "dsc_lt_0_1": 195,
+     "recall": NaN
+    },
+    "3407": {
+     "mean_dsc": 66.02176054056189,
+     "empty_pred": 22,
+     "dsc_lt_0_1": 144,
+     "recall": NaN
+    },
+    "777": {
+     "mean_dsc": 67.17599455440205,
+     "empty_pred": 17,
+     "dsc_lt_0_1": 100,
+     "recall": NaN
+    }
+   }
+  },
+  "COVID19-test": {
+   "MADGNet": {
+    "42": {
+     "mean_dsc": 81.77174528132862,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 1,
+     "recall": 83.38813729585168
+    },
+    "1234": {
+     "mean_dsc": 74.77161420686284,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 1,
+     "recall": 88.30611056897702
+    },
+    "2024": {
+     "mean_dsc": 81.72555087111783,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 1,
+     "recall": 83.41293116193785
+    },
+    "3407": {
+     "mean_dsc": 79.93152212669315,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 0,
+     "recall": 88.89900914412942
+    },
+    "777": {
+     "mean_dsc": 81.51962959603172,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 1,
+     "recall": 79.80242589642307
+    }
+   },
+   "MAD-DINO": {
+    "42": {
+     "mean_dsc": 81.74707831791312,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 1,
+     "recall": 89.06625531848775
+    },
+    "1234": {
+     "mean_dsc": 81.54686949338384,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 1,
+     "recall": 87.99045618816943
+    },
+    "2024": {
+     "mean_dsc": 81.59318006292574,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 1,
+     "recall": 86.7141578630443
+    },
+    "3407": {
+     "mean_dsc": 82.06266053428834,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 1,
+     "recall": 87.1444254531118
+    },
+    "777": {
+     "mean_dsc": 81.72139438801969,
+     "empty_pred": 0,
+     "dsc_lt_0_1": 1,
+     "recall": 87.23544745283162
+    }
+   }
+  }
+ },
+ "train_hours": {
+  "MADGNet": {
+   "42": 2.632178012132645,
+   "1234": 1.0713883211215338,
+   "2024": 1.5423062821229299,
+   "3407": 1.804334066245291,
+   "777": 2.677030696935124
+  },
+  "MAD-DINO": {
+   "42": 0.7590276363160875,
+   "1234": 0.5235410310824712,
+   "2024": 0.6340070464875963,
+   "3407": 0.6403284108638764,
+   "777": 0.5199160652690463
+  }
+ },
+ "best_epoch": {
+  "MADGNet": {
+   "42": 61,
+   "1234": 13,
+   "2024": 28,
+   "3407": 37,
+   "777": 63
+  },
+  "MAD-DINO": {
+   "42": 41,
+   "1234": 21,
+   "2024": 31,
+   "3407": 30,
+   "777": 22
+  }
+ }
+}
