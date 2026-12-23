@@ -75,8 +75,8 @@ and BUS-UCLM (by 4.38).
 | Ablations, 2 x 2 isolation, nnU-Net | `study/analysis/w7_rules/`, `w8_rules/`, `w8b_rules/` | `paper/build/recomputed/` |
 | Every other statistic in the text | `paper/build/make_tables.py`, `export_r1_values.py`, `ablation_extra_stats.py` | `paper/build/numbers.json`, `recomputed/r1_values.json` |
 
-Fig. 1 is a method diagram drawn by hand (editable PowerPoint, not generated from data). Its example tiles are real dataset
-images and predictions, and are not part of this repository.
+The three figures of the main text are in [`figures/`](figures/README.md), with their captions. Fig. 1 is a method diagram drawn in
+PowerPoint, not generated from data. Its example tiles are real dataset images and predictions.
 
 ## How the evidence is organised
 
@@ -105,6 +105,7 @@ the most accurate option.
 
 ```
 reproduce.py            one command: check, rerun, compare
+figures/                the three figures of the main text, with captions
 MANIFEST.sha256         SHA-256 of every shipped file
 study/                  the stored results and analysis code, in the project's own folder layout
   kaggle_outputs/       per-image result tables and run summaries of every training session (no images, no checkpoints)
@@ -175,7 +176,8 @@ numbers will be close to, not identical with, the stored ones.
 
 ## Data
 
-No image, mask or checkpoint is redistributed: every dataset has its own licence. `data/README.md` explains how to rebuild the
+No dataset, mask or checkpoint is redistributed: every dataset has its own licence. The only dataset images here are the few
+examples inside Figs. 1 and 3 (`figures/`). `data/README.md` explains how to rebuild the
 folders the pipeline expects from the official sources, using the split files in `data/splits/`. The pipeline refuses to run
 if a split file differs from its pinned SHA-256. The datasets and their papers are cited in the manuscript.
 
@@ -205,6 +207,7 @@ Python 3.10 or newer. The reproduction was tested with Python 3.12.10, NumPy 2.2
 
 The code in this repository is released under the MIT licence (`LICENSE`). Third-party code is not redistributed; see
 `THIRD_PARTY_NOTICES.md`. The split files list image identifiers of public datasets, which remain under their own terms.
+The MIT licence does not cover the dataset images shown inside Figs. 1 and 3 (`figures/README.md`).
 
 ## Citation
 

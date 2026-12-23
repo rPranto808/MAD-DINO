@@ -1,7 +1,7 @@
 # Third-party code, weights and data
 
-No third-party code, model weights or dataset images are included in this repository. The training notebooks fetch them at
-run time, at fixed versions:
+No third-party code, model weights or datasets are included in this repository. The only dataset images are the examples inside
+Figs. 1 and 3 (`figures/README.md`). The training notebooks fetch code and weights at run time, at fixed versions:
 
 | Component | Used for | How it is obtained | Licence |
 |---|---|---|---|
